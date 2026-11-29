@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>ILTVIBE — NEW ALBUM OUT IN 2050</title>
+
+  <meta name="description" content="A new ILTVIBE album is coming in 2050. Check back after 24 years.">
+
+  <meta property="og:title" content="ILTVIBE — NEW ALBUM OUT IN 2050">
+  <meta property="og:description" content="A message from the past. A new album in 2050.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://iltvibe.github.io/2050/">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ILTVIBE — NEW ALBUM OUT IN 2050">
+  <meta name="twitter:description" content="See you in 2050.">
+
+  <style>
+    :root {
+      --bg: #000000;
+      --card: #101010;
+      --text: #ffffff;
+      --muted: #888888;
+
+      --accent: #a78bfa;
+      --accent-rgb: 167, 139, 250;
+      --accent-soft: rgba(167,139,250,0.10);
+      --accent-border: rgba(167,139,250,0.30);
+      --accent-glow: rgba(167,139,250,0.20);
+      --accent-backlight: rgba(167,139,250,0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: #000000;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #000000;
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* GLOBAL LED BACKLIGHT */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(
+          ellipse at 50% 5%,
+          var(--accent-backlight),
+          transparent 48%
+        ),
+        radial-gradient(
+          ellipse at 0% 45%,
+          rgba(var(--accent-rgb), 0.045),
+          transparent 38%
+        ),
+        radial-gradient(
+          ellipse at 100% 75%,
+          rgba(var(--accent-rgb), 0.045),
+          transparent 38%
+        );
+      transition: background 0.6s ease;
+    }
+
+    header {
+      text-align: center;
+      padding: 65px 20px 35px;
+    }
+
+    .logo {
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      text-shadow:
+        0 0 12px var(--accent-glow),
+        0 0 28px var(--accent-backlight),
+        0 0 48px var(--accent-backlight);
+      transition: text-shadow 0.4s ease;
+    }
+
+    .tagline {
+      margin-top: 8px;
+      color: #777;
+      font-size: 12px;
+      letter-spacing: 3px;
+    }
+
+    main {
+      width: min(760px, 92%);
+      margin: auto;
+      text-align: center;
+      flex: 1;
+    }
+
+    .section-title {
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--accent);
+      margin-bottom: 25px;
+      text-transform: uppercase;
+      text-shadow: 0 0 12px var(--accent-glow);
+      transition: color 0.4s ease;
+    }
+
+    .album-card {
+      padding: 45px 25px;
+      background: #101010;
+      border: 1px solid var(--accent-border);
+      border-radius: 12px;
+      box-shadow:
+        0 0 14px var(--accent-glow),
+        0 0 32px var(--accent-backlight),
+        0 0 55px rgba(var(--accent-rgb), 0.06);
+      transition: border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .album-label {
+      color: #777;
+      font-size: 10px;
+      letter-spacing: 4px;
+      margin-bottom: 20px;
+    }
+
+    .album-title {
+      color: var(--accent);
+      font-size: clamp(23px, 6vw, 38px);
+      font-weight: 800;
+      letter-spacing: 3px;
+      line-height: 1.5;
+      text-shadow:
+        0 0 12px var(--accent-glow),
+        0 0 28px var(--accent-backlight);
+      transition: color 0.4s ease;
+    }
+
+    .release-date {
+      color: #fff;
+      font-size: 13px;
+      letter-spacing: 3px;
+      margin-top: 15px;
+    }
+
+    .divider {
+      width: 65px;
+      height: 2px;
+      background: var(--accent);
+      margin: 35px auto;
+      box-shadow: 0 0 15px var(--accent-glow);
+      transition: background 0.4s ease;
+    }
+
+    .countdown-heading {
+      color: #777;
+      font-size: 10px;
+      letter-spacing: 3px;
+      margin-bottom: 20px;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .time-box {
+      padding: 20px 5px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 8px;
+      box-shadow: 0 0 16px var(--accent-backlight);
+      transition: 0.4s ease;
+    }
+
+    .time-number {
+      display: block;
+      color: var(--accent);
+      font-size: clamp(23px, 5vw, 36px);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    .time-unit {
+      display: block;
+      color: #777;
+      font-size: 9px;
+      letter-spacing: 2px;
+      margin-top: 10px;
+    }
+
+    .message {
+      max-width: 580px;
+      margin: 45px auto 0;
+      padding: 30px 20px;
+      border-top: 1px solid var(--accent-border);
+      border-bottom: 1px solid var(--accent-border);
+      box-shadow:
+        0 0 20px rgba(var(--accent-rgb), 0.035),
+        0 0 35px var(--accent-backlight);
+      transition: border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .message p {
+      color: #aaa;
+      font-size: 13px;
+      line-height: 2;
+      letter-spacing: 0.5px;
+    }
+
+    .highlight {
+      display: block;
+      color: var(--accent);
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-shadow: 0 0 12px var(--accent-glow);
+      transition: color 0.4s ease;
+    }
+
+    .youtube-link {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 13px 20px;
+      border: 1px solid var(--accent-border);
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      box-shadow: 0 0 14px var(--accent-backlight);
+      transition: 0.3s ease;
+    }
+
+    .youtube-link:hover {
+      background: var(--accent);
+      color: #000;
+      box-shadow:
+        0 0 18px var(--accent-glow),
+        0 0 30px var(--accent-backlight);
+    }
+
+    .finished {
+      display: none;
+      margin-top: 35px;
+      color: var(--accent);
+      font-size: 18px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      line-height: 2;
+      text-shadow: 0 0 15px var(--accent-glow);
+    }
+
+    footer {
+      text-align: center;
+      padding: 65px 20px 35px;
+      color: #444;
+      font-size: 10px;
+      letter-spacing: 2px;
+      line-height: 2;
+    }
+
+    footer strong {
+      color: var(--accent);
+      text-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding-top: 45px;
+      }
+
+      .logo {
+        font-size: 34px;
+      }
+
+      .album-card {
+        padding: 35px 15px;
+      }
+
+      .countdown {
+        gap: 6px;
+      }
+
+      .time-box {
+        padding: 15px 3px;
+      }
+
+      .time-unit {
+        font-size: 8px;
+        letter-spacing: 1px;
+      }
+
+      .message {
+        padding: 25px 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">ILTVIBE</div>
+    <div class="tagline">I LIKE THE VIBE</div>
+  </header>
+
+  <main>
+
+    <section>
+      <div class="section-title">A MESSAGE FROM THE FUTURE</div>
+
+      <div class="album-card">
+
+        <div class="album-label">
+          UPCOMING ALBUM
+        </div>
+
+        <div class="album-title">
+          NEW ALBUM<br>
+          OUT IN 2050
+        </div>
+
+        <div class="release-date">
+          NOVEMBER 29, 2050
+        </div>
+
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section>
+      <div class="countdown-heading">
+        COUNTDOWN TO NOVEMBER 29, 2050
+      </div>
+
+      <div class="countdown" id="countdown">
+
+        <div class="time-box">
+          <span class="time-number" id="days">0000</span>
+          <span class="time-unit">DAYS</span>
+        </div>
+
+        <div class="time-box">
+          <span class="time-number" id="hours">00</span>
+          <span class="time-unit">HOURS</span>
+        </div>
+
+        <div class="time-box">
+          <span class="time-number" id="minutes">00</span>
+          <span class="time-unit">MINUTES</span>
+        </div>
+
+        <div class="time-box">
+          <span class="time-number" id="seconds">00</span>
+          <span class="time-unit">SECONDS</span>
+        </div>
+
+      </div>
+
+      <div class="finished" id="finished">
+        THE WAIT IS OVER.<br>
+        IT'S 2050.
+      </div>
+    </section>
+
+    <section class="message">
+
+      <p>
+        This page was created on November 29, 2026.
+      </p>
+
+      <p class="highlight">
+        24 YEARS FROM NOW.
+      </p>
+
+      <p>
+        Check my YouTube channel after 24 years.
+      </p>
+
+      <a
+        class="youtube-link"
+        href="https://www.youtube.com/channel/UCCwo3eHZ1eHtNf7CFKFny_A"
+        target="_blank"
+        rel="noopener noreferrer">
+        VISIT MY YOUTUBE CHANNEL
+      </a>
+
+      <p class="highlight" style="margin-top: 30px;">
+        IF YOU'RE READING THIS IN 2050,<br>
+        YOU'RE RIGHT ON TIME.
+      </p>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>ILTVIBE</strong><br>
+    I LIKE THE VIBE<br><br>
+    AN ALBUM FROM THE FUTURE.<br>
+    EST. 2026
+  </footer>
+
+  <script>
+
+    // =========================================
+    // ILTVIBE RANDOM COLOR THEME
+    // Same theme palette and selection behavior
+    // as the original ILTVIBE page.
+    // =========================================
+
+    const themes = [
+      {
+        name: "Electric Purple",
+        accent: "#A78BFA",
+        rgb: "167, 139, 250"
+      },
+      {
+        name: "Neon Blue",
+        accent: "#60A5FA",
+        rgb: "96, 165, 250"
+      },
+      {
+        name: "Cyber Cyan",
+        accent: "#22D3EE",
+        rgb: "34, 211, 238"
+      },
+      {
+        name: "Neon Pink",
+        accent: "#F472B6",
+        rgb: "244, 114, 182"
+      },
+      {
+        name: "Champagne Gold",
+        accent: "#FBBF24",
+        rgb: "251, 191, 36"
+      },
+      {
+        name: "Emerald Green",
+        accent: "#34D399",
+        rgb: "52, 211, 153"
+      },
+      {
+        name: "Deep Crimson",
+        accent: "#FB7185",
+        rgb: "251, 113, 133"
+      },
+      {
+        name: "Violet",
+        accent: "#C084FC",
+        rgb: "192, 132, 252"
+      }
+    ];
+
+    let selectedTheme;
+
+    try {
+      const previousTheme =
+        localStorage.getItem("iltvibeTheme");
+
+      let availableThemes = themes.filter(
+        theme => theme.name !== previousTheme
+      );
+
+      if (availableThemes.length === 0) {
+        availableThemes = themes;
+      }
+
+      selectedTheme = availableThemes[
+        Math.floor(Math.random() * availableThemes.length)
+      ];
+
+      localStorage.setItem(
+        "iltvibeTheme",
+        selectedTheme.name
+      );
+
+    } catch (error) {
+      selectedTheme = themes[
+        Math.floor(Math.random() * themes.length)
+      ];
+    }
+
+    const root = document.documentElement;
+
+    root.style.setProperty(
+      "--accent",
+      selectedTheme.accent
+    );
+
+    root.style.setProperty(
+      "--accent-rgb",
+      selectedTheme.rgb
+    );
+
+    root.style.setProperty(
+      "--accent-soft",
+      `rgba(${selectedTheme.rgb}, 0.10)`
+    );
+
+    root.style.setProperty(
+      "--accent-border",
+      `rgba(${selectedTheme.rgb}, 0.30)`
+    );
+
+    root.style.setProperty(
+      "--accent-glow",
+      `rgba(${selectedTheme.rgb}, 0.20)`
+    );
+
+    root.style.setProperty(
+      "--accent-backlight",
+      `rgba(${selectedTheme.rgb}, 0.12)`
+    );
+
+
+    // =========================================
+    // 2050 COUNTDOWN
+    // Philippine Time: UTC+8
+    // =========================================
+
+    const targetDate = new Date(
+      "2050-11-29T00:00:00+08:00"
+    ).getTime();
+
+    function updateCountdown() {
+
+      const now = Date.now();
+      const difference = targetDate - now;
+
+      if (difference <= 0) {
+
+        document.getElementById("countdown").style.display =
+          "none";
+
+        document.getElementById("finished").style.display =
+          "block";
+
+        return;
+      }
+
+      const days = Math.floor(
+        difference / (1000 * 60 * 60 * 24)
+      );
+
+      const hours = Math.floor(
+        (difference / (1000 * 60 * 60)) % 24
+      );
+
+      const minutes = Math.floor(
+        (difference / (1000 * 60)) % 60
+      );
+
+      const seconds = Math.floor(
+        (difference / 1000) % 60
+      );
+
+      document.getElementById("days").textContent =
+        String(days).padStart(4, "0");
+
+      document.getElementById("hours").textContent =
+        String(hours).padStart(2, "0");
+
+      document.getElementById("minutes").textContent =
+        String(minutes).padStart(2, "0");
+
+      document.getElementById("seconds").textContent =
+        String(seconds).padStart(2, "0");
+    }
+
+    updateCountdown();
+
+    setInterval(updateCountdown, 1000);
+
+  </script>
+
+</body>
+</html>
