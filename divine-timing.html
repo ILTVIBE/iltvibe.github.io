@@ -6,16 +6,19 @@
 
   <title>ILTVIBE — NEW ALBUM OUT IN 2050</title>
 
-  <meta name="description" content="A new ILTVIBE album is coming in 2050. Check back after 24 years.">
+  <meta name="description" content="A new ILTVIBE album is coming July 20, 2050. A message from the past. See you in the future.">
+  <meta name="theme-color" content="#000000">
+
+  <link rel="canonical" href="https://iltvibe.github.io/divine-timing.html">
 
   <meta property="og:title" content="ILTVIBE — NEW ALBUM OUT IN 2050">
-  <meta property="og:description" content="A message from the past. A new album in 2050.">
+  <meta property="og:description" content="A message from the past. A new album arrives July 20, 2050.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://iltvibe.github.io/2050/">
+  <meta property="og:url" content="https://iltvibe.github.io/divine-timing.html">
 
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="ILTVIBE — NEW ALBUM OUT IN 2050">
-  <meta name="twitter:description" content="See you in 2050.">
+  <meta name="twitter:description" content="See you on July 20, 2050.">
 
   <style>
     :root {
@@ -38,6 +41,7 @@
 
     html {
       background: #000000;
+      scroll-behavior: smooth;
     }
 
     body {
@@ -84,6 +88,7 @@
     }
 
     .logo {
+      margin: 0;
       font-size: 42px;
       font-weight: 800;
       letter-spacing: 4px;
@@ -112,7 +117,7 @@
       font-size: 11px;
       letter-spacing: 3px;
       color: var(--accent);
-      margin-bottom: 25px;
+      margin: 0 0 25px;
       text-transform: uppercase;
       text-shadow: 0 0 12px var(--accent-glow);
       transition: color 0.4s ease;
@@ -138,6 +143,7 @@
     }
 
     .album-title {
+      margin: 0;
       color: var(--accent);
       font-size: clamp(23px, 6vw, 38px);
       font-weight: 800;
@@ -150,9 +156,11 @@
     }
 
     .release-date {
+      display: block;
       color: #fff;
       font-size: 13px;
       letter-spacing: 3px;
+      line-height: 1.8;
       margin-top: 15px;
     }
 
@@ -169,22 +177,23 @@
       color: #777;
       font-size: 10px;
       letter-spacing: 3px;
-      margin-bottom: 20px;
+      margin: 0 0 20px;
     }
 
     .countdown {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 10px;
     }
 
     .time-box {
+      min-width: 0;
       padding: 20px 5px;
       background: var(--accent-soft);
       border: 1px solid var(--accent-border);
       border-radius: 8px;
       box-shadow: 0 0 16px var(--accent-backlight);
-      transition: 0.4s ease;
+      transition: background 0.4s ease, border-color 0.4s ease;
     }
 
     .time-number {
@@ -256,8 +265,14 @@
         0 0 30px var(--accent-backlight);
     }
 
+    /* KEYBOARD ACCESSIBILITY */
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 5px;
+      border-radius: 8px;
+    }
+
     .finished {
-      display: none;
       margin-top: 35px;
       color: var(--accent);
       font-size: 18px;
@@ -265,6 +280,11 @@
       letter-spacing: 3px;
       line-height: 2;
       text-shadow: 0 0 15px var(--accent-glow);
+    }
+
+    .finished[hidden],
+    .countdown-area[hidden] {
+      display: none;
     }
 
     footer {
@@ -281,6 +301,7 @@
       text-shadow: 0 0 12px var(--accent-glow);
     }
 
+    /* MOBILE */
     @media (max-width: 600px) {
       header {
         padding-top: 45px;
@@ -312,7 +333,63 @@
       }
     }
 
+    /* VERY SMALL SCREENS */
+    @media (max-width: 360px) {
+      main {
+        width: 94%;
+      }
+
+      .logo {
+        font-size: 30px;
+        letter-spacing: 3px;
+      }
+
+      .album-title {
+        font-size: 23px;
+        letter-spacing: 1.5px;
+      }
+
+      .release-date {
+        font-size: 11px;
+        letter-spacing: 2px;
+      }
+
+      .countdown {
+        gap: 4px;
+      }
+
+      .time-box {
+        padding: 13px 2px;
+      }
+
+      .time-number {
+        font-size: clamp(18px, 6vw, 23px);
+      }
+
+      .time-unit {
+        font-size: 7px;
+        letter-spacing: 0.5px;
+      }
+
+      .countdown-heading {
+        font-size: 9px;
+        letter-spacing: 2px;
+      }
+
+      .youtube-link {
+        max-width: 100%;
+        padding: 12px 13px;
+        font-size: 9px;
+        letter-spacing: 1px;
+      }
+    }
+
+    /* REDUCED MOTION */
     @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
       *,
       *::before,
       *::after {
@@ -326,14 +403,16 @@
 <body>
 
   <header>
-    <div class="logo">ILTVIBE</div>
+    <h1 class="logo">ILTVIBE</h1>
     <div class="tagline">I LIKE THE VIBE</div>
   </header>
 
   <main>
 
-    <section>
-      <div class="section-title">A MESSAGE FROM THE FUTURE</div>
+    <section aria-labelledby="future-title">
+      <h2 class="section-title" id="future-title">
+        A MESSAGE FROM THE FUTURE
+      </h2>
 
       <div class="album-card">
 
@@ -341,74 +420,87 @@
           UPCOMING ALBUM
         </div>
 
-        <div class="album-title">
+        <h2 class="album-title">
           NEW ALBUM<br>
           OUT IN 2050
-        </div>
+        </h2>
 
-        <div class="release-date">
-          JULY 20, 2050
-        </div>
+        <time class="release-date" datetime="2050-07-20T12:00:00+08:00">
+          JULY 20, 2050 — 12:00 PM (PHILIPPINE TIME)
+        </time>
 
       </div>
     </section>
 
-    <div class="divider"></div>
+    <div class="divider" aria-hidden="true"></div>
 
-    <section>
-      <div class="countdown-heading">
-        COUNTDOWN TO JULY 20, 2050
+    <section aria-labelledby="countdown-title">
+
+      <div class="countdown-area" id="countdownArea">
+
+        <h2 class="countdown-heading" id="countdown-title">
+          COUNTDOWN TO JULY 20, 2050 — 12:00 PM
+        </h2>
+
+        <div
+          class="countdown"
+          id="countdown"
+          role="timer"
+          aria-label="Countdown to July 20, 2050, 12 PM Philippine Time"
+          aria-live="off"
+          aria-atomic="true">
+
+          <div class="time-box">
+            <span class="time-number" id="days">0000</span>
+            <span class="time-unit">DAYS</span>
+          </div>
+
+          <div class="time-box">
+            <span class="time-number" id="hours">00</span>
+            <span class="time-unit">HOURS</span>
+          </div>
+
+          <div class="time-box">
+            <span class="time-number" id="minutes">00</span>
+            <span class="time-unit">MINUTES</span>
+          </div>
+
+          <div class="time-box">
+            <span class="time-number" id="seconds">00</span>
+            <span class="time-unit">SECONDS</span>
+          </div>
+
+        </div>
+
       </div>
 
-      <div class="countdown" id="countdown">
-
-        <div class="time-box">
-          <span class="time-number" id="days">0000</span>
-          <span class="time-unit">DAYS</span>
-        </div>
-
-        <div class="time-box">
-          <span class="time-number" id="hours">00</span>
-          <span class="time-unit">HOURS</span>
-        </div>
-
-        <div class="time-box">
-          <span class="time-number" id="minutes">00</span>
-          <span class="time-unit">MINUTES</span>
-        </div>
-
-        <div class="time-box">
-          <span class="time-number" id="seconds">00</span>
-          <span class="time-unit">SECONDS</span>
-        </div>
-
-      </div>
-
-      <div class="finished" id="finished">
+      <div class="finished" id="finished" role="status" hidden>
         THE WAIT IS OVER.<br>
         IT'S 2050.
       </div>
+
     </section>
 
-    <section class="message">
+    <section class="message" aria-label="Message from ILTVIBE">
 
       <p>
         This page was created on November 29, 2026.
       </p>
 
       <p class="highlight">
-        24 YEARS FROM NOW.
+        23+ YEARS FROM NOW.
       </p>
 
       <p>
-        Check my YouTube channel after 24 years.
+        Check my YouTube channel after 23 years.
       </p>
 
       <a
         class="youtube-link"
         href="https://www.youtube.com/channel/UCCwo3eHZ1eHtNf7CFKFny_A"
         target="_blank"
-        rel="noopener noreferrer">
+        rel="noopener noreferrer"
+        aria-label="Visit the official ILTVIBE YouTube channel in a new tab">
         VISIT MY YOUTUBE CHANNEL
       </a>
 
@@ -543,12 +635,42 @@
 
     // =========================================
     // 2050 COUNTDOWN
+    // July 20, 2050 — 12:00 PM
     // Philippine Time: UTC+8
     // =========================================
 
     const targetDate = new Date(
-      "2050-11-29T00:00:00+08:00"
+      "2050-07-20T12:00:00+08:00"
     ).getTime();
+
+    const countdownArea =
+      document.getElementById("countdownArea");
+
+    const finishedMessage =
+      document.getElementById("finished");
+
+    const daysElement =
+      document.getElementById("days");
+
+    const hoursElement =
+      document.getElementById("hours");
+
+    const minutesElement =
+      document.getElementById("minutes");
+
+    const secondsElement =
+      document.getElementById("seconds");
+
+    let countdownFinished = false;
+
+    // Avoid unnecessary DOM updates.
+    // This prevents visible flickering.
+
+    function updateText(element, value) {
+      if (element.textContent !== value) {
+        element.textContent = value;
+      }
+    }
 
     function updateCountdown() {
 
@@ -557,47 +679,84 @@
 
       if (difference <= 0) {
 
-        document.getElementById("countdown").style.display =
-          "none";
+        if (!countdownFinished) {
+          countdownFinished = true;
 
-        document.getElementById("finished").style.display =
-          "block";
+          countdownArea.hidden = true;
+          finishedMessage.hidden = false;
+        }
 
-        return;
+        return false;
       }
 
       const days = Math.floor(
-        difference / (1000 * 60 * 60 * 24)
+        difference / 86400000
       );
 
       const hours = Math.floor(
-        (difference / (1000 * 60 * 60)) % 24
+        (difference % 86400000) / 3600000
       );
 
       const minutes = Math.floor(
-        (difference / (1000 * 60)) % 60
+        (difference % 3600000) / 60000
       );
 
       const seconds = Math.floor(
-        (difference / 1000) % 60
+        (difference % 60000) / 1000
       );
 
-      document.getElementById("days").textContent =
-        String(days).padStart(4, "0");
+      updateText(
+        daysElement,
+        String(days).padStart(4, "0")
+      );
 
-      document.getElementById("hours").textContent =
-        String(hours).padStart(2, "0");
+      updateText(
+        hoursElement,
+        String(hours).padStart(2, "0")
+      );
 
-      document.getElementById("minutes").textContent =
-        String(minutes).padStart(2, "0");
+      updateText(
+        minutesElement,
+        String(minutes).padStart(2, "0")
+      );
 
-      document.getElementById("seconds").textContent =
-        String(seconds).padStart(2, "0");
+      updateText(
+        secondsElement,
+        String(seconds).padStart(2, "0")
+      );
+
+      return true;
     }
 
+    // Update immediately when the page loads.
     updateCountdown();
 
-    setInterval(updateCountdown, 1000);
+    // Align updates with the next second boundary.
+    // Recalculate from the actual clock every time,
+    // so delayed browser timers do not cause drift.
+
+    function scheduleNextUpdate() {
+
+      if (countdownFinished) {
+        return;
+      }
+
+      const delay = 1000 - (Date.now() % 1000);
+
+      window.setTimeout(() => {
+
+        const stillCounting = updateCountdown();
+
+        if (stillCounting) {
+          scheduleNextUpdate();
+        }
+
+      }, delay);
+    }
+
+    if (!countdownFinished) {
+      scheduleNextUpdate();
+    }
 
   </script>
 
