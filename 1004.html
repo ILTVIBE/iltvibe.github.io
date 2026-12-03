@@ -131,6 +131,55 @@
       color: #e4e4e4;
     }
 
+    /* STORY BEHIND THE SONG */
+
+    .story-section {
+      margin-top: 55px;
+      margin-bottom: 40px;
+      padding: 22px;
+      background: rgba(255, 255, 255, 0.018);
+      border: 1px solid rgba(var(--accent-rgb), 0.18);
+      border-radius: 12px;
+      text-align: center;
+      transition: 0.25s ease;
+    }
+
+    .story-section:hover {
+      border-color: var(--accent-border);
+      box-shadow: 0 0 22px rgba(var(--accent-rgb), 0.09);
+    }
+
+    .story-banner {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      margin-bottom: 25px;
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+
+    .story-heading {
+      color: var(--accent);
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      text-shadow: 0 0 14px var(--accent-glow);
+    }
+
+    .story-text {
+      color: #c9c9c9;
+      font-size: 14px;
+      line-height: 1.9;
+      text-align: left;
+    }
+
+    .story-text em {
+      color: #fff;
+      font-style: italic;
+    }
+
     .back {
       display: inline-block;
       margin-top: 20px;
@@ -184,6 +233,18 @@
 
       .section {
         padding: 17px;
+      }
+
+      .story-section {
+        padding: 17px;
+      }
+
+      .story-heading {
+        font-size: 15px;
+      }
+
+      .story-text {
+        font-size: 13px;
       }
     }
 
@@ -410,6 +471,31 @@ Pero ikaw lang ang sagot ko.
       </section>
 
     </main>
+
+    <!-- STORY BEHIND THIS SONG -->
+
+    <section class="story-section">
+
+      <img
+        src="1004.png"
+        alt="ILTVIBE 1004 (Cheon-sa) Story Banner"
+        class="story-banner"
+      >
+
+      <h2 class="story-heading">
+        ILTVIBE Story Behind This Song
+      </h2>
+
+      <p class="story-text">
+        Written for the same girl behind <em>"Saranghae."</em>
+        Without her—and that whole 14.3K TikTok Live moment—
+        <em>"1004 (Cheon-sa)"</em> wouldn't exist.
+        This track continues that story, turning "I love you"
+        into secret number codes like 143, 520, and 1004 (angel)
+        when words aren't enough.
+      </p>
+
+    </section>
 
     <a href="../lyrics.html" class="back">← Back to Lyrics Archive</a>
 
