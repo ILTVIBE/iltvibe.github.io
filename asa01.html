@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+
+<title>ILTVIBE — Song Remastering Settings</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080808;
+  color: #f2f2f2;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.7;
+  padding: 25px 16px;
+}
+
+.container {
+  max-width: 760px;
+  margin: auto;
+}
+
+header {
+  text-align: center;
+  padding: 30px 10px;
+  margin-bottom: 25px;
+}
+
+.logo {
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 6px;
+  color: #fff;
+  text-shadow: 0 0 15px #a78bfa;
+}
+
+.tagline {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: #a78bfa;
+  margin-top: 5px;
+}
+
+h1 {
+  font-size: 25px;
+  margin-top: 25px;
+}
+
+.subtitle {
+  color: #888;
+  font-size: 13px;
+}
+
+.blend {
+  background: #151515;
+  border: 1px solid #292929;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.blend strong {
+  color: #a78bfa;
+  font-size: 18px;
+}
+
+.card {
+  background: #111;
+  border: 1px solid #292929;
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.card h2 {
+  font-size: 20px;
+  margin-bottom: 5px;
+}
+
+.effect-type {
+  color: #a78bfa;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.setting {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 0;
+  border-bottom: 1px solid #252525;
+  gap: 15px;
+}
+
+.setting:last-child {
+  border-bottom: none;
+}
+
+.setting span {
+  color: #aaa;
+  font-size: 14px;
+}
+
+.setting strong {
+  color: #fff;
+  font-family: monospace;
+  font-size: 15px;
+  background: #202020;
+  padding: 5px 12px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.section-title {
+  color: #a78bfa;
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin: 25px 0 10px;
+}
+
+.note {
+  background: #17131f;
+  border-left: 3px solid #a78bfa;
+  padding: 15px;
+  margin-top: 20px;
+  color: #aaa;
+  font-size: 13px;
+}
+
+footer {
+  border-top: 1px solid #292929;
+  margin-top: 40px;
+  padding-top: 25px;
+  text-align: center;
+  color: #666;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+@media(max-width: 480px) {
+  h1 {
+    font-size: 21px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+}
+</style>
+</head>
+
+<body>
+<main class="container">
+
+<header>
+  <div class="logo">ILTVIBE</div>
+  <div class="tagline">I LIKE THE VIBE</div>
+
+  <h1>SONG REMASTERING SETTINGS</h1>
+  <p class="subtitle">BandLab Effects Configuration</p>
+</header>
+
+<div class="blend">
+  <span>Blend</span>
+  <strong>100%</strong>
+</div>
+
+<!-- GRAPHIC EQ -->
+<section class="card">
+  <h2>01. Graphic EQ</h2>
+  <div class="effect-type">EQUALIZER</div>
+
+  <div class="section-title">FREQUENCY SETTINGS</div>
+
+  <div class="setting">
+    <span>100 Hz</span>
+    <strong>0.0 dB</strong>
+  </div>
+
+  <div class="setting">
+    <span>200 Hz</span>
+    <strong>0.0 dB</strong>
+  </div>
+
+  <div class="setting">
+    <span>400 Hz</span>
+    <strong>0.0 dB</strong>
+  </div>
+
+  <div class="setting">
+    <span>800 Hz</span>
+    <strong>+1.0 dB</strong>
+  </div>
+
+  <div class="setting">
+    <span>1.6 kHz</span>
+    <strong>+1.5 dB</strong>
+  </div>
+
+  <div class="setting">
+    <span>3.2 kHz</span>
+    <strong>0.0 dB</strong>
+  </div>
+
+  <div class="setting">
+    <span>6.4 kHz</span>
+    <strong>-2.0 dB</strong>
+  </div>
+
+  <div class="setting">
+    <span>Level</span>
+    <strong>0.0 dB</strong>
+  </div>
+</section>
+
+<!-- COMPRESSOR -->
+<section class="card">
+  <h2>02. Compressor</h2>
+  <div class="effect-type">DYNAMICS PROCESSOR</div>
+
+  <div class="setting">
+    <span>Gain</span>
+    <strong>0.00</strong>
+  </div>
+
+  <div class="setting">
+    <span>Attack</span>
+    <strong>10.00</strong>
+  </div>
+
+  <div class="setting">
+    <span>Release</span>
+    <strong>4.74</strong>
+  </div>
+
+  <div class="setting">
+    <span>Knee</span>
+    <strong>-5.00</strong>
+  </div>
+
+  <div class="setting">
+    <span>Enhance</span>
+    <strong>0.00</strong>
+  </div>
+
+  <div class="setting">
+    <span>Volume</span>
+    <strong>-1.00</strong>
+  </div>
+</section>
+
+<!-- VINTAGE LIMITER -->
+<section class="card">
+  <h2>03. Vintage Limiter</h2>
+  <div class="effect-type">LIMITER</div>
+
+  <div class="setting">
+    <span>Gain</span>
+    <strong>0.00</strong>
+  </div>
+
+  <div class="setting">
+    <span>Attack</span>
+    <strong>10.00</strong>
+  </div>
+
+  <div class="setting">
+    <span>Release</span>
+    <strong>4.74</strong>
+  </div>
+
+  <div class="setting">
+    <span>Knee</span>
+    <strong>-5.00</strong>
+  </div>
+
+  <div class="setting">
+    <span>Enhance</span>
+    <strong>0.00</strong>
+  </div>
+</section>
+
+<div class="note">
+  <strong>REMINDER</strong><br>
+  These are the recorded BandLab settings
+  for the ILTVIBE remastering workflow.
+  Use the values as your reference when
+  configuring the effects.
+</div>
+
+<footer>
+  ILTVIBE — I LIKE THE VIBE<br>
+  ORIGINAL MUSIC PRODUCTION<br>
+  © 2026 ILTVIBE
+</footer>
+
+</main>
+</body>
+</html>
