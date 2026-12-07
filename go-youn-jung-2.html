@@ -1,0 +1,584 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Go Youn-jung (Alternative Version) | ILTVIBE</title>
+  <meta name="description" content="Go Youn-jung (Alternative Version) - Official Lyrics by ILTVIBE. A personal tribute inspired by a little crush on the actress.">
+  <meta name="theme-color" content="#000000">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --accent: #A78BFA;
+      --accent-rgb: 167, 139, 250;
+      --accent-soft: rgba(167, 139, 250, 0.10);
+      --accent-border: rgba(167, 139, 250, 0.35);
+      --accent-glow: rgba(167, 139, 250, 0.22);
+      --accent-backlight: rgba(167, 139, 250, 0.16);
+    }
+
+    html {
+      background: #000;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      position: relative;
+      isolation: isolate;
+      min-height: 100vh;
+      background: #000;
+      color: #f2f2f2;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.8;
+      padding: 40px 20px;
+    }
+
+    /* GLOBAL LED BACKLIGHT */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(
+          ellipse at 50% 0%,
+          var(--accent-backlight),
+          transparent 55%
+        ),
+        radial-gradient(
+          ellipse at 0% 50%,
+          rgba(var(--accent-rgb), 0.07),
+          transparent 45%
+        ),
+        radial-gradient(
+          ellipse at 100% 80%,
+          rgba(var(--accent-rgb), 0.06),
+          transparent 45%
+        );
+      transition: background 0.6s ease;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 55px;
+    }
+
+    .logo {
+      display: inline-block;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      color: #fff;
+      text-shadow:
+        0 0 12px var(--accent-glow),
+        0 0 28px var(--accent-backlight),
+        0 0 48px var(--accent-backlight);
+      transition: text-shadow 0.4s ease;
+    }
+
+    .tagline {
+      margin-top: 5px;
+      font-size: 12px;
+      color: #777;
+      letter-spacing: 2px;
+    }
+
+    .thumbnail-banner {
+      width: 100%;
+      margin: 0 auto 35px;
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid var(--accent-border);
+      box-shadow:
+        0 0 14px var(--accent-glow),
+        0 0 30px var(--accent-backlight);
+      transition: border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .thumbnail-banner img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .song-header {
+      text-align: center;
+      border-bottom: 1px solid var(--accent-border);
+      padding-bottom: 25px;
+      margin-bottom: 40px;
+      box-shadow: 0 8px 18px -18px var(--accent);
+      transition: border-color 0.4s ease;
+    }
+
+    .song-header h1 {
+      font-size: 32px;
+      margin-bottom: 8px;
+      color: #fff;
+      text-shadow:
+        0 0 12px var(--accent-glow),
+        0 0 25px var(--accent-backlight);
+      transition: text-shadow 0.4s ease;
+    }
+
+    .meta {
+      color: var(--accent);
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-shadow: 0 0 12px var(--accent-glow);
+      transition: color 0.4s ease;
+    }
+
+    .lyrics {
+      text-align: left;
+      font-size: 16px;
+    }
+
+    .section {
+      margin-bottom: 34px;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.018);
+      border: 1px solid rgba(var(--accent-rgb), 0.13);
+      border-radius: 12px;
+      transition:
+        background 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
+    }
+
+    .section:hover {
+      border-color: var(--accent-border);
+      box-shadow:
+        0 0 18px rgba(var(--accent-rgb), 0.08),
+        0 0 30px var(--accent-backlight);
+    }
+
+    .section-title {
+      color: var(--accent);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      font-weight: bold;
+      text-shadow: 0 0 12px var(--accent-glow);
+      transition: color 0.4s ease;
+    }
+
+    .lyrics p {
+      white-space: pre-line;
+      color: #e4e4e4;
+    }
+
+    .story {
+      text-align: left;
+      margin-top: 65px;
+      padding: 35px 20px 20px;
+      border-top: 1px solid var(--accent-border);
+      color: #aaa;
+      font-size: 15px;
+      box-shadow: 0 -12px 25px -25px var(--accent-glow);
+      transition: border-color 0.4s ease;
+    }
+
+    .story h2 {
+      color: var(--accent);
+      font-size: 18px;
+      margin-bottom: 22px;
+      text-align: center;
+      text-shadow: 0 0 12px var(--accent-glow);
+      transition: color 0.4s ease;
+    }
+
+    .story p {
+      margin-bottom: 18px;
+    }
+
+    .story strong {
+      color: #ddd;
+    }
+
+    .back {
+      display: inline-block;
+      margin-top: 35px;
+      padding: 10px 18px;
+      border: 1px solid var(--accent-border);
+      border-radius: 6px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      text-decoration: none;
+      font-size: 13px;
+      box-shadow: 0 0 14px var(--accent-backlight);
+      transition: 0.3s ease;
+    }
+
+    .back:hover {
+      color: #000;
+      background: var(--accent);
+      border-color: var(--accent);
+      box-shadow:
+        0 0 16px var(--accent-glow),
+        0 0 30px var(--accent-backlight);
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 5px;
+      border-radius: 6px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 70px;
+      padding-top: 25px;
+      border-top: 1px solid rgba(var(--accent-rgb), 0.25);
+      color: #555;
+      font-size: 11px;
+      letter-spacing: 1px;
+      transition: border-color 0.4s ease;
+    }
+
+    footer strong {
+      color: var(--accent);
+      letter-spacing: 2px;
+      text-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 30px 18px;
+      }
+
+      .logo {
+        font-size: 23px;
+      }
+
+      .song-header h1 {
+        font-size: 27px;
+      }
+
+      .lyrics {
+        font-size: 15px;
+      }
+
+      .story {
+        font-size: 14px;
+        padding-left: 5px;
+        padding-right: 5px;
+      }
+
+      .thumbnail-banner {
+        margin-bottom: 28px;
+      }
+
+      .section {
+        padding: 17px;
+      }
+    }
+
+    /* REDUCED MOTION */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <div class="thumbnail-banner">
+      <img
+        src="/go-youn-jung-2.png"
+        alt="Go Youn-jung - ILTVIBE Official Banner"
+      >
+    </div>
+
+    <header>
+      <div class="logo">ILTVIBE</div>
+      <div class="tagline">I LIKE THE VIBE</div>
+    </header>
+
+    <div class="song-header">
+      <h1>Go Youn-jung (Alternative Version)</h1>
+      <div class="meta">BEYOND THE VIBE · OFFICIAL LYRICS</div>
+    </div>
+
+    <main class="lyrics">
+
+      <section class="section">
+        <div class="section-title">Intro</div>
+        <p>Yeah...
+
+Go...
+
+Youn...
+
+Jung...</p>
+      </section>
+
+      <section class="section">
+        <div class="section-title">Verse 1</div>
+        <p>Una kitang nakita, parang may kakaiba
+Isang tingin mo lang, napapahinto na
+Mula sa screen, hanggang sa puso kong tahimik
+Hindi ko alam kung bakit ikaw ang napapansin
+
+Minsan matapang, minsan may tinatagong lambing
+Iba-ibang mukha pero ikaw pa rin
+Sa bawat role na iyong ginagampanan
+Mas lalo lang kitang gustong makilala</p>
+      </section>
+
+      <section class="section">
+        <div class="section-title">Pre-Chorus</div>
+        <p>At kahit anong sabihin ko
+Hindi ko na kayang itago
+Kapag ikaw ang nasa harapan ko
+Puso ko'y kusang tumatakbo</p>
+      </section>
+
+      <section class="section">
+        <div class="section-title">Chorus</div>
+        <p>Go Youn-jung, oh, Go Youn-jung
+Kahit saan ka makita, napapangiti ako
+Go Youn-jung, oh, Go Youn-jung
+Iba-ibang pangalan, pero ikaw pa rin 'to
+
+Go Youn-jung, yeah, Go Youn-jung
+Hindi ko alam kung anong mahika mo
+Sa dami ng mukha sa mundo
+Ikaw pa rin ang gusto kong mapanood</p>
+      </section>
+
+      <section class="section">
+        <div class="section-title">Verse 2</div>
+        <p>Si Yu-ri, tahimik pero may sariling liwanag
+Ye-seul, may kwento kahit maraming sugat
+Ji-su naman, may mundong gustong takasan
+At bawat eksena, iba ang iyong dating
+
+Pero kapag tinanggal na ang character sa screen
+Ikaw na si Youn-jung, doon ako napapangiti
+Hindi lang dahil sa ganda mong nakikita
+Kundi sa bawat role na binibigyan mo ng buhay</p>
+      </section>
+
+      <section class="section">
+        <div class="section-title">Pre-Chorus</div>
+        <p>Mula Naksu hanggang sa mga bagong pangalan
+Bawat kuwento, may bagong dahilan
+Kahit ilang beses pang magbago ang role
+Ikaw pa rin ang bida sa kantang 'to</p>
+      </section>
+
+      <section class="section">
+        <div class="section-title">Chorus</div>
+        <p>Go Youn-jung, oh, Go Youn-jung
+Kahit saan ka makita, napapangiti ako
+Go Youn-jung, oh, Go Youn-jung
+Iba-ibang pangalan, pero ikaw pa rin 'to
+
+Go Youn-jung, yeah, Go Youn-jung
+Hindi ko alam kung anong mahika mo
+Sa dami ng mukha sa mundo
+Ikaw pa rin ang gusto kong mapanood</p>
+      </section>
+
+      <section class="section">
+        <div class="section-title">Bridge</div>
+        <p>Naksu...
+
+Hui-soo...
+
+Yu-ri...
+
+Ye-seul...
+
+Mga pangalan sa iba't ibang kuwento
+Pero iisang mukha ang tumatak sa puso ko</p>
+      </section>
+
+      <section class="section">
+        <div class="section-title">Final Chorus</div>
+        <p>Go Youn-jung, oh, Go Youn-jung
+Sa bawat eksena, may bagong mundo
+Go Youn-jung, oh, Go Youn-jung
+Kahit anong role, ikaw pa rin 'yan
+          
+Go Youn-jung, yeah, Go Youn-jung
+Isang pangalan na madaling tandaan
+Sa dami ng artista sa mundo
+Ikaw ang pinili kong kantahan</p>
+      </section>
+
+      <section class="section">
+        <div class="section-title">Outro</div>
+        <p>Go Youn-jung...
+Yeah...
+Go Youn-jung...
+
+This one's for you.</p>
+      </section>
+
+    </main>
+
+    <section class="story">
+      <h2>The Story Behind Song</h2>
+
+      <p>Go Youn-jung is my crush. That's actually the reason I made this tribute song.</p>
+      <p>It started with admiration for her beauty, smile, and the charm she brings to every character she plays. From Naksu to Hui-soo, Yu-ri, and Ye-seul, every role gave me another reason to admire her.</p>
+      <p>I didn't make this song to tell a complicated love story. I simply wanted to turn my admiration and little crush into something creative a song dedicated to the actress who caught my attention.</p>
+      <p>Go Youn-jung is a celebration of the many stories she has shared with audiences, and the one face that inspired this song.</p>
+      <p>This one's for you, Go Youn-jung.</p>
+    </section>
+
+    <a href="../lyrics.html" class="back">← Back to Lyrics Archive</a>
+
+    <footer>
+      <strong>ILTVIBE</strong><br>
+      I LIKE THE VIBE<br><br>
+      Songwriting / Lyrics / Composition: 알윈 아놀린<br>
+      © 2026 ILTVIBE - All rights reserved.
+    </footer>
+
+  </div>
+
+  <script>
+    // =========================================
+    // ILTVIBE RANDOM RGB COLOR THEME
+    // Same theme palette and selection behavior
+    // as the 1004 lyrics page.
+    // =========================================
+
+    const themes = [
+      {
+        name: "Electric Purple",
+        accent: "#A78BFA",
+        rgb: "167, 139, 250"
+      },
+      {
+        name: "Neon Blue",
+        accent: "#60A5FA",
+        rgb: "96, 165, 250"
+      },
+      {
+        name: "Cyber Cyan",
+        accent: "#22D3EE",
+        rgb: "34, 211, 238"
+      },
+      {
+        name: "Neon Pink",
+        accent: "#F472B6",
+        rgb: "244, 114, 182"
+      },
+      {
+        name: "Champagne Gold",
+        accent: "#FBBF24",
+        rgb: "251, 191, 36"
+      },
+      {
+        name: "Emerald Green",
+        accent: "#34D399",
+        rgb: "52, 211, 153"
+      },
+      {
+        name: "Deep Crimson",
+        accent: "#FB7185",
+        rgb: "251, 113, 133"
+      },
+      {
+        name: "Violet",
+        accent: "#C084FC",
+        rgb: "192, 132, 252"
+      }
+    ];
+
+    let previousTheme = null;
+
+    try {
+      previousTheme = localStorage.getItem("iltvibeTheme");
+    } catch (error) {
+      previousTheme = null;
+    }
+
+    let availableThemes = themes.filter(
+      theme => theme.name !== previousTheme
+    );
+
+    if (availableThemes.length === 0) {
+      availableThemes = themes;
+    }
+
+    const selectedTheme =
+      availableThemes[
+        Math.floor(Math.random() * availableThemes.length)
+      ];
+
+    const root = document.documentElement;
+
+    root.style.setProperty(
+      "--accent",
+      selectedTheme.accent
+    );
+
+    root.style.setProperty(
+      "--accent-rgb",
+      selectedTheme.rgb
+    );
+
+    root.style.setProperty(
+      "--accent-soft",
+      `rgba(${selectedTheme.rgb}, 0.10)`
+    );
+
+    root.style.setProperty(
+      "--accent-border",
+      `rgba(${selectedTheme.rgb}, 0.35)`
+    );
+
+    root.style.setProperty(
+      "--accent-glow",
+      `rgba(${selectedTheme.rgb}, 0.22)`
+    );
+
+    root.style.setProperty(
+      "--accent-backlight",
+      `rgba(${selectedTheme.rgb}, 0.16)`
+    );
+
+    try {
+      localStorage.setItem(
+        "iltvibeTheme",
+        selectedTheme.name
+      );
+    } catch (error) {
+      // Theme still works if localStorage is unavailable.
+    }
+  </script>
+
+</body>
+</html>
