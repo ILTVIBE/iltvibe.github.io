@@ -191,33 +191,32 @@ body::before {
     box-shadow: 0 0 15px var(--accent-glow);
 }
 
-/* HOME BUTTON */
+/* HOME BUTTON - DEMO ARCHIVE SIZE */
 
 .back {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 160px;
-    min-height: 52px;
+    display: inline-block;
+    width: fit-content;
     margin: 38px auto 0;
-    padding: 12px 20px;
-    color: #e5e5e5;
+    padding: 11px 24px;
+    border: 1px solid var(--accent-border);
+    border-radius: 8px;
+    color: #fff;
     text-decoration: none;
     text-align: center;
-    font-size: 16px;
+    font-size: 13px;
     font-weight: 400;
     letter-spacing: 0;
     background: transparent;
-    border: 1px solid #24517D;
-    border-radius: 11px;
     transition: 0.2s ease;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
 }
 
 .back:hover {
-    color: #fff;
-    background: rgba(96, 165, 250, 0.07);
-    border-color: #3B82C4;
-    box-shadow: 0 0 16px rgba(59, 130, 196, 0.12);
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    box-shadow: 0 0 15px var(--accent-glow);
 }
 
 /* FOOTER */
