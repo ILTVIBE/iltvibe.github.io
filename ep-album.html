@@ -154,22 +154,35 @@ body::before {
     box-shadow: 0 0 15px var(--accent-glow);
 }
 
-/* BACK BUTTON */
+/* HOME BUTTON */
 
-.back {
+.home-button {
     display: block;
     width: fit-content;
+    min-width: 130px;
     margin: 40px auto 0;
-    color: #999;
+    padding: 12px 30px;
+    text-align: center;
+    border: 1px solid var(--accent-border);
+    border-radius: 10px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    box-shadow:
+        0 0 15px var(--accent-glow),
+        inset 0 0 12px rgba(var(--accent-rgb), 0.05);
     text-decoration: none;
-    font-size: 13px;
-    letter-spacing: 1px;
-    transition: 0.2s ease;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    transition: 0.25s ease;
 }
 
-.back:hover {
-    color: var(--accent);
-    text-shadow: 0 0 12px var(--accent-glow);
+.home-button:hover {
+    color: #000;
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 22px var(--accent-glow);
+    transform: translateY(-2px);
 }
 
 /* FOOTER */
@@ -288,10 +301,10 @@ footer {
 
     </div>
 
-    <!-- BACK TO HOME -->
+    <!-- HOME BUTTON -->
 
-    <a class="back" href="index.html">
-        ← BACK TO ILTVIBE
+    <a class="home-button" href="index.html">
+        HOME
     </a>
 
     <footer>
