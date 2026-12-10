@@ -111,10 +111,9 @@ body::before {
     text-shadow:0 0 10px var(--accent-glow);
 }
 
-/* =====================================================
-   REAL SVG LIGHTNING SYSTEM
-   Sharp white-core bolts + track-specific electric aura
-===================================================== */
+/* =================================================
+   SVG ELECTRIC LIGHTNING
+================================================= */
 
 .electric-svg {
     position:absolute;
@@ -133,53 +132,49 @@ body::before {
     vector-effect:non-scaling-stroke;
 }
 
-.electric-svg .bolt-aura {
+.bolt-aura {
     stroke:var(--accent);
-    stroke-width:3.5;
+    stroke-width:4;
     opacity:.9;
     filter:drop-shadow(0 0 3px var(--accent))
            drop-shadow(0 0 7px var(--accent));
 }
 
-.electric-svg .bolt-core {
+.bolt-core {
     stroke:#fff;
-    stroke-width:1.35;
+    stroke-width:1.5;
     opacity:1;
     filter:drop-shadow(0 0 2px #fff);
 }
 
-.electric-svg .bolt-hot {
+.bolt-forks {
     stroke:#fff;
-    stroke-width:2;
+    stroke-width:1.4;
     opacity:.95;
-    filter:drop-shadow(0 0 3px #fff)
-           drop-shadow(0 0 5px var(--accent));
+    filter:drop-shadow(0 0 3px var(--accent))
+           drop-shadow(0 0 6px var(--accent));
 }
 
-@keyframes boltTravel {
-    to { stroke-dashoffset:-180; }
-}
-
-@keyframes boltFlicker {
+@keyframes electricFlicker {
     0%,100% { opacity:1; }
-    12% { opacity:.35; }
-    20% { opacity:1; }
-    43% { opacity:.65; }
-    49% { opacity:1; }
-    72% { opacity:.25; }
-    79% { opacity:1; }
+    12% { opacity:.25; }
+    19% { opacity:1; }
+    42% { opacity:.5; }
+    48% { opacity:1; }
+    70% { opacity:.3; }
+    78% { opacity:1; }
 }
 
-@keyframes boltFlash {
-    0%,100% { opacity:.8; }
+@keyframes electricFlash {
+    0%,100% { opacity:.85; }
     30% { opacity:1; }
     33% { opacity:.15; }
-    38% { opacity:1; }
-    65% { opacity:.5; }
-    70% { opacity:1; }
+    39% { opacity:1; }
+    65% { opacity:.4; }
+    72% { opacity:1; }
 }
 
-/* OUTER TRACK BOX */
+/* OUTER TRACK */
 
 .track {
     position:relative;
@@ -197,15 +192,14 @@ body::before {
     transition:transform .25s ease,box-shadow .25s ease;
 }
 
-.track > * {
+.track > *:not(.electric-svg) {
     position:relative;
     z-index:2;
 }
 
 .track:hover {
     transform:translateY(-2px);
-    box-shadow:0 0 10px var(--accent-glow),
-               inset 0 0 12px rgba(var(--accent-rgb),.05);
+    box-shadow:0 0 12px var(--accent-glow);
 }
 
 .track.playing {
@@ -214,15 +208,15 @@ body::before {
                0 0 42px rgba(var(--accent-rgb),.2);
 }
 
-.track.playing .electric-svg .bolt-aura {
+.track.playing .bolt-aura {
     stroke-width:5;
     filter:drop-shadow(0 0 4px #fff)
            drop-shadow(0 0 9px var(--accent))
            drop-shadow(0 0 16px var(--accent));
 }
 
-.track.playing .electric-svg .bolt-core {
-    stroke-width:1.8;
+.track.playing .bolt-core {
+    stroke-width:1.9;
 }
 
 .track-number {
@@ -239,10 +233,11 @@ body::before {
     font-size:15px;
     font-weight:600;
     line-height:1.35;
-    transition:color .2s ease;
 }
 
-.track:hover .track-title { color:var(--accent); }
+.track:hover .track-title {
+    color:var(--accent);
+}
 
 .audio-area {
     width:100%;
@@ -252,7 +247,7 @@ body::before {
     gap:12px;
 }
 
-/* INNER PLAYER CAPSULE */
+/* INNER PLAYER */
 
 .custom-player {
     position:relative;
@@ -268,7 +263,6 @@ body::before {
     border:1px solid rgba(var(--accent-rgb),.3);
     box-shadow:0 0 12px rgba(var(--accent-rgb),.12),
                inset 0 0 12px rgba(255,255,255,.025);
-    z-index:0;
 }
 
 .custom-player > *:not(.electric-svg) {
@@ -284,13 +278,6 @@ body::before {
     box-shadow:0 0 14px var(--accent),
                0 0 26px var(--accent-glow),
                inset 0 0 15px rgba(var(--accent-rgb),.15);
-}
-
-.track.playing .custom-player .bolt-aura {
-    stroke-width:4.5;
-    filter:drop-shadow(0 0 4px #fff)
-           drop-shadow(0 0 9px var(--accent))
-           drop-shadow(0 0 17px var(--accent));
 }
 
 /* PLAY BUTTON */
@@ -309,8 +296,6 @@ body::before {
     justify-content:center;
     align-items:center;
     padding:0;
-    transition:.2s ease;
-    z-index:4 !important;
 }
 
 .play-button:hover {
@@ -327,7 +312,6 @@ body::before {
     white-space:nowrap;
     min-width:75px;
     font-variant-numeric:tabular-nums;
-    z-index:4 !important;
 }
 
 /* SEEK BAR */
@@ -342,7 +326,6 @@ body::before {
     cursor:pointer;
     touch-action:pan-y;
     isolation:isolate;
-    z-index:3 !important;
 }
 
 .seek-track {
@@ -353,14 +336,7 @@ body::before {
     border-radius:20px;
     background:#555e5e;
     box-shadow:0 0 4px rgba(var(--accent-rgb),.3);
-    overflow:visible;
 }
-
-.seek-fill {
-    display:none;
-}
-
-/* Actual jagged slider lightning */
 
 .seek-lightning {
     position:absolute;
@@ -379,39 +355,34 @@ body::before {
     vector-effect:non-scaling-stroke;
 }
 
-.seek-lightning .slider-aura {
+.slider-aura {
     stroke:var(--accent);
     stroke-width:4;
-    opacity:.9;
     filter:drop-shadow(0 0 3px var(--accent))
            drop-shadow(0 0 7px var(--accent));
 }
 
-.seek-lightning .slider-core {
+.slider-core {
     stroke:#fff;
     stroke-width:1.5;
     filter:drop-shadow(0 0 2px #fff);
 }
 
-.seek-lightning .slider-fork {
+.slider-forks {
     stroke:#fff;
-    stroke-width:1.15;
-    filter:drop-shadow(0 0 3px var(--accent));
-    opacity:.95;
+    stroke-width:1.2;
+    filter:drop-shadow(0 0 3px var(--accent))
+           drop-shadow(0 0 6px var(--accent));
 }
 
-.track.playing .seek-lightning .slider-aura {
+.track.playing .slider-aura {
     stroke-width:5.5;
     filter:drop-shadow(0 0 4px #fff)
            drop-shadow(0 0 9px var(--accent))
            drop-shadow(0 0 15px var(--accent));
 }
 
-.track.playing .seek-lightning .slider-core {
-    stroke-width:1.9;
-}
-
-/* KNOB: bright electric core */
+/* KNOB */
 
 .seek-knob {
     position:absolute;
@@ -439,7 +410,6 @@ body::before {
     inset:-4px;
     border:1px solid #fff;
     border-radius:50%;
-    box-shadow:0 0 5px var(--accent);
     animation:knobPulse .65s steps(3,end) infinite;
 }
 
@@ -464,11 +434,7 @@ body::before {
                0 0 32px var(--accent);
 }
 
-.track.playing .seek-knob::before {
-    animation-duration:.3s;
-}
-
-/* RANGE INPUT */
+/* SEEK INPUT */
 
 .seek-wrap input {
     position:absolute;
@@ -506,18 +472,16 @@ body::before {
     transition:.25s ease;
 }
 
-.loop-toggle:hover {
+.loop-toggle:hover,
+.loop-toggle.active {
     color:var(--accent);
     border-color:var(--accent);
 }
 
 .loop-toggle.active {
-    color:var(--accent);
-    border-color:var(--accent);
     background:var(--accent-soft);
     box-shadow:0 0 8px var(--accent-glow),
                0 0 17px var(--accent-backlight);
-    text-shadow:0 0 8px var(--accent-glow);
 }
 
 .remastered-label {
@@ -564,7 +528,7 @@ footer {
 
 /* MOBILE */
 
-@media (max-width:500px) {
+@media(max-width:500px) {
     .container { padding:35px 15px 50px; }
     .logo { font-size:32px; }
     .album-title { font-size:27px; }
@@ -576,23 +540,11 @@ footer {
     .seek-knob { width:17px; height:17px; }
 }
 
-@media (prefers-reduced-motion:reduce) {
+@media(prefers-reduced-motion:reduce) {
     .seek-knob::before,
     .seek-knob::after {
         animation:none !important;
     }
-}
-
-.logo,
-.album-cover img,
-.album-title,
-.album-info,
-.back,
-footer {
-    transition:color .45s ease,
-               border-color .45s ease,
-               box-shadow .45s ease,
-               text-shadow .45s ease;
 }
 </style>
 </head>
@@ -628,9 +580,9 @@ footer {
 </div>
 
 <script>
-/* =====================================================
-   EDIT YOUR MP3 LINKS HERE
-===================================================== */
+/* =================================================
+   MP3 LINKS
+================================================= */
 
 const tracks = [
     {title:"Go Youn-jung",color:"#22D3EE",rgb:"34,211,238",url:"PASTE-MP3-LINK-HERE"},
@@ -649,8 +601,8 @@ const tracks = [
     {title:"Go Youn-jung (Alternative Version)",color:"#A3E635",rgb:"163,230,53",url:"PASTE-MP3-LINK-HERE"}
 ];
 
-const list = document.getElementById("track-list");
-const root = document.documentElement;
+const list=document.getElementById("track-list");
+const root=document.documentElement;
 
 function setAccent(element,color,rgb) {
     element.style.setProperty("--accent",color);
@@ -661,50 +613,24 @@ function setAccent(element,color,rgb) {
     element.style.setProperty("--accent-backlight",`rgba(${rgb},.13)`);
 }
 
-/* =====================================================
-   SVG LIGHTNING GENERATOR
-   Creates irregular, sharp electrical paths.
-===================================================== */
-
 function randomBetween(min,max) {
-    return min + Math.random() * (max-min);
+    return min+Math.random()*(max-min);
 }
 
-function makeJaggedLine(x1,y1,x2,y2,steps=15,spread=5) {
-    const points = [];
+/* =================================================
+   JAGGED RECTANGLE BORDER GENERATOR
+================================================= */
 
-    for (let i=0;i<=steps;i++) {
-        const t = i/steps;
-        const x = x1 + (x2-x1)*t;
-        const y = y1 + (y2-y1)*t;
+function makeBorderBolt(width,height,radius,amplitude) {
+    const w=Math.max(20,width);
+    const h=Math.max(20,height);
+    const pad=2.5;
+    const r=Math.max(3,Math.min(radius,(Math.min(w,h)/2)-pad));
 
-        if (i===0 || i===steps) {
-            points.push([x,y]);
-        } else {
-            points.push([
-                x + randomBetween(-spread,spread),
-                y + randomBetween(-spread,spread)
-            ]);
-        }
-    }
-
-    return points.map((p,i) =>
-        (i===0 ? "M" : "L") +
-        p[0].toFixed(1) + " " + p[1].toFixed(1)
-    ).join(" ");
-}
-
-/* Jagged path following the rounded rectangle perimeter */
-
-function makeBorderBolt(width,height,radius,padding,amplitude) {
-    const w = Math.max(20,width);
-    const h = Math.max(20,height);
-    const r = Math.min(radius,Math.min(w,h)/2)-padding;
-
-    const points = [];
+    const points=[];
 
     function addLine(x1,y1,x2,y2,count) {
-        for (let i=0;i<=count;i++) {
+        for(let i=0;i<=count;i++) {
             const t=i/count;
             points.push([
                 x1+(x2-x1)*t,
@@ -714,7 +640,7 @@ function makeBorderBolt(width,height,radius,padding,amplitude) {
     }
 
     function addArc(cx,cy,rad,start,end,count) {
-        for (let i=1;i<=count;i++) {
+        for(let i=1;i<=count;i++) {
             const angle=(start+(end-start)*(i/count))*Math.PI/180;
             points.push([
                 cx+Math.cos(angle)*rad,
@@ -723,65 +649,87 @@ function makeBorderBolt(width,height,radius,padding,amplitude) {
         }
     }
 
-    addLine(r+padding,padding,w-r-padding,padding,Math.max(5,Math.floor(w/13)));
-    addArc(w-r-padding,r+padding,r,-90,0,5);
+    addLine(r+pad,pad,w-r-pad,pad,Math.max(5,Math.floor(w/13)));
+    addArc(w-r-pad,r+pad,r,-90,0,6);
 
-    addLine(w-padding,r+padding,w-padding,h-r-padding,Math.max(4,Math.floor(h/12)));
-    addArc(w-r-padding,h-r-padding,r,0,90,5);
+    addLine(w-pad,r+pad,w-pad,h-r-pad,Math.max(4,Math.floor(h/12)));
+    addArc(w-r-pad,h-r-pad,r,0,90,6);
 
-    addLine(w-r-padding,h-padding,r+padding,h-padding,Math.max(5,Math.floor(w/13)));
-    addArc(r+padding,h-r-padding,r,90,180,5);
+    addLine(w-r-pad,h-pad,r+pad,h-pad,Math.max(5,Math.floor(w/13)));
+    addArc(r+pad,h-r-pad,r,90,180,6);
 
-    addLine(padding,h-r-padding,padding,r+padding,Math.max(4,Math.floor(h/12)));
-    addArc(r+padding,r+padding,r,180,270,5);
+    addLine(pad,h-r-pad,pad,r+pad,Math.max(4,Math.floor(h/12)));
+    addArc(r+pad,r+pad,r,180,270,6);
 
-    const jittered=points.map((point,index) => {
+    const jagged=points.map((point,index)=>{
         const previous=points[(index-1+points.length)%points.length];
         const next=points[(index+1)%points.length];
 
         const dx=next[0]-previous[0];
         const dy=next[1]-previous[1];
-        const length=Math.sqrt(dx*dx+dy*dy)||1;
+        const length=Math.hypot(dx,dy)||1;
 
         const nx=-dy/length;
         const ny=dx/length;
         const offset=randomBetween(-amplitude,amplitude);
 
         return [
-            point[0]+nx*offset+randomBetween(-1.1,1.1),
-            point[1]+ny*offset+randomBetween(-1.1,1.1)
+            point[0]+nx*offset+randomBetween(-.8,.8),
+            point[1]+ny*offset+randomBetween(-.8,.8)
         ];
     });
 
-    let path=jittered.map((p,i) =>
+    const main=jagged.map((p,i)=>
         (i===0?"M":"L")+p[0].toFixed(1)+" "+p[1].toFixed(1)
-    ).join(" ");
+    ).join(" ")+" Z";
 
-    path+=" Z";
-
-    /* Short branching forks from random perimeter positions */
     const forks=[];
-    const forkCount=7;
 
-    for(let i=0;i<forkCount;i++) {
-        const index=Math.floor(Math.random()*jittered.length);
-        const p=jittered[index];
-        const direction=Math.random()>.5?1:-1;
-        const length=randomBetween(5,13);
-
-        const endX=p[0]+randomBetween(-length,length);
-        const endY=p[1]+direction*length;
+    for(let i=0;i<9;i++) {
+        const p=jagged[Math.floor(Math.random()*jagged.length)];
+        const side=Math.random()>.5?1:-1;
 
         forks.push(
-            makeJaggedLine(p[0],p[1],endX,endY,4,2.5)
+            makeJaggedLine(
+                p[0],p[1],
+                p[0]+randomBetween(-8,8),
+                p[1]+side*randomBetween(5,13),
+                4,2.5
+            )
         );
     }
 
-    return {main:path,forks};
+    return {main,forks:forks.join(" ")};
 }
+
+function makeJaggedLine(x1,y1,x2,y2,steps=5,spread=2) {
+    const points=[];
+
+    for(let i=0;i<=steps;i++) {
+        const t=i/steps;
+        let x=x1+(x2-x1)*t;
+        let y=y1+(y2-y1)*t;
+
+        if(i!==0 && i!==steps) {
+            x+=randomBetween(-spread,spread);
+            y+=randomBetween(-spread,spread);
+        }
+
+        points.push([x,y]);
+    }
+
+    return points.map((p,i)=>
+        (i===0?"M":"L")+p[0].toFixed(1)+" "+p[1].toFixed(1)
+    ).join(" ");
+}
+
+/* =================================================
+   CREATE OUTER / INNER SVG LIGHTNING
+================================================= */
 
 function createBorderSVG(element,type) {
     const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+
     svg.setAttribute("class","electric-svg");
     svg.setAttribute("aria-hidden","true");
     svg.setAttribute("preserveAspectRatio","none");
@@ -789,62 +737,58 @@ function createBorderSVG(element,type) {
     svg.innerHTML=`
         <path class="bolt-aura"></path>
         <path class="bolt-core"></path>
-        <path class="bolt-hot"></path>
+        <path class="bolt-forks"></path>
     `;
 
     element.insertBefore(svg,element.firstChild);
 
+    const aura=svg.querySelector(".bolt-aura");
+    const core=svg.querySelector(".bolt-core");
+    const forks=svg.querySelector(".bolt-forks");
+
     function redraw() {
+        if(!element.isConnected) return;
+
         const rect=element.getBoundingClientRect();
         const width=Math.max(20,rect.width);
         const height=Math.max(20,rect.height);
 
         svg.setAttribute("viewBox",`0 0 ${width} ${height}`);
 
-        const isPlayer=type==="player";
-        const radius=isPlayer?40:14;
-        const padding=isPlayer?2.5:2.5;
-        const amplitude=isPlayer?3.4:3.8;
-
-        const bolt=makeBorderBolt(width,height,radius,padding,amplitude);
-
-        const aura=svg.querySelector(".bolt-aura");
-        const core=svg.querySelector(".bolt-core");
-        const hot=svg.querySelector(".bolt-hot");
+        const player=type==="player";
+        const bolt=makeBorderBolt(
+            width,
+            height,
+            player?38:13,
+            player?3.5:3.8
+        );
 
         aura.setAttribute("d",bolt.main);
         core.setAttribute("d",bolt.main);
+        forks.setAttribute("d",bolt.forks);
 
-        const forkPath=bolt.forks.join(" ");
-        hot.setAttribute("d",forkPath);
-
-        /* Electrical current moves along the outline */
-        aura.style.strokeDasharray="36 17";
-        aura.style.strokeDashoffset=String(randomBetween(0,100));
-        core.style.strokeDasharray="24 21";
-        core.style.strokeDashoffset=String(randomBetween(0,100));
+        aura.style.animation="electricFlicker .42s steps(4,end) infinite";
+        core.style.animation="electricFlash .31s steps(4,end) infinite";
+        forks.style.animation="electricFlicker .35s steps(3,end) infinite";
     }
 
     redraw();
 
-    const timer=setInterval(() => {
-        if(!element.isConnected) {
-            clearInterval(timer);
-            return;
-        }
-        redraw();
-    },type==="player"?115:145);
+    const timer=setInterval(redraw,type==="player"?95:120);
 
-    element._lightningTimer=timer;
+    return {
+        redraw,
+        destroy:()=>clearInterval(timer)
+    };
 }
 
-/* =====================================================
-   SLIDER LIGHTNING
-   A jagged bolt grows from the start to the knob.
-===================================================== */
+/* =================================================
+   SLIDER LIGHTNING GENERATOR
+================================================= */
 
 function createSliderLightning(seekWrap) {
     const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+
     svg.setAttribute("class","seek-lightning");
     svg.setAttribute("viewBox","0 0 100 30");
     svg.setAttribute("preserveAspectRatio","none");
@@ -853,29 +797,24 @@ function createSliderLightning(seekWrap) {
     svg.innerHTML=`
         <path class="slider-aura"></path>
         <path class="slider-core"></path>
-        <path class="slider-fork"></path>
+        <path class="slider-forks"></path>
     `;
 
     seekWrap.insertBefore(svg,seekWrap.querySelector(".seek-knob"));
 
     const aura=svg.querySelector(".slider-aura");
     const core=svg.querySelector(".slider-core");
-    const forks=svg.querySelector(".slider-fork");
+    const forks=svg.querySelector(".slider-forks");
 
     function redraw(progress) {
-        const end=Math.max(0.8,Math.min(99.5,progress));
-        const steps=Math.max(3,Math.floor(end/3.5));
+        const end=Math.max(0,Math.min(99.5,progress));
+        const steps=Math.max(2,Math.floor(end/3));
         const points=[];
 
         for(let i=0;i<=steps;i++) {
             const t=i/steps;
             const x=end*t;
-
-            let y=15;
-            if(i!==0 && i!==steps) {
-                y+=randomBetween(-4.5,4.5);
-            }
-
+            const y=(i===0 || i===steps)?15:15+randomBetween(-5,5);
             points.push([x,y]);
         }
 
@@ -885,43 +824,37 @@ function createSliderLightning(seekWrap) {
 
         const branches=[];
 
-        /* Lightning forks along the stream */
-        if(end>7) {
-            const branchCount=Math.max(1,Math.floor(end/17));
+        if(end>3) {
+            const branchCount=Math.max(1,Math.floor(end/15));
 
             for(let i=0;i<branchCount;i++) {
-                const point=points[
-                    Math.max(1,Math.min(points.length-2,
-                    Math.floor(randomBetween(1,points.length-1)))
-                ];
+                const index=Math.floor(
+                    randomBetween(0,Math.max(1,points.length-1))
+                );
 
+                const point=points[index];
                 const direction=Math.random()>.5?1:-1;
-                const branchLength=randomBetween(3,8);
 
                 branches.push(
                     makeJaggedLine(
                         point[0],
                         point[1],
                         point[0]+randomBetween(-4,4),
-                        point[1]+direction*branchLength,
+                        point[1]+direction*randomBetween(5,11),
                         3,
-                        1.5
+                        1.8
                     )
                 );
             }
-        }
 
-        /* Small electric forks surrounding the seek knob */
-        if(end>2) {
-            for(let i=0;i<5;i++) {
+            /* Forks around the moving knob */
+            for(let i=0;i<4;i++) {
                 const direction=i%2===0?1:-1;
-                const startX=Math.max(0,end-randomBetween(0,2.5));
-                const startY=15+randomBetween(-2,2);
 
                 branches.push(
                     makeJaggedLine(
-                        startX,
-                        startY,
+                        end,
+                        15,
                         Math.max(0,Math.min(100,end+randomBetween(-5,5))),
                         15+direction*randomBetween(6,12),
                         3,
@@ -934,35 +867,24 @@ function createSliderLightning(seekWrap) {
         aura.setAttribute("d",main);
         core.setAttribute("d",main);
         forks.setAttribute("d",branches.join(" "));
-
-        aura.style.strokeDasharray=`${randomBetween(8,18)} ${randomBetween(2,7)}`;
-        aura.style.strokeDashoffset=String(randomBetween(0,25));
-
-        core.style.strokeDasharray=`${randomBetween(5,13)} ${randomBetween(2,5)}`;
-        core.style.strokeDashoffset=String(randomBetween(0,20));
     }
 
     return redraw;
 }
 
-/* =====================================================
-   BUILD ALL 14 TRACKS
-===================================================== */
+/* =================================================
+   BUILD 14 TRACKS
+================================================= */
 
-function sparkMarkup() {
-    return "<i></i>".repeat(6);
-}
-
-tracks.forEach((track,index) => {
-    const n=String(index+1).padStart(2,"0");
-
+tracks.forEach((track,index)=>{
+    const number=String(index+1).padStart(2,"0");
     const card=document.createElement("div");
-    card.className="track";
 
+    card.className="track";
     setAccent(card,track.color,track.rgb);
 
     card.innerHTML=`
-        <div class="track-number">${n}</div>
+        <div class="track-number">${number}</div>
         <div class="track-title"></div>
 
         <div class="audio-area">
@@ -973,7 +895,6 @@ tracks.forEach((track,index) => {
 
                 <div class="seek-wrap">
                     <div class="seek-track"></div>
-
                     <div class="seek-knob"></div>
 
                     <input type="range"
@@ -1021,10 +942,14 @@ tracks.forEach((track,index) => {
         return minutes+":"+String(remaining).padStart(2,"0");
     }
 
-    const drawSlider=createSliderLightning(seekWrap);
+    const sliderDraw=createSliderLightning(seekWrap);
+
+    /* Create both SVG borders */
+    const outerLightning=createBorderSVG(card,"track");
+    const innerLightning=createBorderSVG(player,"player");
 
     function updateSeek() {
-        if(!Number.isFinite(audio.duration) || audio.duration<=0) return;
+        if(!Number.isFinite(audio.duration)||audio.duration<=0) return;
 
         const percentage=(audio.currentTime/audio.duration)*100;
 
@@ -1034,28 +959,11 @@ tracks.forEach((track,index) => {
         timeDisplay.textContent=
             formatTime(audio.currentTime)+" / "+
             formatTime(audio.duration);
+
+        sliderDraw(percentage);
     }
 
-    /* SVG borders on outer card and inner capsule */
-    createBorderSVG(card,"track");
-    createBorderSVG(player,"player");
-
-    /* Redraw the slider bolt continuously */
-    let sliderTimer=setInterval(() => {
-        if(!seekWrap.isConnected) {
-            clearInterval(sliderTimer);
-            return;
-        }
-
-        const percentage=
-            Number(seekInput.value)||0;
-
-        drawSlider(percentage);
-    },card.classList.contains("playing")?65:110);
-
-    card._sliderTimer=sliderTimer;
-
-    loopButton.addEventListener("click",() => {
+    loopButton.addEventListener("click",()=>{
         audio.loop=!audio.loop;
 
         loopButton.classList.toggle("active",audio.loop);
@@ -1063,18 +971,18 @@ tracks.forEach((track,index) => {
         loopButton.setAttribute("aria-pressed",String(audio.loop));
     });
 
-    playButton.addEventListener("click",() => {
+    playButton.addEventListener("click",()=>{
         if(!audio.getAttribute("src")) {
             alert("Add your MP3 link first.");
             return;
         }
 
         if(audio.paused) {
-            document.querySelectorAll(".track audio").forEach(other => {
+            document.querySelectorAll(".track audio").forEach(other=>{
                 if(other!==audio) other.pause();
             });
 
-            audio.play().catch(() => {
+            audio.play().catch(()=>{
                 alert("Unable to play this MP3. Check the link.");
             });
         } else {
@@ -1082,8 +990,8 @@ tracks.forEach((track,index) => {
         }
     });
 
-    audio.addEventListener("play",() => {
-        document.querySelectorAll(".track").forEach(other => {
+    audio.addEventListener("play",()=>{
+        document.querySelectorAll(".track").forEach(other=>{
             if(other!==card) other.classList.remove("playing");
         });
 
@@ -1092,59 +1000,38 @@ tracks.forEach((track,index) => {
         card.classList.add("playing");
         playButton.textContent="Ⅱ";
         playButton.setAttribute("aria-label","Pause");
-
-        /* Intensify SVG lightning redraw while playing */
-        if(card._sliderTimer) clearInterval(card._sliderTimer);
-
-        card._sliderTimer=setInterval(() => {
-            if(!seekWrap.isConnected) {
-                clearInterval(card._sliderTimer);
-                return;
-            }
-            drawSlider(Number(seekInput.value)||0);
-        },55);
     });
 
-    audio.addEventListener("pause",() => {
+    audio.addEventListener("pause",()=>{
         card.classList.remove("playing");
         playButton.textContent="▶";
         playButton.setAttribute("aria-label","Play");
-
-        if(card._sliderTimer) clearInterval(card._sliderTimer);
-
-        card._sliderTimer=setInterval(() => {
-            if(!seekWrap.isConnected) {
-                clearInterval(card._sliderTimer);
-                return;
-            }
-            drawSlider(Number(seekInput.value)||0);
-        },110);
     });
 
-    audio.addEventListener("loadedmetadata",() => {
+    audio.addEventListener("loadedmetadata",()=>{
         timeDisplay.textContent="0:00 / "+formatTime(audio.duration);
     });
 
     audio.addEventListener("timeupdate",updateSeek);
 
-    seekInput.addEventListener("input",() => {
-        if(!Number.isFinite(audio.duration) || audio.duration<=0) return;
+    seekInput.addEventListener("input",()=>{
+        if(!Number.isFinite(audio.duration)||audio.duration<=0) return;
 
         const percentage=Number(seekInput.value);
 
         audio.currentTime=(percentage/100)*audio.duration;
         seekKnob.style.left=percentage+"%";
-        drawSlider(percentage);
+        sliderDraw(percentage);
     });
 
-    audio.addEventListener("ended",() => {
+    audio.addEventListener("ended",()=>{
         card.classList.remove("playing");
         playButton.textContent="▶";
         playButton.setAttribute("aria-label","Play");
 
-        seekKnob.style.left="0%";
         seekInput.value=0;
-        drawSlider(0);
+        seekKnob.style.left="0%";
+        sliderDraw(0);
 
         timeDisplay.textContent="0:00 / "+formatTime(audio.duration);
 
@@ -1155,22 +1042,30 @@ tracks.forEach((track,index) => {
                 const nextAudio=nextCard.querySelector("audio");
 
                 if(nextAudio && nextAudio.getAttribute("src")) {
-                    nextAudio.play().catch(() => {});
+                    nextAudio.play().catch(()=>{});
                 }
             }
         }
     });
 
-    audio.addEventListener("error",() => {
+    audio.addEventListener("error",()=>{
         timeDisplay.textContent="Audio unavailable";
     });
 
+    /* Append before measuring SVG dimensions */
     list.appendChild(card);
+
+    /* Correct initial SVG dimensions after insertion */
+    requestAnimationFrame(()=>{
+        outerLightning.redraw();
+        innerLightning.redraw();
+        sliderDraw(0);
+    });
 });
 
-/* =====================================================
-   RANDOM RGB PAGE THEME
-===================================================== */
+/* =================================================
+   RANDOM RGB THEME
+================================================= */
 
 const themes=[
     {name:"Electric Purple",color:"#A78BFA",rgb:"167, 139, 250"},
@@ -1204,19 +1099,28 @@ try {
     localStorage.setItem("iltvibeTheme",selectedTheme.name);
 } catch(error) {}
 
-/* =====================================================
-   CLEANUP + RESPONSIVE RESIZE
-===================================================== */
+/* =================================================
+   RESIZE FIX
+================================================= */
 
-window.addEventListener("resize",() => {
-    document.querySelectorAll(".track").forEach(card => {
-        const svg=card.querySelector(":scope > .electric-svg");
-        if(svg) svg.setAttribute("viewBox","0 0 1 1");
+let resizeTimer;
 
-        const player=card.querySelector(".custom-player");
-        const playerSvg=player?.querySelector(".electric-svg");
-        if(playerSvg) playerSvg.setAttribute("viewBox","0 0 1 1");
-    });
+window.addEventListener("resize",()=>{
+    clearTimeout(resizeTimer);
+
+    resizeTimer=setTimeout(()=>{
+        document.querySelectorAll(".track").forEach(card=>{
+            card.querySelectorAll(".electric-svg").forEach(svg=>{
+                const element=svg.parentElement;
+                const rect=element.getBoundingClientRect();
+
+                svg.setAttribute(
+                    "viewBox",
+                    `0 0 ${Math.max(20,rect.width)} ${Math.max(20,rect.height)}`
+                );
+            });
+        });
+    },100);
 });
 </script>
 
