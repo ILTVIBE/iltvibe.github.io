@@ -125,37 +125,44 @@ body::before {
     letter-spacing: 1px;
 }
 
-/* TRACKLIST */
+/* TRACK CARDS */
 
 .track {
+    --track-color: #22D3EE;
+    --track-rgb: 34, 211, 238;
+
     display: flex;
     align-items: center;
     gap: 14px;
     background: #101010;
-    border: 1px solid rgba(var(--accent-rgb), 0.17);
+    border: 1px solid rgba(var(--track-rgb), 0.22);
     border-radius: 14px;
     padding: 16px 17px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
     transition:
-        background 0.2s ease,
-        transform 0.2s ease,
-        border-color 0.2s ease,
-        box-shadow 0.2s ease;
+        background 0.25s ease,
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
 }
 
-.track:hover {
-    background: var(--accent-soft);
-    border-color: var(--accent-border);
-    transform: translateY(-2px);
-    box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.08);
+.track:hover,
+.track.playing {
+    background: rgba(var(--track-rgb), 0.07);
+    border-color: rgba(var(--track-rgb), 0.65);
+    box-shadow:
+        0 0 12px rgba(var(--track-rgb), 0.15),
+        0 0 28px rgba(var(--track-rgb), 0.08),
+        inset 0 0 15px rgba(var(--track-rgb), 0.035);
 }
 
 .track-number {
     width: 30px;
-    color: var(--accent);
+    color: var(--track-color);
     font-size: 13px;
     text-align: center;
     flex-shrink: 0;
+    text-shadow: 0 0 10px rgba(var(--track-rgb), 0.5);
 }
 
 .track-title {
@@ -165,20 +172,130 @@ body::before {
     font-weight: 600;
     line-height: 1.35;
     transition: color 0.2s ease;
+    min-width: 0;
 }
 
-.track:hover .track-title {
-    color: var(--accent);
+.track:hover .track-title,
+.track.playing .track-title {
+    color: var(--track-color);
 }
 
-/* MP3 PLAYER */
+/* CUSTOM NEON AUDIO PLAYER */
 
-.track audio {
-    width: 210px;
-    max-width: 48%;
-    height: 36px;
+.audio-player {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 260px;
+    max-width: 52%;
     flex-shrink: 0;
-    accent-color: var(--accent);
+    padding: 8px 10px;
+    border-radius: 30px;
+    background: #080808;
+    border: 1px solid rgba(var(--track-rgb), 0.35);
+    box-shadow:
+        0 0 9px rgba(var(--track-rgb), 0.12),
+        inset 0 0 10px rgba(var(--track-rgb), 0.035);
+}
+
+.audio-player audio {
+    display: none;
+}
+
+.play-button,
+.mute-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 0;
+    background: transparent;
+    color: var(--track-color);
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.play-button {
+    width: 30px;
+    height: 30px;
+    font-size: 19px;
+    text-shadow: 0 0 10px var(--track-color);
+}
+
+.mute-button {
+    width: 25px;
+    height: 30px;
+    font-size: 15px;
+}
+
+.play-button:hover,
+.mute-button:hover {
+    color: #fff;
+    filter: drop-shadow(0 0 7px var(--track-color));
+}
+
+.time-display {
+    color: #aaa;
+    font-size: 10px;
+    white-space: nowrap;
+    min-width: 68px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.progress {
+    flex: 1;
+    min-width: 35px;
+    height: 4px;
+    appearance: none;
+    -webkit-appearance: none;
+    border-radius: 10px;
+    outline: none;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.16);
+    accent-color: var(--track-color);
+}
+
+.progress::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--track-color);
+    box-shadow:
+        0 0 7px var(--track-color),
+        0 0 15px rgba(var(--track-rgb), 0.6);
+}
+
+.progress::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--track-color);
+    box-shadow: 0 0 10px var(--track-color);
+}
+
+.download-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 27px;
+    height: 30px;
+    color: var(--track-color);
+    text-decoration: none;
+    font-size: 16px;
+    border-radius: 50%;
+    transition: 0.2s ease;
+    text-shadow: 0 0 8px var(--track-color);
+}
+
+.download-link:hover {
+    color: #fff;
+    filter: drop-shadow(0 0 7px var(--track-color));
+    transform: translateY(-2px);
 }
 
 /* HOME BUTTON */
@@ -247,10 +364,17 @@ footer {
         min-width: 0;
     }
 
-    .track audio {
+    .audio-player {
         width: 100%;
         max-width: 100%;
         margin-top: 5px;
+        gap: 8px;
+        padding: 8px 9px;
+    }
+
+    .time-display {
+        min-width: 75px;
+        font-size: 11px;
     }
 }
 
@@ -295,92 +419,148 @@ footer {
         ILTVIBE · 08 TRACKS · REMASTERED
     </div>
 
-    <!-- TRACK 01 -->
+    <!-- TRACK 01 - NEON PURPLE -->
 
-    <div class="track">
+    <div class="track" style="--track-color:#C084FC; --track-rgb:192,132,252;">
         <div class="track-number">01</div>
         <div class="track-title">FUBU</div>
-        <audio controls preload="none">
-            <source src="https://wifi-888.github.io/fuburemastered.mp3" type="audio/mpeg">
-            Your browser does not support audio playback.
-        </audio>
+
+        <div class="audio-player">
+            <audio preload="none">
+                <source src="https://wifi-888.github.io/fuburemastered.mp3" type="audio/mpeg">
+            </audio>
+            <button class="play-button" aria-label="Play FUBU">▶</button>
+            <span class="time-display">0:00 / 0:00</span>
+            <input class="progress" type="range" min="0" max="100" value="0" aria-label="Seek FUBU">
+            <button class="mute-button" aria-label="Mute FUBU">♫</button>
+            <a class="download-link" href="https://wifi-888.github.io/fuburemastered.mp3" download aria-label="Download FUBU">↓</a>
+        </div>
     </div>
 
-    <!-- TRACK 02 -->
+    <!-- TRACK 02 - NEON BLUE -->
 
-    <div class="track">
+    <div class="track" style="--track-color:#60A5FA; --track-rgb:96,165,250;">
         <div class="track-number">02</div>
         <div class="track-title">Makaibang Mundo</div>
-        <audio controls preload="none">
-            <source src="https://wifi-888.github.io/magkaibangmundoremastered.mp3" type="audio/mpeg">
-            Your browser does not support audio playback.
-        </audio>
+
+        <div class="audio-player">
+            <audio preload="none">
+                <source src="https://wifi-888.github.io/magkaibangmundoremastered.mp3" type="audio/mpeg">
+            </audio>
+            <button class="play-button" aria-label="Play Makaibang Mundo">▶</button>
+            <span class="time-display">0:00 / 0:00</span>
+            <input class="progress" type="range" min="0" max="100" value="0" aria-label="Seek Makaibang Mundo">
+            <button class="mute-button" aria-label="Mute Makaibang Mundo">♫</button>
+            <a class="download-link" href="https://wifi-888.github.io/magkaibangmundoremastered.mp3" download aria-label="Download Makaibang Mundo">↓</a>
+        </div>
     </div>
 
-    <!-- TRACK 03 -->
+    <!-- TRACK 03 - NEON PINK -->
 
-    <div class="track">
+    <div class="track" style="--track-color:#F472B6; --track-rgb:244,114,182;">
         <div class="track-number">03</div>
         <div class="track-title">Zhynn</div>
-        <audio controls preload="none">
-            <source src="https://wifi-888.github.io/zhynnremastered.mp3" type="audio/mpeg">
-            Your browser does not support audio playback.
-        </audio>
+
+        <div class="audio-player">
+            <audio preload="none">
+                <source src="https://wifi-888.github.io/zhynnremastered.mp3" type="audio/mpeg">
+            </audio>
+            <button class="play-button" aria-label="Play Zhynn">▶</button>
+            <span class="time-display">0:00 / 0:00</span>
+            <input class="progress" type="range" min="0" max="100" value="0" aria-label="Seek Zhynn">
+            <button class="mute-button" aria-label="Mute Zhynn">♫</button>
+            <a class="download-link" href="https://wifi-888.github.io/zhynnremastered.mp3" download aria-label="Download Zhynn">↓</a>
+        </div>
     </div>
 
-    <!-- TRACK 04 -->
+    <!-- TRACK 04 - NEON RED -->
 
-    <div class="track">
+    <div class="track" style="--track-color:#FB7185; --track-rgb:251,113,133;">
         <div class="track-number">04</div>
         <div class="track-title">Ikaw Pa Rin</div>
-        <audio controls preload="none">
-            <source src="https://wifi-888.github.io/ikawparinremastered.mp3" type="audio/mpeg">
-            Your browser does not support audio playback.
-        </audio>
+
+        <div class="audio-player">
+            <audio preload="none">
+                <source src="https://wifi-888.github.io/ikawparinremastered.mp3" type="audio/mpeg">
+            </audio>
+            <button class="play-button" aria-label="Play Ikaw Pa Rin">▶</button>
+            <span class="time-display">0:00 / 0:00</span>
+            <input class="progress" type="range" min="0" max="100" value="0" aria-label="Seek Ikaw Pa Rin">
+            <button class="mute-button" aria-label="Mute Ikaw Pa Rin">♫</button>
+            <a class="download-link" href="https://wifi-888.github.io/ikawparinremastered.mp3" download aria-label="Download Ikaw Pa Rin">↓</a>
+        </div>
     </div>
 
-    <!-- TRACK 05 -->
+    <!-- TRACK 05 - NEON CYAN -->
 
-    <div class="track">
+    <div class="track" style="--track-color:#22D3EE; --track-rgb:34,211,238;">
         <div class="track-number">05</div>
         <div class="track-title">1004</div>
-        <audio controls preload="none">
-            <source src="https://wifi-888.github.io/1004remastered.mp3" type="audio/mpeg">
-            Your browser does not support audio playback.
-        </audio>
+
+        <div class="audio-player">
+            <audio preload="none">
+                <source src="https://wifi-888.github.io/1004remastered.mp3" type="audio/mpeg">
+            </audio>
+            <button class="play-button" aria-label="Play 1004">▶</button>
+            <span class="time-display">0:00 / 0:00</span>
+            <input class="progress" type="range" min="0" max="100" value="0" aria-label="Seek 1004">
+            <button class="mute-button" aria-label="Mute 1004">♫</button>
+            <a class="download-link" href="https://wifi-888.github.io/1004remastered.mp3" download aria-label="Download 1004">↓</a>
+        </div>
     </div>
 
-    <!-- TRACK 06 -->
+    <!-- TRACK 06 - NEON GREEN -->
 
-    <div class="track">
+    <div class="track" style="--track-color:#34D399; --track-rgb:52,211,153;">
         <div class="track-number">06</div>
         <div class="track-title">ENIALE</div>
-        <audio controls preload="none">
-            <source src="https://wifi-888.github.io/enialeremastered.mp3" type="audio/mpeg">
-            Your browser does not support audio playback.
-        </audio>
+
+        <div class="audio-player">
+            <audio preload="none">
+                <source src="https://wifi-888.github.io/enialeremastered.mp3" type="audio/mpeg">
+            </audio>
+            <button class="play-button" aria-label="Play ENIALE">▶</button>
+            <span class="time-display">0:00 / 0:00</span>
+            <input class="progress" type="range" min="0" max="100" value="0" aria-label="Seek ENIALE">
+            <button class="mute-button" aria-label="Mute ENIALE">♫</button>
+            <a class="download-link" href="https://wifi-888.github.io/enialeremastered.mp3" download aria-label="Download ENIALE">↓</a>
+        </div>
     </div>
 
-    <!-- TRACK 07 -->
+    <!-- TRACK 07 - NEON GOLD -->
 
-    <div class="track">
+    <div class="track" style="--track-color:#FBBF24; --track-rgb:251,191,36;">
         <div class="track-number">07</div>
         <div class="track-title">Sa'yo Lang</div>
-        <audio controls preload="none">
-            <source src="https://wifi-888.github.io/sayolangremastered.mp3" type="audio/mpeg">
-            Your browser does not support audio playback.
-        </audio>
+
+        <div class="audio-player">
+            <audio preload="none">
+                <source src="https://wifi-888.github.io/sayolangremastered.mp3" type="audio/mpeg">
+            </audio>
+            <button class="play-button" aria-label="Play Sa'yo Lang">▶</button>
+            <span class="time-display">0:00 / 0:00</span>
+            <input class="progress" type="range" min="0" max="100" value="0" aria-label="Seek Sa'yo Lang">
+            <button class="mute-button" aria-label="Mute Sa'yo Lang">♫</button>
+            <a class="download-link" href="https://wifi-888.github.io/sayolangremastered.mp3" download aria-label="Download Sa'yo Lang">↓</a>
+        </div>
     </div>
 
-    <!-- TRACK 08 -->
+    <!-- TRACK 08 - NEON VIOLET -->
 
-    <div class="track">
+    <div class="track" style="--track-color:#A78BFA; --track-rgb:167,139,250;">
         <div class="track-number">08</div>
         <div class="track-title">Ikaw Pa Rin (Studio Version)</div>
-        <audio controls preload="none">
-            <source src="https://wifi-888.github.io/ikawparinstudioremastered.mp3" type="audio/mpeg">
-            Your browser does not support audio playback.
-        </audio>
+
+        <div class="audio-player">
+            <audio preload="none">
+                <source src="https://wifi-888.github.io/ikawparinstudioremastered.mp3" type="audio/mpeg">
+            </audio>
+            <button class="play-button" aria-label="Play Ikaw Pa Rin Studio Version">▶</button>
+            <span class="time-display">0:00 / 0:00</span>
+            <input class="progress" type="range" min="0" max="100" value="0" aria-label="Seek Ikaw Pa Rin Studio Version">
+            <button class="mute-button" aria-label="Mute Ikaw Pa Rin Studio Version">♫</button>
+            <a class="download-link" href="https://wifi-888.github.io/ikawparinstudioremastered.mp3" download aria-label="Download Ikaw Pa Rin Studio Version">↓</a>
+        </div>
     </div>
 
     <!-- HOME -->
@@ -397,7 +577,101 @@ footer {
 
 </div>
 
-<!-- RANDOM RGB THEME -->
+<!-- CUSTOM AUDIO PLAYER SCRIPT -->
+
+<script>
+const tracks = document.querySelectorAll(".track");
+
+function formatTime(seconds) {
+    if (!Number.isFinite(seconds)) return "0:00";
+
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = Math.floor(seconds % 60);
+
+    return minutes + ":" + String(remainingSeconds).padStart(2, "0");
+}
+
+tracks.forEach(track => {
+    const audio = track.querySelector("audio");
+    const playButton = track.querySelector(".play-button");
+    const muteButton = track.querySelector(".mute-button");
+    const progress = track.querySelector(".progress");
+    const timeDisplay = track.querySelector(".time-display");
+
+    playButton.addEventListener("click", () => {
+        if (audio.paused) {
+            tracks.forEach(otherTrack => {
+                const otherAudio = otherTrack.querySelector("audio");
+                const otherButton = otherTrack.querySelector(".play-button");
+
+                if (otherAudio !== audio) {
+                    otherAudio.pause();
+                    otherButton.textContent = "▶";
+                    otherTrack.classList.remove("playing");
+                }
+            });
+
+            audio.play().then(() => {
+                playButton.textContent = "Ⅱ";
+                track.classList.add("playing");
+            }).catch(error => {
+                console.error("Audio playback failed:", error);
+            });
+        } else {
+            audio.pause();
+            playButton.textContent = "▶";
+            track.classList.remove("playing");
+        }
+    });
+
+    audio.addEventListener("play", () => {
+        playButton.textContent = "Ⅱ";
+        track.classList.add("playing");
+    });
+
+    audio.addEventListener("pause", () => {
+        playButton.textContent = "▶";
+        track.classList.remove("playing");
+    });
+
+    audio.addEventListener("loadedmetadata", () => {
+        timeDisplay.textContent =
+            formatTime(audio.currentTime) + " / " +
+            formatTime(audio.duration);
+    });
+
+    audio.addEventListener("timeupdate", () => {
+        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+            progress.value =
+                (audio.currentTime / audio.duration) * 100;
+        }
+
+        timeDisplay.textContent =
+            formatTime(audio.currentTime) + " / " +
+            formatTime(audio.duration);
+    });
+
+    progress.addEventListener("input", () => {
+        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+            audio.currentTime =
+                (Number(progress.value) / 100) * audio.duration;
+        }
+    });
+
+    muteButton.addEventListener("click", () => {
+        audio.muted = !audio.muted;
+        muteButton.textContent = audio.muted ? "×" : "♫";
+    });
+
+    audio.addEventListener("ended", () => {
+        playButton.textContent = "▶";
+        track.classList.remove("playing");
+        progress.value = 0;
+    });
+});
+</script>
+
+<!-- RANDOM RGB BACKGROUND THEME -->
 
 <script>
 const themes = [
