@@ -540,6 +540,80 @@ footer {
         transition: none !important;
     }
 }
+
+/* SMOOTH GLOBAL ACCENT TRANSITIONS */
+
+body::before {
+    transition: background 0.65s ease;
+}
+
+.logo,
+.album-cover img,
+.album-title,
+.album-info,
+.back,
+footer {
+    transition: color 0.45s ease, border-color 0.45s ease,
+                box-shadow 0.45s ease, text-shadow 0.45s ease;
+}
+
+.album-info a {
+    color: var(--accent);
+    text-decoration: none;
+    text-shadow: 0 0 10px var(--accent-glow);
+    transition: color 0.45s ease, text-shadow 0.45s ease;
+}
+
+/* PER-TRACK LOOP AND REMASTERED CONTROLS */
+
+.track-controls {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 32px;
+}
+
+.loop-toggle {
+    appearance: none;
+    border: 1px solid rgba(var(--accent-rgb), 0.32);
+    border-radius: 999px;
+    padding: 7px 13px;
+    background: rgba(var(--accent-rgb), 0.055);
+    color: #bcbcbc;
+    font: inherit;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: color 0.25s ease, background 0.25s ease,
+                border-color 0.25s ease, box-shadow 0.25s ease,
+                text-shadow 0.25s ease;
+}
+
+.loop-toggle:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.loop-toggle.active {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    box-shadow: 0 0 8px var(--accent-glow),
+                0 0 17px var(--accent-backlight);
+    text-shadow: 0 0 8px var(--accent-glow);
+}
+
+.remastered-label {
+    color: var(--accent);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-shadow: 0 0 9px var(--accent-glow);
+    white-space: nowrap;
+}
+
 </style>
 </head>
 
@@ -578,7 +652,7 @@ footer {
 
     <!-- TRACK 01 -->
 
-    <div class="track">
+    <div class="track" style="--accent: #FF3B6B; --accent-rgb: 255, 59, 107; --accent-soft: rgba(255, 59, 107, 0.12); --accent-border: rgba(255, 59, 107, 0.35); --accent-glow: rgba(255, 59, 107, 0.28); --accent-backlight: rgba(255, 59, 107, 0.13);">
         <div class="track-number">01</div>
         <div class="track-title">Sinta</div>
         <div class="audio-area">
@@ -593,13 +667,17 @@ footer {
                     <input type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek audio">
                 </div>
             </div>
+            <div class="track-controls">
+                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
+                <span class="remastered-label">REMASTERED HQ</span>
+            </div>
             <audio preload="none" data-src="https://wifi-888.github.io/sintaremastered.mp3"></audio>
         </div>
     </div>
 
     <!-- TRACK 02 -->
 
-    <div class="track">
+    <div class="track" style="--accent: #38BDF8; --accent-rgb: 56, 189, 248; --accent-soft: rgba(56, 189, 248, 0.12); --accent-border: rgba(56, 189, 248, 0.35); --accent-glow: rgba(56, 189, 248, 0.28); --accent-backlight: rgba(56, 189, 248, 0.13);">
         <div class="track-number">02</div>
         <div class="track-title">Saranghae</div>
         <div class="audio-area">
@@ -612,13 +690,17 @@ footer {
                     <input type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek audio">
                 </div>
             </div>
+            <div class="track-controls">
+                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
+                <span class="remastered-label">REMASTERED HQ</span>
+            </div>
             <audio preload="none" data-src="https://wifi-888.github.io/saranghaeremastered.mp3"></audio>
         </div>
     </div>
 
     <!-- TRACK 03 -->
 
-    <div class="track">
+    <div class="track" style="--accent: #A3E635; --accent-rgb: 163, 230, 53; --accent-soft: rgba(163, 230, 53, 0.12); --accent-border: rgba(163, 230, 53, 0.35); --accent-glow: rgba(163, 230, 53, 0.28); --accent-backlight: rgba(163, 230, 53, 0.13);">
         <div class="track-number">03</div>
         <div class="track-title">Ano Ba Talaga Tayo?</div>
         <div class="audio-area">
@@ -631,13 +713,17 @@ footer {
                     <input type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek audio">
                 </div>
             </div>
+            <div class="track-controls">
+                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
+                <span class="remastered-label">REMASTERED HQ</span>
+            </div>
             <audio preload="none" data-src="https://wifi-888.github.io/anobatalagatayoremastered.mp3"></audio>
         </div>
     </div>
 
     <!-- TRACK 04 -->
 
-    <div class="track">
+    <div class="track" style="--accent: #C084FC; --accent-rgb: 192, 132, 252; --accent-soft: rgba(192, 132, 252, 0.12); --accent-border: rgba(192, 132, 252, 0.35); --accent-glow: rgba(192, 132, 252, 0.28); --accent-backlight: rgba(192, 132, 252, 0.13);">
         <div class="track-number">04</div>
         <div class="track-title">Love Reverse</div>
         <div class="audio-area">
@@ -650,13 +736,17 @@ footer {
                     <input type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek audio">
                 </div>
             </div>
+            <div class="track-controls">
+                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
+                <span class="remastered-label">REMASTERED HQ</span>
+            </div>
             <audio preload="none" data-src="https://wifi-888.github.io/lovereverseremastered.mp3"></audio>
         </div>
     </div>
 
     <!-- TRACK 05 -->
 
-    <div class="track">
+    <div class="track" style="--accent: #F97316; --accent-rgb: 249, 115, 22; --accent-soft: rgba(249, 115, 22, 0.12); --accent-border: rgba(249, 115, 22, 0.35); --accent-glow: rgba(249, 115, 22, 0.28); --accent-backlight: rgba(249, 115, 22, 0.13);">
         <div class="track-number">05</div>
         <div class="track-title">Minamahal Kita</div>
         <div class="audio-area">
@@ -669,13 +759,17 @@ footer {
                     <input type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek audio">
                 </div>
             </div>
+            <div class="track-controls">
+                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
+                <span class="remastered-label">REMASTERED HQ</span>
+            </div>
             <audio preload="none" data-src="https://wifi-888.github.io/minamahalkitaremastered.mp3"></audio>
         </div>
     </div>
 
     <!-- TRACK 06 -->
 
-    <div class="track">
+    <div class="track" style="--accent: #2DD4BF; --accent-rgb: 45, 212, 191; --accent-soft: rgba(45, 212, 191, 0.12); --accent-border: rgba(45, 212, 191, 0.35); --accent-glow: rgba(45, 212, 191, 0.28); --accent-backlight: rgba(45, 212, 191, 0.13);">
         <div class="track-number">06</div>
         <div class="track-title">Soulmyna</div>
         <div class="audio-area">
@@ -688,13 +782,17 @@ footer {
                     <input type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek audio">
                 </div>
             </div>
+            <div class="track-controls">
+                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
+                <span class="remastered-label">REMASTERED HQ</span>
+            </div>
             <audio preload="none" data-src="https://wifi-888.github.io/soulmynaremastered.mp3"></audio>
         </div>
     </div>
 
     <!-- TRACK 07 -->
 
-    <div class="track">
+    <div class="track" style="--accent: #F43F5E; --accent-rgb: 244, 63, 94; --accent-soft: rgba(244, 63, 94, 0.12); --accent-border: rgba(244, 63, 94, 0.35); --accent-glow: rgba(244, 63, 94, 0.28); --accent-backlight: rgba(244, 63, 94, 0.13);">
         <div class="track-number">07</div>
         <div class="track-title">7 Black Roses</div>
         <div class="audio-area">
@@ -707,13 +805,17 @@ footer {
                     <input type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek audio">
                 </div>
             </div>
+            <div class="track-controls">
+                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
+                <span class="remastered-label">REMASTERED HQ</span>
+            </div>
             <audio preload="none" data-src="https://wifi-888.github.io/7blackrosesremastered.mp3"></audio>
         </div>
     </div>
 
     <!-- TRACK 08 -->
 
-    <div class="track">
+    <div class="track" style="--accent: #E879F9; --accent-rgb: 232, 121, 249; --accent-soft: rgba(232, 121, 249, 0.12); --accent-border: rgba(232, 121, 249, 0.35); --accent-glow: rgba(232, 121, 249, 0.28); --accent-backlight: rgba(232, 121, 249, 0.13);">
         <div class="track-number">08</div>
         <div class="track-title">IG OFFICIAL</div>
         <div class="audio-area">
@@ -726,13 +828,17 @@ footer {
                     <input type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek audio">
                 </div>
             </div>
+            <div class="track-controls">
+                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
+                <span class="remastered-label">REMASTERED HQ</span>
+            </div>
             <audio preload="none" data-src="https://wifi-888.github.io/igofficialremastered.mp3"></audio>
         </div>
     </div>
 
     <!-- TRACK 09 -->
 
-    <div class="track">
+    <div class="track" style="--accent: #FACC15; --accent-rgb: 250, 204, 21; --accent-soft: rgba(250, 204, 21, 0.12); --accent-border: rgba(250, 204, 21, 0.35); --accent-glow: rgba(250, 204, 21, 0.28); --accent-backlight: rgba(250, 204, 21, 0.13);">
         <div class="track-number">09</div>
         <div class="track-title">8-3-1-6-15-18-5-22-5-18</div>
         <div class="audio-area">
@@ -745,13 +851,17 @@ footer {
                     <input type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek audio">
                 </div>
             </div>
+            <div class="track-controls">
+                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
+                <span class="remastered-label">REMASTERED HQ</span>
+            </div>
             <audio preload="none" data-src="https://wifi-888.github.io/8-3-1-6-15-18-5-22-5-18-remastered.mp3"></audio>
         </div>
     </div>
 
     <!-- TRACK 10 -->
 
-    <div class="track">
+    <div class="track" style="--accent: #60A5FA; --accent-rgb: 96, 165, 250; --accent-soft: rgba(96, 165, 250, 0.12); --accent-border: rgba(96, 165, 250, 0.35); --accent-glow: rgba(96, 165, 250, 0.28); --accent-backlight: rgba(96, 165, 250, 0.13);">
         <div class="track-number">10</div>
         <div class="track-title">Atluser</div>
         <div class="audio-area">
@@ -764,13 +874,17 @@ footer {
                     <input type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek audio">
                 </div>
             </div>
+            <div class="track-controls">
+                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
+                <span class="remastered-label">REMASTERED HQ</span>
+            </div>
             <audio preload="none" data-src="https://wifi-888.github.io/atluserremastered.mp3"></audio>
         </div>
     </div>
 
     <!-- TRACK 11 -->
 
-    <div class="track">
+    <div class="track" style="--accent: #4ADE80; --accent-rgb: 74, 222, 128; --accent-soft: rgba(74, 222, 128, 0.12); --accent-border: rgba(74, 222, 128, 0.35); --accent-glow: rgba(74, 222, 128, 0.28); --accent-backlight: rgba(74, 222, 128, 0.13);">
         <div class="track-number">11</div>
         <div class="track-title">Don't Forget Me</div>
         <div class="audio-area">
@@ -783,13 +897,17 @@ footer {
                     <input type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek audio">
                 </div>
             </div>
+            <div class="track-controls">
+                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
+                <span class="remastered-label">REMASTERED HQ</span>
+            </div>
             <audio preload="none" data-src="https://wifi-888.github.io/dontforgetmeremastered.mp3"></audio>
         </div>
     </div>
 
     <!-- TRACK 12 -->
 
-    <div class="track">
+    <div class="track" style="--accent: #FB7185; --accent-rgb: 251, 113, 133; --accent-soft: rgba(251, 113, 133, 0.12); --accent-border: rgba(251, 113, 133, 0.35); --accent-glow: rgba(251, 113, 133, 0.28); --accent-backlight: rgba(251, 113, 133, 0.13);">
         <div class="track-number">12</div>
         <div class="track-title">Usok</div>
         <div class="audio-area">
@@ -801,6 +919,10 @@ footer {
                     <div class="seek-knob"></div>
                     <input type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek audio">
                 </div>
+            </div>
+            <div class="track-controls">
+                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
+                <span class="remastered-label">REMASTERED HQ</span>
             </div>
             <audio preload="none" data-src="https://wifi-888.github.io/usokremastered.mp3"></audio>
         </div>
@@ -825,31 +947,49 @@ footer {
 <!-- CUSTOM AUDIO PLAYER SCRIPT -->
 
 <script>
-const allTracks = document.querySelectorAll(".track");
+const allTracks = Array.from(document.querySelectorAll(".track"));
+const root = document.documentElement;
 
 function formatTime(seconds) {
     if (!Number.isFinite(seconds)) return "0:00";
-
     const minutes = Math.floor(seconds / 60);
     const remaining = Math.floor(seconds % 60);
-
     return minutes + ":" + String(remaining).padStart(2, "0");
 }
 
-allTracks.forEach(track => {
+function activateTrackTheme(track) {
+    const styles = getComputedStyle(track);
+    const color = styles.getPropertyValue("--accent").trim();
+    const rgb = styles.getPropertyValue("--accent-rgb").trim();
+
+    root.style.setProperty("--accent", color);
+    root.style.setProperty("--accent-rgb", rgb);
+    root.style.setProperty("--accent-soft", `rgba(${rgb}, 0.12)`);
+    root.style.setProperty("--accent-border", `rgba(${rgb}, 0.35)`);
+    root.style.setProperty("--accent-glow", `rgba(${rgb}, 0.28)`);
+    root.style.setProperty("--accent-backlight", `rgba(${rgb}, 0.13)`);
+}
+
+allTracks.forEach((track, index) => {
     const audio = track.querySelector("audio");
     const playButton = track.querySelector(".play-button");
     const timeDisplay = track.querySelector(".time-display");
     const seekInput = track.querySelector('input[type="range"]');
     const seekFill = track.querySelector(".seek-fill");
     const seekKnob = track.querySelector(".seek-knob");
-
+    const loopButton = track.querySelector(".loop-toggle");
     const source = audio.dataset.src;
 
-    // Load the MP3 URL for playback.
     if (source && source !== "PASTE-MP3-LINK-HERE") {
         audio.src = source;
     }
+
+    loopButton.addEventListener("click", () => {
+        audio.loop = !audio.loop;
+        loopButton.classList.toggle("active", audio.loop);
+        loopButton.textContent = audio.loop ? "↻ Loop: ON" : "↻ Loop";
+        loopButton.setAttribute("aria-pressed", String(audio.loop));
+    });
 
     playButton.addEventListener("click", () => {
         if (!audio.src) {
@@ -858,10 +998,9 @@ allTracks.forEach(track => {
         }
 
         if (audio.paused) {
-            document.querySelectorAll("audio").forEach(otherAudio => {
-                if (otherAudio !== audio) {
-                    otherAudio.pause();
-                }
+            allTracks.forEach(otherTrack => {
+                const otherAudio = otherTrack.querySelector("audio");
+                if (otherAudio !== audio) otherAudio.pause();
             });
 
             audio.play().catch(() => {
@@ -873,6 +1012,7 @@ allTracks.forEach(track => {
     });
 
     audio.addEventListener("play", () => {
+        activateTrackTheme(track);
         track.classList.add("playing");
         playButton.textContent = "Ⅱ";
         playButton.setAttribute("aria-label", "Pause");
@@ -891,29 +1031,38 @@ allTracks.forEach(track => {
         seekFill.style.width = "0%";
         seekKnob.style.left = "0%";
         seekInput.value = 0;
+        timeDisplay.textContent = "0:00 / " + formatTime(audio.duration);
 
-        timeDisplay.textContent =
-            "0:00 / " + formatTime(audio.duration);
+        if (!audio.loop) {
+            const nextTrack = allTracks[index + 1];
+            if (nextTrack) {
+                const nextAudio = nextTrack.querySelector("audio");
+                if (nextAudio && nextAudio.src) {
+                    allTracks.forEach(otherTrack => {
+                        const otherAudio = otherTrack.querySelector("audio");
+                        if (otherAudio !== nextAudio) otherAudio.pause();
+                    });
+                    nextAudio.play().catch(() => {
+                        // Auto-next remains silent if the next MP3 cannot be played.
+                    });
+                }
+            }
+        }
     });
 
     audio.addEventListener("loadedmetadata", () => {
-        timeDisplay.textContent =
-            "0:00 / " + formatTime(audio.duration);
+        timeDisplay.textContent = "0:00 / " + formatTime(audio.duration);
     });
 
     audio.addEventListener("timeupdate", () => {
         if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
 
         const percentage = (audio.currentTime / audio.duration) * 100;
-
         seekInput.value = percentage;
         seekFill.style.width = percentage + "%";
         seekKnob.style.left = percentage + "%";
-
         timeDisplay.textContent =
-            formatTime(audio.currentTime) +
-            " / " +
-            formatTime(audio.duration);
+            formatTime(audio.currentTime) + " / " + formatTime(audio.duration);
     });
 
     seekInput.addEventListener("input", () => {
@@ -921,10 +1070,8 @@ allTracks.forEach(track => {
 
         const percentage = Number(seekInput.value);
         const position = (percentage / 100) * audio.duration;
-
         seekFill.style.width = percentage + "%";
         seekKnob.style.left = percentage + "%";
-
         audio.currentTime = position;
     });
 
