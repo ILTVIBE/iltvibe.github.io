@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EP VIBE - ILTVIBE</title>
+<meta name="theme-color" content="#000000">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --accent: #A78BFA;
+    --accent-rgb: 167, 139, 250;
+    --accent-soft: rgba(167, 139, 250, 0.12);
+    --accent-border: rgba(167, 139, 250, 0.35);
+    --accent-glow: rgba(167, 139, 250, 0.28);
+    --accent-backlight: rgba(167, 139, 250, 0.13);
+}
+
+html {
+    background: #000;
+}
+
+body {
+    margin: 0;
+    background: #000;
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    position: relative;
+    isolation: isolate;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            var(--accent-backlight),
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at 0% 50%,
+            rgba(var(--accent-rgb), 0.07),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 100% 80%,
+            rgba(var(--accent-rgb), 0.06),
+            transparent 45%
+        );
+}
+
+.container {
+    width: 100%;
+    max-width: 720px;
+    margin: auto;
+    padding: 45px 20px 60px;
+}
+
+/* LOGO */
+
+.logo {
+    text-align: center;
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: 5px;
+    margin-bottom: 6px;
+    text-shadow: 0 0 18px var(--accent-glow);
+}
+
+.tagline {
+    text-align: center;
+    color: #999;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 40px;
+}
+
+/* ALBUM COVER */
+
+.album-cover {
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto 30px;
+}
+
+.album-cover img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+    border-radius: 16px;
+    border: 1px solid var(--accent-border);
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.65),
+        0 0 20px var(--accent-glow),
+        0 0 45px rgba(var(--accent-rgb), 0.08);
+}
+
+/* ALBUM INFO */
+
+.album-title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 800;
+    margin: 0;
+    text-shadow: 0 0 14px var(--accent-glow);
+}
+
+.album-info {
+    text-align: center;
+    color: var(--accent);
+    font-size: 13px;
+    margin-top: 8px;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+}
+
+.album-info a {
+    color: inherit;
+}
+
+/* IRS AUDIO FX PANEL */
+
+.irs-panel {
+    max-width: 460px;
+    margin: 0 auto 32px;
+    padding: 15px 17px;
+    border: 1px solid var(--accent-border);
+    border-radius: 13px;
+    background: rgba(var(--accent-rgb), 0.045);
+    box-shadow:
+        0 0 15px rgba(var(--accent-rgb), 0.08),
+        inset 0 0 15px rgba(var(--accent-rgb), 0.025);
+}
+
+.irs-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 13px;
+}
+
+.irs-title {
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.irs-version {
+    color: var(--accent);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.irs-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.irs-toggle {
+    min-width: 112px;
+    padding: 9px 15px;
+    border: 1px solid var(--accent-border);
+    border-radius: 25px;
+    background: transparent;
+    color: #aaa;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.irs-toggle.active {
+    color: #000;
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 15px var(--accent-glow);
+}
+
+.irs-status {
+    color: #777;
+    font-size: 10px;
+    text-align: right;
+    line-height: 1.5;
+}
+
+.irs-status.active {
+    color: var(--accent);
+}
+
+.irs-wet-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.irs-wet-label {
+    color: #999;
+    font-size: 10px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.irs-wet {
+    flex: 1;
+    min-width: 40px;
+    height: 4px;
+    appearance: none;
+    -webkit-appearance: none;
+    border-radius: 10px;
+    outline: none;
+    background: rgba(255,255,255,0.16);
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+.irs-wet::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 9px var(--accent-glow);
+}
+
+.irs-wet::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.irs-wet-value {
+    min-width: 32px;
+    color: var(--accent);
+    font-size: 10px;
+    text-align: right;
+}
+
+/* TRACK CARDS */
+
+.track {
+    --track-color: #22D3EE;
+    --track-rgb: 34, 211, 238;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #101010;
+    border: 1px solid rgba(var(--track-rgb), 0.22);
+    border-radius: 14px;
+    padding: 16px 17px;
+    margin-bottom: 12px;
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.track:hover,
+.track.playing {
+    background: rgba(var(--track-rgb), 0.07);
+    border-color: rgba(var(--track-rgb), 0.65);
+    box-shadow:
+        0 0 12px rgba(var(--track-rgb), 0.15),
+        0 0 28px rgba(var(--track-rgb), 0.08),
+        inset 0 0 15px rgba(var(--track-rgb), 0.035);
+}
+
+.track-number {
+    width: 30px;
+    color: var(--track-color);
+    font-size: 13px;
+    text-align: center;
+    flex-shrink: 0;
+    text-shadow: 0 0 10px rgba(var(--track-rgb), 0.5);
+}
+
+.track-title {
+    flex: 1;
+    text-align: left;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+    transition: color 0.2s ease;
+    min-width: 0;
+}
+
+.track:hover .track-title,
+.track.playing .track-title {
+    color: var(--track-color);
+}
+
+/* CUSTOM NEON AUDIO PLAYER */
+
+.audio-area {
+    width: 260px;
+    max-width: 52%;
+    flex-shrink: 0;
+}
+
+.audio-area .audio-player {
+    width: 100%;
+    max-width: 100%;
+}
+
+.audio-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 8px;
+    min-height: 25px;
+}
+
+.loop-toggle {
+    border: 1px solid rgba(var(--track-rgb), 0.35);
+    border-radius: 20px;
+    padding: 4px 10px;
+    background: transparent;
+    color: var(--track-color);
+    font: inherit;
+    font-size: 11px;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.loop-toggle.active {
+    color: var(--track-color);
+    border-color: var(--track-color);
+    background: rgba(var(--track-rgb), 0.12);
+}
+
+.remastered-label {
+    color: var(--track-color);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    white-space: nowrap;
+}
+
+.audio-player {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 260px;
+    max-width: 52%;
+    flex-shrink: 0;
+    padding: 8px 10px;
+    border-radius: 30px;
+    background: #080808;
+    border: 1px solid rgba(var(--track-rgb), 0.35);
+    box-shadow:
+        0 0 9px rgba(var(--track-rgb), 0.12),
+        inset 0 0 10px rgba(var(--track-rgb), 0.035);
+}
+
+.audio-player audio {
+    display: none;
+}
+
+.play-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 0;
+    background: transparent;
+    color: var(--track-color);
+    cursor: pointer;
+    transition: 0.2s ease;
+    width: 30px;
+    height: 30px;
+    font-size: 19px;
+    text-shadow: 0 0 10px var(--track-color);
+}
+
+.play-button:hover {
+    color: #fff;
+    filter: drop-shadow(0 0 7px var(--track-color));
+}
+
+.time-display {
+    color: #aaa;
+    font-size: 10px;
+    white-space: nowrap;
+    min-width: 68px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.progress {
+    flex: 1;
+    min-width: 35px;
+    height: 4px;
+    appearance: none;
+    -webkit-appearance: none;
+    border-radius: 10px;
+    outline: none;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.16);
+    accent-color: var(--track-color);
+}
+
+.progress::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--track-color);
+    box-shadow:
+        0 0 7px var(--track-color),
+        0 0 15px rgba(var(--track-rgb), 0.6);
+}
+
+.progress::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--track-color);
+    box-shadow: 0 0 10px var(--track-color);
+}
+
+/* HOME BUTTON */
+
+.back {
+    display: inline-block;
+    width: fit-content;
+    margin: 38px auto 0;
+    padding: 11px 24px;
+    border: 1px solid var(--accent-border);
+    border-radius: 8px;
+    color: #fff;
+    text-decoration: none;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0;
+    background: transparent;
+    transition: 0.2s ease;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.back:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    box-shadow: 0 0 15px var(--accent-glow);
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    margin-top: 55px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(var(--accent-rgb), 0.14);
+    color: #666;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* MOBILE */
+
+@media (max-width: 500px) {
+    .container {
+        padding: 35px 15px 50px;
+    }
+
+    .logo {
+        font-size: 32px;
+    }
+
+    .album-title {
+        font-size: 27px;
+    }
+
+    .track {
+        padding: 14px 12px;
+        gap: 9px;
+        flex-wrap: wrap;
+    }
+
+    .track-title {
+        font-size: 14px;
+        min-width: 0;
+    }
+
+    .audio-area {
+        width: 100%;
+        max-width: 100%;
+        margin-top: 5px;
+    }
+
+    .audio-player {
+        width: 100%;
+        max-width: 100%;
+        gap: 8px;
+        padding: 8px 9px;
+    }
+
+    .time-display {
+        min-width: 75px;
+        font-size: 11px;
+    }
+
+    .irs-panel {
+        padding: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">
+        ILTVIBE
+    </div>
+
+    <div class="tagline">
+        I LIKE THE VIBE
+    </div>
+
+    <!-- EP VIBE BANNER -->
+
+    <div class="album-cover">
+        <img
+            src="epviberemastered.png"
+            alt="EP VIBE — ILTVIBE"
+        >
+    </div>
+
+    <!-- ALBUM TITLE -->
+
+    <h1 class="album-title">
+        EP VIBE
+    </h1>
+
+    <div class="album-info">
+        ILTVIBE · 08 TRACKS ·
+        <a href="https://iltvibe.github.io/asa01.html">REMASTERED</a>
+    </div>
+
+    <!-- IRS CONVOLVER CONTROL -->
+
+    <div class="irs-panel">
+
+        <div class="irs-heading">
+            <span class="irs-title">ILTVIBE AUDIO FX</span>
+            <span class="irs-version">IRS CONVOLVER</span>
+        </div>
+
+        <div class="irs-controls">
+            <button
+                class="irs-toggle"
+                id="irsToggle"
+                type="button"
+                aria-pressed="false"
+            >
+                IRS: OFF
+            </button>
+
+            <span class="irs-status" id="irsStatus">
+                Original audio<br>Processing bypassed
+            </span>
+        </div>
+
+        <div class="irs-wet-row">
+            <span class="irs-wet-label">WET LEVEL</span>
+
+            <input
+                class="irs-wet"
+                id="irsWet"
+                type="range"
+                min="0"
+                max="100"
+                value="25"
+                aria-label="IRS wet level"
+            >
+
+            <span class="irs-wet-value" id="irsWetValue">25%</span>
+        </div>
+
+    </div>
+
+    <!-- TRACK 01 -->
+
+    <div class="track" style="--track-color:#C084FC; --track-rgb:192,132,252;">
+        <div class="track-number">01</div>
+        <div class="track-title">FUBU</div>
+
+        <div class="audio-area">
+            <div class="audio-player">
+                <audio preload="none" crossorigin="anonymous">
+                    <source src="https://wifi-888.github.io/fuburemastered.mp3" type="audio/mpeg">
+                </audio>
+                <button class="play-button" aria-label="Play FUBU">▶</button>
+                <span class="time-display">0:00 / 0:00</span>
+                <input class="progress" type="range" min="0" max="100" value="0" aria-label="Seek FUBU">
+            </div>
+            <div class="audio-meta-row">
+                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
+                <span class="remastered-label">REMASTERED HQ</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- TRACK 02 -->
+
+    <div class="track" style="--track-color:#60A5FA; --track-rgb:96,165,250;">
+        <div class="track-number">02</div>
+        <div class="track-title">Makaibang Mundo</div>
+
+        <div class="audio-area">
+            <div class="audio-player">
+                <audio preload="none" crossorigin="anonymous">
+                    <source src="https://wifi-888.github.io/magkaibangmundoremastered.mp3" type="audio/mpeg">
+                </audio>
+                <button class="play-button" aria-label="Play Makaibang Mundo">▶</button>
+                <span class="time-display">0:00 / 0:00</span>
+                <input class="progress" type="range" min="0" max="100" value="0" aria-label="Seek Makaibang Mundo">
+            </div>
+            <div class="audio-meta-row">
+                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
+                <span class="remastered-label">REMASTERED HQ</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- TRACK 03 -->
+
+    <div class="track" style="--track-color:#F472B6; --track-rgb:244,114,182;">
+        <div class="track-number">03</div>
+        <div class="track-title">Zhynn</div>
+
+        <div class="audio-area">
+            <div class="audio-player">
+                <audio preload="none" crossorigin="anonymous">
+                    <source src="https://wifi-888.github.io/zhynnremastered.mp3" type="audio/mpeg">
+                </audio>
+                <button class="play-button" aria-label="Play Zhynn">▶</button>
+                <span class="time-display">0:00 / 0:00</span>
+                <input class="progress" type="range" min="0" max="100" value="0" aria-label="Seek Zhynn">
+            </div>
+            <div class="audio-meta-row">
+                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
+                <span class="remastered-label">REMASTERED HQ</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- TRACK 04 -->
+
+    <div class="track" style="--track-color:#FB7185; --track-rgb:251,113,133;">
+        <div class="track-number">04</div>
+        <div class="track-title">Ikaw Pa Rin</div>
+
+        <div class="audio-area">
+            <div class="audio-player">
+                <audio preload="none" crossorigin="anonymous">
+                    <source src="https://wifi-888.github.io/ikawparinremastered.mp3" type="audio/mpeg">
+                </audio>
+                <button class="play-button" aria-label="Play Ikaw Pa Rin">▶</button>
+                <span class="time-display">0:00 / 0:00</span>
+                <input class="progress" type="range" min="0" max="100" value="0" aria-label="Seek Ikaw Pa Rin">
+            </div>
+            <div class="audio-meta-row">
+                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
+                <span class="remastered-label">REMASTERED HQ</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- TRACK 05 -->
+
+    <div class="track" style="--track-color:#22D3EE; --track-rgb:34,211,238;">
+        <div class="track-number">05</div>
+        <div class="track-title">1004</div>
+
+        <div class="audio-area">
+            <div class="audio-player">
+                <audio preload="none" crossorigin="anonymous">
+                    <source src="https://wifi-888.github.io/1004remastered.mp3" type="audio/mpeg">
+                </audio>
+                <button class="play-button" aria-label="Play 1004">▶</button>
+                <span class="time-display">0:00 / 0:00</span>
+                <input class="progress" type="range" min="0" max="100" value="0" aria-label="Seek 1004">
+            </div>
+            <div class="audio-meta-row">
+                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
+                <span class="remastered-label">REMASTERED HQ</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- TRACK 06 -->
+
+    <div class="track" style="--track-color:#34D399; --track-rgb:52,211,153;">
+        <div class="track-number">06</div>
+        <div class="track-title">ENIALE</div>
+
+        <div class="audio-area">
+            <div class="audio-player">
+                <audio preload="none" crossorigin="anonymous">
+                    <source src="https://wifi-888.github.io/enialeremastered.mp3" type="audio/mpeg">
+                </audio>
+                <button class="play-button" aria-label="Play ENIALE">▶</button>
+                <span class="time-display">0:00 / 0:00</span>
+                <input class="progress" type="range" min="0" max="100" value="0" aria-label="Seek ENIALE">
+            </div>
+            <div class="audio-meta-row">
+                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
+                <span class="remastered-label">REMASTERED HQ</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- TRACK 07 -->
+
+    <div class="track" style="--track-color:#FBBF24; --track-rgb:251,191,36;">
+        <div class="track-number">07</div>
+        <div class="track-title">Sa'yo Lang</div>
+
+        <div class="audio-area">
+            <div class="audio-player">
+                <audio preload="none" crossorigin="anonymous">
+                    <source src="https://wifi-888.github.io/sayolangremastered.mp3" type="audio/mpeg">
+                </audio>
+                <button class="play-button" aria-label="Play Sa'yo Lang">▶</button>
+                <span class="time-display">0:00 / 0:00</span>
+                <input class="progress" type="range" min="0" max="100" value="0" aria-label="Seek Sa'yo Lang">
+            </div>
+            <div class="audio-meta-row">
+                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
+                <span class="remastered-label">REMASTERED HQ</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- TRACK 08 -->
+
+    <div class="track" style="--track-color:#A78BFA; --track-rgb:167,139,250;">
+        <div class="track-number">08</div>
+        <div class="track-title">Ikaw Pa Rin (Studio Version)</div>
+
+        <div class="audio-area">
+            <div class="audio-player">
+                <audio preload="none" crossorigin="anonymous">
+                    <source src="https://wifi-888.github.io/ikawparinstudioremastered.mp3" type="audio/mpeg">
+                </audio>
+                <button class="play-button" aria-label="Play Ikaw Pa Rin Studio Version">▶</button>
+                <span class="time-display">0:00 / 0:00</span>
+                <input class="progress" type="range" min="0" max="100" value="0" aria-label="Seek Ikaw Pa Rin Studio Version">
+            </div>
+            <div class="audio-meta-row">
+                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
+                <span class="remastered-label">REMASTERED HQ</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- EP ALBUM BUTTON -->
+
+    <a class="back" href="ep-album.html">
+        EP ALBUM
+    </a>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <strong>ILTVIBE</strong><br>
+        I LIKE THE VIBE<br><br>
+
+        Original Lyrics & Concept by 알윈 아놀린.<br>
+        © 2026 ILTVIBE - All rights reserved.
+    </footer>
+
+</div>
+
+<!-- AUDIO ENGINE + IRS CONVOLVER -->
+
+<script>
+const tracks = document.querySelectorAll(".track");
+
+const irsToggle = document.getElementById("irsToggle");
+const irsStatus = document.getElementById("irsStatus");
+const irsWet = document.getElementById("irsWet");
+const irsWetValue = document.getElementById("irsWetValue");
+
+let audioContext = null;
+let impulseResponse = null;
+let impulseLoadPromise = null;
+let irsEnabled = false;
+let wetLevel = Number(irsWet.value) / 100;
+
+const audioGraphs = new Map();
+
+function formatTime(seconds) {
+    if (!Number.isFinite(seconds)) return "0:00";
+
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = Math.floor(seconds % 60);
+
+    return minutes + ":" + String(remainingSeconds).padStart(2, "0");
+}
+
+/* CREATE SHARED AUDIO CONTEXT */
+
+function getAudioContext() {
+    if (!audioContext) {
+        const AudioContextClass =
+            window.AudioContext || window.webkitAudioContext;
+
+        if (!AudioContextClass) {
+            throw new Error("Web Audio API is not supported.");
+        }
+
+        audioContext = new AudioContextClass();
+    }
+
+    return audioContext;
+}
+
+/* LOAD THE IRS FILE */
+
+async function loadImpulseResponse() {
+    if (impulseResponse) {
+        return impulseResponse;
+    }
+
+    if (impulseLoadPromise) {
+        return impulseLoadPromise;
+    }
+
+    impulseLoadPromise = (async () => {
+        const response = await fetch("./DeEssedMaster.irs", {
+            cache: "no-store"
+        });
+
+        if (!response.ok) {
+            throw new Error(
+                "IRS file could not be loaded. HTTP " + response.status
+            );
+        }
+
+        const arrayBuffer = await response.arrayBuffer();
+
+        const context = getAudioContext();
+
+        impulseResponse = await context.decodeAudioData(
+            arrayBuffer.slice(0)
+        );
+
+        audioGraphs.forEach(graph => {
+            graph.convolver.buffer = impulseResponse;
+        });
+
+        return impulseResponse;
+    })();
+
+    try {
+        return await impulseLoadPromise;
+    } catch (error) {
+        impulseLoadPromise = null;
+        throw error;
+    }
+}
+
+/* APPLY IRS WET / DRY MIX */
+
+function updateAudioGraph(graph) {
+    const wet = irsEnabled ? wetLevel : 0;
+    const dry = irsEnabled ? 1 - wetLevel : 1;
+
+    graph.dryGain.gain.setTargetAtTime(
+        dry,
+        audioContext.currentTime,
+        0.025
+    );
+
+    graph.wetGain.gain.setTargetAtTime(
+        wet,
+        audioContext.currentTime,
+        0.025
+    );
+}
+
+/* CREATE ONE GRAPH PER TRACK */
+
+function setupAudioGraph(audio) {
+    if (audioGraphs.has(audio)) {
+        return audioGraphs.get(audio);
+    }
+
+    const context = getAudioContext();
+
+    const source = context.createMediaElementSource(audio);
+    const convolver = context.createConvolver();
+
+    const dryGain = context.createGain();
+    const wetGain = context.createGain();
+    const masterGain = context.createGain();
+
+    if (impulseResponse) {
+        convolver.buffer = impulseResponse;
+    }
+
+    source.connect(dryGain);
+    dryGain.connect(masterGain);
+
+    source.connect(convolver);
+    convolver.connect(wetGain);
+    wetGain.connect(masterGain);
+
+    masterGain.connect(context.destination);
+
+    const graph = {
+        source,
+        convolver,
+        dryGain,
+        wetGain,
+        masterGain
+    };
+
+    audioGraphs.set(audio, graph);
+
+    updateAudioGraph(graph);
+
+    return graph;
+}
+
+/* UPDATE ALL TRACKS */
+
+function updateAllAudioGraphs() {
+    audioGraphs.forEach(graph => {
+        updateAudioGraph(graph);
+    });
+}
+
+/* IRS TOGGLE */
+
+irsToggle.addEventListener("click", async () => {
+    if (irsEnabled) {
+        irsEnabled = false;
+
+        updateAllAudioGraphs();
+
+        irsToggle.textContent = "IRS: OFF";
+        irsToggle.classList.remove("active");
+        irsToggle.setAttribute("aria-pressed", "false");
+
+        irsStatus.innerHTML =
+            "Original audio<br>Processing bypassed";
+
+        irsStatus.classList.remove("active");
+
+        return;
+    }
+
+    irsToggle.disabled = true;
+    irsToggle.textContent = "LOADING...";
+    irsStatus.textContent = "Loading impulse response...";
+
+    try {
+        await loadImpulseResponse();
+
+        irsEnabled = true;
+
+        updateAllAudioGraphs();
+
+        irsToggle.textContent = "IRS: ON";
+        irsToggle.classList.add("active");
+        irsToggle.setAttribute("aria-pressed", "true");
+
+        irsStatus.innerHTML =
+            "Impulse response loaded<br>Convolver active";
+
+        irsStatus.classList.add("active");
+
+    } catch (error) {
+        console.error("IRS loading failed:", error);
+
+        irsEnabled = false;
+
+        irsToggle.textContent = "IRS: OFF";
+        irsToggle.classList.remove("active");
+        irsToggle.setAttribute("aria-pressed", "false");
+
+        irsStatus.textContent = "IRS loading failed";
+
+        alert(
+            "Could not load DeEssedMaster.irs. " +
+            "Check that the IRS file is uploaded beside this HTML file."
+        );
+
+    } finally {
+        irsToggle.disabled = false;
+    }
+});
+
+/* WET LEVEL */
+
+irsWet.addEventListener("input", () => {
+    wetLevel = Number(irsWet.value) / 100;
+
+    irsWetValue.textContent = irsWet.value + "%";
+
+    updateAllAudioGraphs();
+});
+
+/* PLAY TRACK */
+
+async function startTrack(track) {
+    const audio = track.querySelector("audio");
+
+    tracks.forEach(otherTrack => {
+        if (otherTrack === track) return;
+
+        const otherAudio = otherTrack.querySelector("audio");
+        otherAudio.pause();
+    });
+
+    try {
+        const context = getAudioContext();
+
+        setupAudioGraph(audio);
+
+        if (context.state === "suspended") {
+            await context.resume();
+        }
+
+        await audio.play();
+
+    } catch (error) {
+        console.error("Audio playback failed:", error);
+
+        alert(
+            "Playback failed. Check the MP3 URL and CORS permissions."
+        );
+    }
+}
+
+/* INITIALIZE PLAYER CONTROLS */
+
+tracks.forEach(track => {
+    const audio = track.querySelector("audio");
+    const playButton = track.querySelector(".play-button");
+    const loopButton = track.querySelector(".loop-toggle");
+    const progress = track.querySelector(".progress");
+    const timeDisplay = track.querySelector(".time-display");
+
+    playButton.addEventListener("click", async () => {
+        if (audio.paused) {
+            await startTrack(track);
+        } else {
+            audio.pause();
+        }
+    });
+
+    audio.addEventListener("play", () => {
+        playButton.textContent = "Ⅱ";
+        track.classList.add("playing");
+    });
+
+    audio.addEventListener("pause", () => {
+        playButton.textContent = "▶";
+        track.classList.remove("playing");
+    });
+
+    audio.addEventListener("loadedmetadata", () => {
+        timeDisplay.textContent =
+            formatTime(audio.currentTime) + " / " +
+            formatTime(audio.duration);
+    });
+
+    audio.addEventListener("timeupdate", () => {
+        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+            progress.value =
+                (audio.currentTime / audio.duration) * 100;
+        }
+
+        timeDisplay.textContent =
+            formatTime(audio.currentTime) + " / " +
+            formatTime(audio.duration);
+    });
+
+    progress.addEventListener("input", () => {
+        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+            audio.currentTime =
+                (Number(progress.value) / 100) * audio.duration;
+        }
+    });
+
+    loopButton.addEventListener("click", () => {
+        audio.loop = !audio.loop;
+
+        loopButton.textContent =
+            audio.loop ? "↻ Loop: ON" : "↻ Loop";
+
+        loopButton.classList.toggle("active", audio.loop);
+
+        loopButton.setAttribute(
+            "aria-pressed",
+            String(audio.loop)
+        );
+    });
+
+    audio.addEventListener("ended", async () => {
+        playButton.textContent = "▶";
+        track.classList.remove("playing");
+        progress.value = 0;
+
+        if (!audio.loop) {
+            const nextTrack = track.nextElementSibling;
+
+            if (nextTrack && nextTrack.classList.contains("track")) {
+                await startTrack(nextTrack);
+            }
+        }
+    });
+
+    audio.addEventListener("error", () => {
+        console.error(
+            "Audio file failed to load:",
+            audio.querySelector("source")?.src
+        );
+    });
+});
+</script>
+
+<!-- RANDOM RGB BACKGROUND THEME -->
+
+<script>
+const themes = [
+    { name: "Electric Purple", color: "#A78BFA", rgb: "167, 139, 250" },
+    { name: "Neon Blue", color: "#60A5FA", rgb: "96, 165, 250" },
+    { name: "Cyber Cyan", color: "#22D3EE", rgb: "34, 211, 238" },
+    { name: "Neon Pink", color: "#F472B6", rgb: "244, 114, 182" },
+    { name: "Champagne Gold", color: "#FBBF24", rgb: "251, 191, 36" },
+    { name: "Emerald Green", color: "#34D399", rgb: "52, 211, 153" },
+    { name: "Deep Crimson", color: "#FB7185", rgb: "251, 113, 133" },
+    { name: "Violet", color: "#C084FC", rgb: "192, 132, 252" }
+];
+
+let previousTheme = null;
+
+try {
+    previousTheme = localStorage.getItem("iltvibeTheme");
+} catch (error) {
+    previousTheme = null;
+}
+
+let availableThemes = themes.filter(
+    theme => theme.name !== previousTheme
+);
+
+if (availableThemes.length === 0) {
+    availableThemes = themes;
+}
+
+const selectedTheme =
+    availableThemes[
+        Math.floor(Math.random() * availableThemes.length)
+    ];
+
+const themeRoot = document.documentElement;
+
+themeRoot.style.setProperty("--accent", selectedTheme.color);
+themeRoot.style.setProperty("--accent-rgb", selectedTheme.rgb);
+
+themeRoot.style.setProperty(
+    "--accent-soft",
+    `rgba(${selectedTheme.rgb}, 0.12)`
+);
+
+themeRoot.style.setProperty(
+    "--accent-border",
+    `rgba(${selectedTheme.rgb}, 0.35)`
+);
+
+themeRoot.style.setProperty(
+    "--accent-glow",
+    `rgba(${selectedTheme.rgb}, 0.28)`
+);
+
+themeRoot.style.setProperty(
+    "--accent-backlight",
+    `rgba(${selectedTheme.rgb}, 0.13)`
+);
+
+try {
+    localStorage.setItem("iltvibeTheme", selectedTheme.name);
+} catch (error) {
+    // Page works even if browser storage is unavailable.
+}
+</script>
+
+</body>
+</html>
