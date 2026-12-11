@@ -151,7 +151,7 @@ body::before {
     text-shadow: 0 0 10px rgba(var(--track-rgb),.5);
 }
 
-/* SONG TITLE + REMASTERED HQ */
+/* SONG TITLE */
 
 .track-heading {
     flex: 1;
@@ -176,15 +176,18 @@ body::before {
     color: var(--track-color);
 }
 
+/* REMASTERED HQ - PLAIN TEXT ON THE RIGHT */
+
 .remastered-label {
     color: var(--track-color);
     font-size: 9px;
     font-weight: 700;
     letter-spacing: 1px;
     white-space: nowrap;
-    border: 1px solid rgba(var(--track-rgb),.35);
-    border-radius: 20px;
-    padding: 4px 7px;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin-left: auto;
     flex-shrink: 0;
 }
 
@@ -299,6 +302,7 @@ body::before {
     align-items: center;
     flex-wrap: wrap;
     gap: 5px;
+    width: 100%;
 }
 
 .effect-toggle,
@@ -393,7 +397,8 @@ footer {
 
     .remastered-label {
         font-size: 8px;
-        padding: 4px 6px;
+        padding: 0;
+        margin-left: auto;
     }
 
     .audio-area {
@@ -456,7 +461,6 @@ footer {
         <div class="track-number">01</div>
         <div class="track-heading">
             <div class="track-title">FUBU</div>
-            <span class="remastered-label">REMASTERED HQ</span>
         </div>
         <div class="audio-area">
             <div class="audio-player">
@@ -471,8 +475,7 @@ footer {
                 <div class="effect-controls">
                     <button class="loop-toggle" type="button" aria-pressed="false">↻ LOOP</button>
                     <button class="effect-toggle" data-effect="deesser" type="button" aria-pressed="false">DE-ESSER</button>
-                    <button class="effect-toggle" data-effect="dolby" type="button" aria-pressed="false">DOLBY</button>
-                    <button class="effect-toggle" data-effect="studer" type="button" aria-pressed="false">STUDER</button>
+                    <span class="remastered-label">REMASTERED HQ</span>
                 </div>
             </div>
         </div>
@@ -484,7 +487,6 @@ footer {
         <div class="track-number">02</div>
         <div class="track-heading">
             <div class="track-title">Makaibang Mundo</div>
-            <span class="remastered-label">REMASTERED HQ</span>
         </div>
         <div class="audio-area">
             <div class="audio-player">
@@ -499,8 +501,7 @@ footer {
                 <div class="effect-controls">
                     <button class="loop-toggle" type="button" aria-pressed="false">↻ LOOP</button>
                     <button class="effect-toggle" data-effect="deesser" type="button" aria-pressed="false">DE-ESSER</button>
-                    <button class="effect-toggle" data-effect="dolby" type="button" aria-pressed="false">DOLBY</button>
-                    <button class="effect-toggle" data-effect="studer" type="button" aria-pressed="false">STUDER</button>
+                    <span class="remastered-label">REMASTERED HQ</span>
                 </div>
             </div>
         </div>
@@ -512,7 +513,6 @@ footer {
         <div class="track-number">03</div>
         <div class="track-heading">
             <div class="track-title">Zhynn</div>
-            <span class="remastered-label">REMASTERED HQ</span>
         </div>
         <div class="audio-area">
             <div class="audio-player">
@@ -527,8 +527,7 @@ footer {
                 <div class="effect-controls">
                     <button class="loop-toggle" type="button" aria-pressed="false">↻ LOOP</button>
                     <button class="effect-toggle" data-effect="deesser" type="button" aria-pressed="false">DE-ESSER</button>
-                    <button class="effect-toggle" data-effect="dolby" type="button" aria-pressed="false">DOLBY</button>
-                    <button class="effect-toggle" data-effect="studer" type="button" aria-pressed="false">STUDER</button>
+                    <span class="remastered-label">REMASTERED HQ</span>
                 </div>
             </div>
         </div>
@@ -540,7 +539,6 @@ footer {
         <div class="track-number">04</div>
         <div class="track-heading">
             <div class="track-title">Ikaw Pa Rin</div>
-            <span class="remastered-label">REMASTERED HQ</span>
         </div>
         <div class="audio-area">
             <div class="audio-player">
@@ -555,8 +553,7 @@ footer {
                 <div class="effect-controls">
                     <button class="loop-toggle" type="button" aria-pressed="false">↻ LOOP</button>
                     <button class="effect-toggle" data-effect="deesser" type="button" aria-pressed="false">DE-ESSER</button>
-                    <button class="effect-toggle" data-effect="dolby" type="button" aria-pressed="false">DOLBY</button>
-                    <button class="effect-toggle" data-effect="studer" type="button" aria-pressed="false">STUDER</button>
+                    <span class="remastered-label">REMASTERED HQ</span>
                 </div>
             </div>
         </div>
@@ -568,7 +565,6 @@ footer {
         <div class="track-number">05</div>
         <div class="track-heading">
             <div class="track-title">1004</div>
-            <span class="remastered-label">REMASTERED HQ</span>
         </div>
         <div class="audio-area">
             <div class="audio-player">
@@ -583,8 +579,7 @@ footer {
                 <div class="effect-controls">
                     <button class="loop-toggle" type="button" aria-pressed="false">↻ LOOP</button>
                     <button class="effect-toggle" data-effect="deesser" type="button" aria-pressed="false">DE-ESSER</button>
-                    <button class="effect-toggle" data-effect="dolby" type="button" aria-pressed="false">DOLBY</button>
-                    <button class="effect-toggle" data-effect="studer" type="button" aria-pressed="false">STUDER</button>
+                    <span class="remastered-label">REMASTERED HQ</span>
                 </div>
             </div>
         </div>
@@ -596,7 +591,6 @@ footer {
         <div class="track-number">06</div>
         <div class="track-heading">
             <div class="track-title">ENIALE</div>
-            <span class="remastered-label">REMASTERED HQ</span>
         </div>
         <div class="audio-area">
             <div class="audio-player">
@@ -611,8 +605,7 @@ footer {
                 <div class="effect-controls">
                     <button class="loop-toggle" type="button" aria-pressed="false">↻ LOOP</button>
                     <button class="effect-toggle" data-effect="deesser" type="button" aria-pressed="false">DE-ESSER</button>
-                    <button class="effect-toggle" data-effect="dolby" type="button" aria-pressed="false">DOLBY</button>
-                    <button class="effect-toggle" data-effect="studer" type="button" aria-pressed="false">STUDER</button>
+                    <span class="remastered-label">REMASTERED HQ</span>
                 </div>
             </div>
         </div>
@@ -624,7 +617,6 @@ footer {
         <div class="track-number">07</div>
         <div class="track-heading">
             <div class="track-title">Sa'yo Lang</div>
-            <span class="remastered-label">REMASTERED HQ</span>
         </div>
         <div class="audio-area">
             <div class="audio-player">
@@ -639,8 +631,7 @@ footer {
                 <div class="effect-controls">
                     <button class="loop-toggle" type="button" aria-pressed="false">↻ LOOP</button>
                     <button class="effect-toggle" data-effect="deesser" type="button" aria-pressed="false">DE-ESSER</button>
-                    <button class="effect-toggle" data-effect="dolby" type="button" aria-pressed="false">DOLBY</button>
-                    <button class="effect-toggle" data-effect="studer" type="button" aria-pressed="false">STUDER</button>
+                    <span class="remastered-label">REMASTERED HQ</span>
                 </div>
             </div>
         </div>
@@ -652,7 +643,6 @@ footer {
         <div class="track-number">08</div>
         <div class="track-heading">
             <div class="track-title">Ikaw Pa Rin (Studio Version)</div>
-            <span class="remastered-label">REMASTERED HQ</span>
         </div>
         <div class="audio-area">
             <div class="audio-player">
@@ -667,8 +657,7 @@ footer {
                 <div class="effect-controls">
                     <button class="loop-toggle" type="button" aria-pressed="false">↻ LOOP</button>
                     <button class="effect-toggle" data-effect="deesser" type="button" aria-pressed="false">DE-ESSER</button>
-                    <button class="effect-toggle" data-effect="dolby" type="button" aria-pressed="false">DOLBY</button>
-                    <button class="effect-toggle" data-effect="studer" type="button" aria-pressed="false">STUDER</button>
+                    <span class="remastered-label">REMASTERED HQ</span>
                 </div>
             </div>
         </div>
@@ -695,9 +684,7 @@ let audioContext = null;
 const audioGraphs = new Map();
 
 const IRS_FILES = {
-    deesser: "./DeEssedMaster.irs",
-    dolby: "./dolby.irs",
-    studer: "./studer.irs"
+    deesser: "./DeEssedMaster.irs"
 };
 
 const impulseResponses = new Map();
@@ -890,12 +877,13 @@ function setupAudioGraph(audio) {
     clarity.gain.value = 3.5;
 
     const dryGain = context.createGain();
-    const limiter = createMasterLimiter(context);
 
-    /* Output gain: 0.0 dB */
+    /* Master Gain: +6 dB (before limiter) */
 
     const outputGain = context.createGain();
-    outputGain.gain.value = 1;
+    outputGain.gain.value = 1.995;
+
+    const limiter = createMasterLimiter(context);
 
     /* Output pan: 50:50 */
 
@@ -909,22 +897,20 @@ function setupAudioGraph(audio) {
     /* Dry signal */
 
     clarity.connect(dryGain);
-    dryGain.connect(limiter);
 
     /* Independent IRS paths */
 
     const effects = {
-        deesser: createEffectPath(context, clarity, "deesser"),
-        dolby: createEffectPath(context, clarity, "dolby"),
-        studer: createEffectPath(context, clarity, "studer")
+        deesser: createEffectPath(context, clarity, "deesser")
     };
 
     Object.values(effects).forEach(effect => {
-        effect.wetGain.connect(limiter);
+        effect.wetGain.connect(outputGain);
     });
 
-    limiter.connect(outputGain);
-    outputGain.connect(panner);
+    dryGain.connect(outputGain);
+    outputGain.connect(limiter);
+    limiter.connect(panner);
     panner.connect(context.destination);
 
     const graph = {
