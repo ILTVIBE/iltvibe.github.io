@@ -111,130 +111,6 @@ body::before {
 
 .album-info a { color: inherit; }
 
-/* AUDIO FX PANEL */
-
-.irs-panel {
-    max-width: 460px;
-    margin: 0 auto 32px;
-    padding: 15px 17px;
-    border: 1px solid var(--accent-border);
-    border-radius: 13px;
-    background: rgba(var(--accent-rgb),.045);
-    box-shadow:
-        0 0 15px rgba(var(--accent-rgb),.08),
-        inset 0 0 15px rgba(var(--accent-rgb),.025);
-}
-
-.irs-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 13px;
-}
-
-.irs-title {
-    color: #fff;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 1.8px;
-}
-
-.irs-version {
-    color: var(--accent);
-    font-size: 9px;
-    letter-spacing: 1px;
-}
-
-.irs-controls {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-}
-
-.irs-toggle {
-    min-width: 112px;
-    padding: 9px 15px;
-    border: 1px solid var(--accent-border);
-    border-radius: 25px;
-    background: transparent;
-    color: #aaa;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    cursor: pointer;
-    transition: .2s ease;
-}
-
-.irs-toggle.active {
-    color: #000;
-    background: var(--accent);
-    border-color: var(--accent);
-    box-shadow: 0 0 15px var(--accent-glow);
-}
-
-.irs-status {
-    color: #777;
-    font-size: 10px;
-    text-align: right;
-    line-height: 1.5;
-}
-
-.irs-status.active { color: var(--accent); }
-
-.irs-wet-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-top: 14px;
-}
-
-.irs-wet-label {
-    color: #999;
-    font-size: 10px;
-    letter-spacing: 1px;
-    white-space: nowrap;
-}
-
-.irs-wet {
-    flex: 1;
-    min-width: 40px;
-    height: 4px;
-    appearance: none;
-    -webkit-appearance: none;
-    border-radius: 10px;
-    outline: none;
-    background: rgba(255,255,255,.16);
-    accent-color: var(--accent);
-    cursor: pointer;
-}
-
-.irs-wet::-webkit-slider-thumb {
-    appearance: none;
-    -webkit-appearance: none;
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 9px var(--accent-glow);
-}
-
-.irs-wet::-moz-range-thumb {
-    width: 12px;
-    height: 12px;
-    border: 0;
-    border-radius: 50%;
-    background: var(--accent);
-}
-
-.irs-wet-value {
-    min-width: 32px;
-    color: var(--accent);
-    font-size: 10px;
-    text-align: right;
-}
-
 /* TRACK CARDS */
 
 .track {
@@ -275,8 +151,18 @@ body::before {
     text-shadow: 0 0 10px rgba(var(--track-rgb),.5);
 }
 
-.track-title {
+/* SONG TITLE + REMASTERED HQ */
+
+.track-heading {
     flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.track-title {
     text-align: left;
     font-size: 15px;
     font-weight: 600;
@@ -290,6 +176,18 @@ body::before {
     color: var(--track-color);
 }
 
+.remastered-label {
+    color: var(--track-color);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    border: 1px solid rgba(var(--track-rgb),.35);
+    border-radius: 20px;
+    padding: 4px 7px;
+    flex-shrink: 0;
+}
+
 /* AUDIO PLAYER */
 
 .audio-area {
@@ -301,42 +199,6 @@ body::before {
 .audio-area .audio-player {
     width: 100%;
     max-width: 100%;
-}
-
-.audio-meta-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-top: 8px;
-    min-height: 25px;
-}
-
-.loop-toggle {
-    border: 1px solid rgba(var(--track-rgb),.35);
-    border-radius: 20px;
-    padding: 4px 10px;
-    background: transparent;
-    color: var(--track-color);
-    font: inherit;
-    font-size: 11px;
-    line-height: 1.2;
-    cursor: pointer;
-    transition: .2s ease;
-}
-
-.loop-toggle.active {
-    color: var(--track-color);
-    border-color: var(--track-color);
-    background: rgba(var(--track-rgb),.12);
-}
-
-.remastered-label {
-    color: var(--track-color);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1.2px;
-    white-space: nowrap;
 }
 
 .audio-player {
@@ -421,6 +283,52 @@ body::before {
     box-shadow: 0 0 10px var(--track-color);
 }
 
+/* EFFECT CONTROLS BELOW EACH PLAYER */
+
+.audio-meta-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 9px;
+    width: 100%;
+}
+
+.effect-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.effect-toggle,
+.loop-toggle {
+    border: 1px solid rgba(var(--track-rgb),.35);
+    border-radius: 20px;
+    padding: 5px 8px;
+    background: transparent;
+    color: #999;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.effect-toggle.active,
+.loop-toggle.active {
+    color: #000;
+    border-color: var(--track-color);
+    background: var(--track-color);
+    box-shadow: 0 0 10px rgba(var(--track-rgb),.25);
+}
+
+.effect-toggle:disabled {
+    opacity: .45;
+    cursor: wait;
+}
+
 /* HOME BUTTON */
 
 .back {
@@ -474,9 +382,18 @@ footer {
         flex-wrap: wrap;
     }
 
+    .track-heading {
+        gap: 7px;
+    }
+
     .track-title {
         font-size: 14px;
         min-width: 0;
+    }
+
+    .remastered-label {
+        font-size: 8px;
+        padding: 4px 6px;
     }
 
     .audio-area {
@@ -497,7 +414,13 @@ footer {
         font-size: 11px;
     }
 
-    .irs-panel { padding: 14px; }
+    .effect-controls { gap: 5px; }
+
+    .effect-toggle,
+    .loop-toggle {
+        padding: 5px 7px;
+        font-size: 9px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -527,41 +450,14 @@ footer {
         <a href="https://iltvibe.github.io/asa01.html">REMASTERED</a>
     </div>
 
-    <!-- ILTVIBE PERSONAL AUDIO SETTINGS -->
-
-    <div class="irs-panel">
-        <div class="irs-heading">
-            <span class="irs-title">ILTVIBE AUDIO FX</span>
-            <span class="irs-version">PERSONAL SOUND PROFILE</span>
-        </div>
-
-        <div class="irs-controls">
-            <button class="irs-toggle" id="irsToggle"
-                type="button" aria-pressed="false">
-                IRS: OFF
-            </button>
-
-            <span class="irs-status" id="irsStatus">
-                Audio profile ready<br>Convolver bypassed
-            </span>
-        </div>
-
-        <div class="irs-wet-row">
-            <span class="irs-wet-label">CROSS CHANNEL</span>
-
-            <input class="irs-wet" id="irsWet"
-                type="range" min="0" max="100" value="30"
-                aria-label="Convolver cross channel">
-
-            <span class="irs-wet-value" id="irsWetValue">30%</span>
-        </div>
-    </div>
-
     <!-- TRACK 01 -->
 
     <div class="track" style="--track-color:#C084FC;--track-rgb:192,132,252;">
         <div class="track-number">01</div>
-        <div class="track-title">FUBU</div>
+        <div class="track-heading">
+            <div class="track-title">FUBU</div>
+            <span class="remastered-label">REMASTERED HQ</span>
+        </div>
         <div class="audio-area">
             <div class="audio-player">
                 <audio preload="none" crossorigin="anonymous">
@@ -572,8 +468,12 @@ footer {
                 <input class="progress" type="range" min="0" max="100" value="0" aria-label="Seek FUBU">
             </div>
             <div class="audio-meta-row">
-                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
-                <span class="remastered-label">REMASTERED HQ</span>
+                <div class="effect-controls">
+                    <button class="loop-toggle" type="button" aria-pressed="false">↻ LOOP</button>
+                    <button class="effect-toggle" data-effect="deesser" type="button" aria-pressed="false">DE-ESSER</button>
+                    <button class="effect-toggle" data-effect="dolby" type="button" aria-pressed="false">DOLBY</button>
+                    <button class="effect-toggle" data-effect="studer" type="button" aria-pressed="false">STUDER</button>
+                </div>
             </div>
         </div>
     </div>
@@ -582,7 +482,10 @@ footer {
 
     <div class="track" style="--track-color:#60A5FA;--track-rgb:96,165,250;">
         <div class="track-number">02</div>
-        <div class="track-title">Makaibang Mundo</div>
+        <div class="track-heading">
+            <div class="track-title">Makaibang Mundo</div>
+            <span class="remastered-label">REMASTERED HQ</span>
+        </div>
         <div class="audio-area">
             <div class="audio-player">
                 <audio preload="none" crossorigin="anonymous">
@@ -593,8 +496,12 @@ footer {
                 <input class="progress" type="range" min="0" max="100" value="0" aria-label="Seek Makaibang Mundo">
             </div>
             <div class="audio-meta-row">
-                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
-                <span class="remastered-label">REMASTERED HQ</span>
+                <div class="effect-controls">
+                    <button class="loop-toggle" type="button" aria-pressed="false">↻ LOOP</button>
+                    <button class="effect-toggle" data-effect="deesser" type="button" aria-pressed="false">DE-ESSER</button>
+                    <button class="effect-toggle" data-effect="dolby" type="button" aria-pressed="false">DOLBY</button>
+                    <button class="effect-toggle" data-effect="studer" type="button" aria-pressed="false">STUDER</button>
+                </div>
             </div>
         </div>
     </div>
@@ -603,7 +510,10 @@ footer {
 
     <div class="track" style="--track-color:#F472B6;--track-rgb:244,114,182;">
         <div class="track-number">03</div>
-        <div class="track-title">Zhynn</div>
+        <div class="track-heading">
+            <div class="track-title">Zhynn</div>
+            <span class="remastered-label">REMASTERED HQ</span>
+        </div>
         <div class="audio-area">
             <div class="audio-player">
                 <audio preload="none" crossorigin="anonymous">
@@ -614,8 +524,12 @@ footer {
                 <input class="progress" type="range" min="0" max="100" value="0" aria-label="Seek Zhynn">
             </div>
             <div class="audio-meta-row">
-                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
-                <span class="remastered-label">REMASTERED HQ</span>
+                <div class="effect-controls">
+                    <button class="loop-toggle" type="button" aria-pressed="false">↻ LOOP</button>
+                    <button class="effect-toggle" data-effect="deesser" type="button" aria-pressed="false">DE-ESSER</button>
+                    <button class="effect-toggle" data-effect="dolby" type="button" aria-pressed="false">DOLBY</button>
+                    <button class="effect-toggle" data-effect="studer" type="button" aria-pressed="false">STUDER</button>
+                </div>
             </div>
         </div>
     </div>
@@ -624,7 +538,10 @@ footer {
 
     <div class="track" style="--track-color:#FB7185;--track-rgb:251,113,133;">
         <div class="track-number">04</div>
-        <div class="track-title">Ikaw Pa Rin</div>
+        <div class="track-heading">
+            <div class="track-title">Ikaw Pa Rin</div>
+            <span class="remastered-label">REMASTERED HQ</span>
+        </div>
         <div class="audio-area">
             <div class="audio-player">
                 <audio preload="none" crossorigin="anonymous">
@@ -635,8 +552,12 @@ footer {
                 <input class="progress" type="range" min="0" max="100" value="0" aria-label="Seek Ikaw Pa Rin">
             </div>
             <div class="audio-meta-row">
-                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
-                <span class="remastered-label">REMASTERED HQ</span>
+                <div class="effect-controls">
+                    <button class="loop-toggle" type="button" aria-pressed="false">↻ LOOP</button>
+                    <button class="effect-toggle" data-effect="deesser" type="button" aria-pressed="false">DE-ESSER</button>
+                    <button class="effect-toggle" data-effect="dolby" type="button" aria-pressed="false">DOLBY</button>
+                    <button class="effect-toggle" data-effect="studer" type="button" aria-pressed="false">STUDER</button>
+                </div>
             </div>
         </div>
     </div>
@@ -645,7 +566,10 @@ footer {
 
     <div class="track" style="--track-color:#22D3EE;--track-rgb:34,211,238;">
         <div class="track-number">05</div>
-        <div class="track-title">1004</div>
+        <div class="track-heading">
+            <div class="track-title">1004</div>
+            <span class="remastered-label">REMASTERED HQ</span>
+        </div>
         <div class="audio-area">
             <div class="audio-player">
                 <audio preload="none" crossorigin="anonymous">
@@ -656,8 +580,12 @@ footer {
                 <input class="progress" type="range" min="0" max="100" value="0" aria-label="Seek 1004">
             </div>
             <div class="audio-meta-row">
-                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
-                <span class="remastered-label">REMASTERED HQ</span>
+                <div class="effect-controls">
+                    <button class="loop-toggle" type="button" aria-pressed="false">↻ LOOP</button>
+                    <button class="effect-toggle" data-effect="deesser" type="button" aria-pressed="false">DE-ESSER</button>
+                    <button class="effect-toggle" data-effect="dolby" type="button" aria-pressed="false">DOLBY</button>
+                    <button class="effect-toggle" data-effect="studer" type="button" aria-pressed="false">STUDER</button>
+                </div>
             </div>
         </div>
     </div>
@@ -666,7 +594,10 @@ footer {
 
     <div class="track" style="--track-color:#34D399;--track-rgb:52,211,153;">
         <div class="track-number">06</div>
-        <div class="track-title">ENIALE</div>
+        <div class="track-heading">
+            <div class="track-title">ENIALE</div>
+            <span class="remastered-label">REMASTERED HQ</span>
+        </div>
         <div class="audio-area">
             <div class="audio-player">
                 <audio preload="none" crossorigin="anonymous">
@@ -677,8 +608,12 @@ footer {
                 <input class="progress" type="range" min="0" max="100" value="0" aria-label="Seek ENIALE">
             </div>
             <div class="audio-meta-row">
-                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
-                <span class="remastered-label">REMASTERED HQ</span>
+                <div class="effect-controls">
+                    <button class="loop-toggle" type="button" aria-pressed="false">↻ LOOP</button>
+                    <button class="effect-toggle" data-effect="deesser" type="button" aria-pressed="false">DE-ESSER</button>
+                    <button class="effect-toggle" data-effect="dolby" type="button" aria-pressed="false">DOLBY</button>
+                    <button class="effect-toggle" data-effect="studer" type="button" aria-pressed="false">STUDER</button>
+                </div>
             </div>
         </div>
     </div>
@@ -687,7 +622,10 @@ footer {
 
     <div class="track" style="--track-color:#FBBF24;--track-rgb:251,191,36;">
         <div class="track-number">07</div>
-        <div class="track-title">Sa'yo Lang</div>
+        <div class="track-heading">
+            <div class="track-title">Sa'yo Lang</div>
+            <span class="remastered-label">REMASTERED HQ</span>
+        </div>
         <div class="audio-area">
             <div class="audio-player">
                 <audio preload="none" crossorigin="anonymous">
@@ -698,8 +636,12 @@ footer {
                 <input class="progress" type="range" min="0" max="100" value="0" aria-label="Seek Sa'yo Lang">
             </div>
             <div class="audio-meta-row">
-                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
-                <span class="remastered-label">REMASTERED HQ</span>
+                <div class="effect-controls">
+                    <button class="loop-toggle" type="button" aria-pressed="false">↻ LOOP</button>
+                    <button class="effect-toggle" data-effect="deesser" type="button" aria-pressed="false">DE-ESSER</button>
+                    <button class="effect-toggle" data-effect="dolby" type="button" aria-pressed="false">DOLBY</button>
+                    <button class="effect-toggle" data-effect="studer" type="button" aria-pressed="false">STUDER</button>
+                </div>
             </div>
         </div>
     </div>
@@ -708,7 +650,10 @@ footer {
 
     <div class="track" style="--track-color:#A78BFA;--track-rgb:167,139,250;">
         <div class="track-number">08</div>
-        <div class="track-title">Ikaw Pa Rin (Studio Version)</div>
+        <div class="track-heading">
+            <div class="track-title">Ikaw Pa Rin (Studio Version)</div>
+            <span class="remastered-label">REMASTERED HQ</span>
+        </div>
         <div class="audio-area">
             <div class="audio-player">
                 <audio preload="none" crossorigin="anonymous">
@@ -719,8 +664,12 @@ footer {
                 <input class="progress" type="range" min="0" max="100" value="0" aria-label="Seek Ikaw Pa Rin Studio Version">
             </div>
             <div class="audio-meta-row">
-                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
-                <span class="remastered-label">REMASTERED HQ</span>
+                <div class="effect-controls">
+                    <button class="loop-toggle" type="button" aria-pressed="false">↻ LOOP</button>
+                    <button class="effect-toggle" data-effect="deesser" type="button" aria-pressed="false">DE-ESSER</button>
+                    <button class="effect-toggle" data-effect="dolby" type="button" aria-pressed="false">DOLBY</button>
+                    <button class="effect-toggle" data-effect="studer" type="button" aria-pressed="false">STUDER</button>
+                </div>
             </div>
         </div>
     </div>
@@ -741,20 +690,20 @@ footer {
 <script>
 const tracks = document.querySelectorAll(".track");
 
-const irsToggle = document.getElementById("irsToggle");
-const irsStatus = document.getElementById("irsStatus");
-const irsWet = document.getElementById("irsWet");
-const irsWetValue = document.getElementById("irsWetValue");
-
 let audioContext = null;
-let impulseResponse = null;
-let impulseLoadPromise = null;
-let irsEnabled = false;
-let crossChannel = 0.30;
 
 const audioGraphs = new Map();
 
-/* YOUR FIR EQ VALUES */
+const IRS_FILES = {
+    deesser: "./DeEssedMaster.irs",
+    dolby: "./dolby.irs",
+    studer: "./studer.irs"
+};
+
+const impulseResponses = new Map();
+const impulsePromises = new Map();
+
+/* FIR EQ SETTINGS */
 
 const EQ_SETTINGS = [
     [31, 3.5],
@@ -796,43 +745,61 @@ function getAudioContext() {
     return audioContext;
 }
 
-/* LOAD IRS */
+/* LOAD EACH IRS FILE */
 
-async function loadImpulseResponse() {
-    if (impulseResponse) return impulseResponse;
-    if (impulseLoadPromise) return impulseLoadPromise;
+async function loadImpulseResponse(effectName) {
+    if (impulseResponses.has(effectName)) {
+        return impulseResponses.get(effectName);
+    }
 
-    impulseLoadPromise = (async () => {
-        const response = await fetch("./DeEssedMaster.irs", {
+    if (impulsePromises.has(effectName)) {
+        return impulsePromises.get(effectName);
+    }
+
+    const promise = (async () => {
+        const response = await fetch(IRS_FILES[effectName], {
             cache: "no-store"
         });
 
         if (!response.ok) {
-            throw new Error("IRS file HTTP " + response.status);
+            throw new Error(
+                effectName.toUpperCase() +
+                " IRS file HTTP " + response.status
+            );
         }
 
         const arrayBuffer = await response.arrayBuffer();
 
-        impulseResponse = await getAudioContext().decodeAudioData(
+        const decoded = await getAudioContext().decodeAudioData(
             arrayBuffer.slice(0)
         );
 
+        impulseResponses.set(effectName, decoded);
+
+        /* Apply loaded IRS to existing player graphs */
+
         audioGraphs.forEach(graph => {
-            graph.convolver.buffer = impulseResponse;
+            const effect = graph.effects[effectName];
+
+            if (effect) {
+                effect.convolver.buffer = decoded;
+            }
         });
 
-        return impulseResponse;
+        return decoded;
     })();
 
+    impulsePromises.set(effectName, promise);
+
     try {
-        return await impulseLoadPromise;
+        return await promise;
     } catch (error) {
-        impulseLoadPromise = null;
+        impulsePromises.delete(effectName);
         throw error;
     }
 }
 
-/* FIR EQUALIZER APPROXIMATION */
+/* FIR EQUALIZER */
 
 function createFIREqualizer(context) {
     const filters = [];
@@ -859,46 +826,6 @@ function createFIREqualizer(context) {
     };
 }
 
-/* CONVOLVER CROSS CHANNEL */
-
-function createCrossChannel(context) {
-    const splitter = context.createChannelSplitter(2);
-    const merger = context.createChannelMerger(2);
-
-    const leftToLeft = context.createGain();
-    const rightToLeft = context.createGain();
-    const leftToRight = context.createGain();
-    const rightToRight = context.createGain();
-
-    splitter.connect(leftToLeft, 0);
-    splitter.connect(rightToLeft, 1);
-    splitter.connect(leftToRight, 0);
-    splitter.connect(rightToRight, 1);
-
-    leftToLeft.connect(merger, 0, 0);
-    rightToLeft.connect(merger, 0, 0);
-    leftToRight.connect(merger, 0, 1);
-    rightToRight.connect(merger, 0, 1);
-
-    function update(value) {
-        const amount = Math.max(0, Math.min(1, value));
-
-        leftToLeft.gain.value = 1 - amount;
-        rightToLeft.gain.value = amount;
-
-        leftToRight.gain.value = amount;
-        rightToRight.gain.value = 1 - amount;
-    }
-
-    update(crossChannel);
-
-    return {
-        input: splitter,
-        output: merger,
-        update
-    };
-}
-
 /* MASTER LIMITER APPROXIMATION */
 
 function createMasterLimiter(context) {
@@ -911,6 +838,28 @@ function createMasterLimiter(context) {
     limiter.release.value = 0.15;
 
     return limiter;
+}
+
+/* CREATE ONE INDEPENDENT IRS PATH PER EFFECT */
+
+function createEffectPath(context, input, effectName) {
+    const convolver = context.createConvolver();
+
+    const wetGain = context.createGain();
+    wetGain.gain.value = 0;
+
+    input.connect(convolver);
+    convolver.connect(wetGain);
+
+    if (impulseResponses.has(effectName)) {
+        convolver.buffer = impulseResponses.get(effectName);
+    }
+
+    return {
+        convolver,
+        wetGain,
+        enabled: false
+    };
 }
 
 /* CREATE PLAYER AUDIO GRAPH */
@@ -940,17 +889,7 @@ function setupAudioGraph(audio) {
     clarity.frequency.value = 10000;
     clarity.gain.value = 3.5;
 
-    const cross = createCrossChannel(context);
-
-    const convolver = context.createConvolver();
-
-    if (impulseResponse) {
-        convolver.buffer = impulseResponse;
-    }
-
     const dryGain = context.createGain();
-    const wetGain = context.createGain();
-
     const limiter = createMasterLimiter(context);
 
     /* Output gain: 0.0 dB */
@@ -970,15 +909,19 @@ function setupAudioGraph(audio) {
     /* Dry signal */
 
     clarity.connect(dryGain);
-
-    /* IRS signal */
-
-    clarity.connect(cross.input);
-    cross.output.connect(convolver);
-    convolver.connect(wetGain);
-
     dryGain.connect(limiter);
-    wetGain.connect(limiter);
+
+    /* Independent IRS paths */
+
+    const effects = {
+        deesser: createEffectPath(context, clarity, "deesser"),
+        dolby: createEffectPath(context, clarity, "dolby"),
+        studer: createEffectPath(context, clarity, "studer")
+    };
+
+    Object.values(effects).forEach(effect => {
+        effect.wetGain.connect(limiter);
+    });
 
     limiter.connect(outputGain);
     outputGain.connect(panner);
@@ -989,10 +932,8 @@ function setupAudioGraph(audio) {
         equalizer,
         bass,
         clarity,
-        cross,
-        convolver,
         dryGain,
-        wetGain,
+        effects,
         limiter,
         outputGain,
         panner
@@ -1005,100 +946,105 @@ function setupAudioGraph(audio) {
     return graph;
 }
 
-/* UPDATE AUDIO SETTINGS */
+/* UPDATE INDEPENDENT EFFECT MIX */
 
 function updateAudioGraph(graph) {
+    if (!audioContext) return;
+
     const now = audioContext.currentTime;
 
+    const effectNames = Object.keys(graph.effects);
+
+    const activeCount = effectNames.filter(name =>
+        graph.effects[name].enabled
+    ).length;
+
+    /*
+       No effect enabled:
+       Dry signal = 100%, wet signals = 0%.
+
+       One or more effects enabled:
+       Dry signal = 0%, active wet paths share the output.
+    */
+
     graph.dryGain.gain.setTargetAtTime(
-        irsEnabled ? 0 : 1,
+        activeCount === 0 ? 1 : 0,
         now,
         0.025
     );
 
-    graph.wetGain.gain.setTargetAtTime(
-        irsEnabled ? 1 : 0,
-        now,
-        0.025
-    );
+    const wetLevel = activeCount > 0
+        ? 1 / activeCount
+        : 0;
 
-    graph.cross.update(crossChannel);
-}
+    effectNames.forEach(name => {
+        const effect = graph.effects[name];
 
-function updateAllAudioGraphs() {
-    audioGraphs.forEach(graph => {
-        updateAudioGraph(graph);
+        effect.wetGain.gain.setTargetAtTime(
+            effect.enabled ? wetLevel : 0,
+            now,
+            0.025
+        );
     });
 }
 
-/* IRS ON / OFF */
+/* EFFECT TOGGLE */
 
-irsToggle.addEventListener("click", async () => {
-    if (irsEnabled) {
-        irsEnabled = false;
-        updateAllAudioGraphs();
+async function toggleEffect(track, button, effectName) {
+    const audio = track.querySelector("audio");
 
-        irsToggle.textContent = "IRS: OFF";
-        irsToggle.classList.remove("active");
-        irsToggle.setAttribute("aria-pressed", "false");
-
-        irsStatus.innerHTML =
-            "Audio profile active<br>Convolver bypassed";
-
-        irsStatus.classList.remove("active");
-        return;
-    }
-
-    irsToggle.disabled = true;
-    irsToggle.textContent = "LOADING...";
-    irsStatus.textContent = "Loading impulse response...";
+    let graph;
 
     try {
-        await loadImpulseResponse();
+        const context = getAudioContext();
 
-        irsEnabled = true;
-        updateAllAudioGraphs();
+        graph = setupAudioGraph(audio);
 
-        irsToggle.textContent = "IRS: ON";
-        irsToggle.classList.add("active");
-        irsToggle.setAttribute("aria-pressed", "true");
+        if (context.state === "suspended") {
+            await context.resume();
+        }
 
-        irsStatus.innerHTML =
-            "Impulse response loaded<br>Convolver active";
+        const effect = graph.effects[effectName];
 
-        irsStatus.classList.add("active");
+        if (effect.enabled) {
+            effect.enabled = false;
+
+            button.classList.remove("active");
+            button.setAttribute("aria-pressed", "false");
+
+            updateAudioGraph(graph);
+            return;
+        }
+
+        button.disabled = true;
+
+        await loadImpulseResponse(effectName);
+
+        effect.convolver.buffer =
+            impulseResponses.get(effectName);
+
+        effect.enabled = true;
+
+        button.classList.add("active");
+        button.setAttribute("aria-pressed", "true");
+
+        updateAudioGraph(graph);
 
     } catch (error) {
-        console.error("IRS loading failed:", error);
-
-        irsEnabled = false;
-        updateAllAudioGraphs();
-
-        irsToggle.textContent = "IRS: OFF";
-        irsToggle.classList.remove("active");
-        irsToggle.setAttribute("aria-pressed", "false");
-
-        irsStatus.textContent = "IRS loading failed";
+        console.error(
+            effectName.toUpperCase() + " loading failed:",
+            error
+        );
 
         alert(
-            "Could not load DeEssedMaster.irs. " +
-            "Check that the IRS file is uploaded beside this HTML file."
+            "Could not load " + IRS_FILES[effectName] +
+            ". Check that the IRS file is uploaded beside this HTML file."
         );
 
     } finally {
-        irsToggle.disabled = false;
+        button.disabled = false;
     }
-});
-
-/* CROSS CHANNEL DEFAULT 30% */
-
-irsWet.addEventListener("input", () => {
-    crossChannel = Number(irsWet.value) / 100;
-
-    irsWetValue.textContent = irsWet.value + "%";
-
-    updateAllAudioGraphs();
-});
+}
 
 /* PLAY TRACK */
 
@@ -1140,6 +1086,9 @@ tracks.forEach(track => {
     const progress = track.querySelector(".progress");
     const timeDisplay = track.querySelector(".time-display");
 
+    const effectButtons =
+        track.querySelectorAll(".effect-toggle");
+
     playButton.addEventListener("click", async () => {
         if (audio.paused) {
             await startTrack(track);
@@ -1147,6 +1096,22 @@ tracks.forEach(track => {
             audio.pause();
         }
     });
+
+    /* EFFECT BUTTONS */
+
+    effectButtons.forEach(button => {
+        button.addEventListener("click", async () => {
+            const effectName = button.dataset.effect;
+
+            await toggleEffect(
+                track,
+                button,
+                effectName
+            );
+        });
+    });
+
+    /* PLAY / PAUSE DISPLAY */
 
     audio.addEventListener("play", () => {
         playButton.textContent = "Ⅱ";
@@ -1158,11 +1123,15 @@ tracks.forEach(track => {
         track.classList.remove("playing");
     });
 
+    /* DURATION */
+
     audio.addEventListener("loadedmetadata", () => {
         timeDisplay.textContent =
             formatTime(audio.currentTime) + " / " +
             formatTime(audio.duration);
     });
+
+    /* PROGRESS */
 
     audio.addEventListener("timeupdate", () => {
         if (Number.isFinite(audio.duration) && audio.duration > 0) {
@@ -1175,6 +1144,8 @@ tracks.forEach(track => {
             formatTime(audio.duration);
     });
 
+    /* SEEK */
+
     progress.addEventListener("input", () => {
         if (Number.isFinite(audio.duration) && audio.duration > 0) {
             audio.currentTime =
@@ -1182,11 +1153,13 @@ tracks.forEach(track => {
         }
     });
 
+    /* LOOP */
+
     loopButton.addEventListener("click", () => {
         audio.loop = !audio.loop;
 
         loopButton.textContent =
-            audio.loop ? "↻ Loop: ON" : "↻ Loop";
+            audio.loop ? "↻ LOOP: ON" : "↻ LOOP";
 
         loopButton.classList.toggle("active", audio.loop);
 
@@ -1195,6 +1168,8 @@ tracks.forEach(track => {
             String(audio.loop)
         );
     });
+
+    /* AUTO NEXT TRACK */
 
     audio.addEventListener("ended", async () => {
         playButton.textContent = "▶";
@@ -1209,6 +1184,8 @@ tracks.forEach(track => {
             }
         }
     });
+
+    /* AUDIO ERROR */
 
     audio.addEventListener("error", () => {
         console.error(
