@@ -551,7 +551,7 @@ footer {
 
             <input class="irs-wet" id="irsWet"
                 type="range" min="0" max="100" value="30"
-                aria-label="Convolver cross channel">
+                aria-label="Cross channel">
 
             <span class="irs-wet-value" id="irsWetValue">30%</span>
         </div>
@@ -739,6 +739,8 @@ footer {
 <!-- AUDIO ENGINE -->
 
 <script>
+"use strict";
+
 const tracks = document.querySelectorAll(".track");
 
 const irsToggle = document.getElementById("irsToggle");
@@ -768,6 +770,39 @@ const EQ_SETTINGS = [
     [8000, 2.5],
     [16000, 4.0]
 ];
+
+/* PERSONAL Viper4Android SETTINGS */
+
+const BASS_SETTINGS = {
+    strength: 0.15,
+    frequency: 60,
+    gain: 3.5,
+    mode: "Natural Bass"
+};
+
+const SPECTRUM_EXTENSION = {
+    strength: 0.20
+};
+
+const CLARITY_SETTINGS = {
+    mode: "Natural",
+    gain: 3.5,
+    frequency: 10000
+};
+
+/*
+   Device Type: High-end headphone (v2)
+
+   Browser approximation only.
+   This is not the official ViPER headphone calibration.
+*/
+
+const HEADPHONE_PROFILE = {
+    lowFrequency: 90,
+    lowGain: -0.5,
+    highFrequency: 12000,
+    highGain: 1.0
+};
 
 function formatTime(seconds) {
     if (!Number.isFinite(seconds)) return "0:00";
@@ -832,7 +867,7 @@ async function loadImpulseResponse() {
     }
 }
 
-/* FIR EQUALIZER APPROXIMATION */
+/* 10-BAND FIR EQ APPROXIMATION */
 
 function createFIREqualizer(context) {
     const filters = [];
@@ -859,7 +894,7 @@ function createFIREqualizer(context) {
     };
 }
 
-/* CONVOLVER CROSS CHANNEL */
+/* CROSS CHANNEL */
 
 function createCrossChannel(context) {
     const splitter = context.createChannelSplitter(2);
@@ -883,11 +918,20 @@ function createCrossChannel(context) {
     function update(value) {
         const amount = Math.max(0, Math.min(1, value));
 
-        leftToLeft.gain.value = 1 - amount;
-        rightToLeft.gain.value = amount;
+        /*
+           30% crossfeed:
+           Keep the original channel dominant
+           and blend a smaller amount of the opposite channel.
+        */
 
-        leftToRight.gain.value = amount;
-        rightToRight.gain.value = 1 - amount;
+        const cross = amount * 0.5;
+        const direct = 1 - cross;
+
+        leftToLeft.gain.value = direct;
+        rightToLeft.gain.value = cross;
+
+        leftToRight.gain.value = cross;
+        rightToRight.gain.value = direct;
     }
 
     update(crossChannel);
@@ -913,6 +957,164 @@ function createMasterLimiter(context) {
     return limiter;
 }
 
+/* NATURAL BASS APPROXIMATION */
+
+function createDynamicBass(context) {
+    const bassFilter = context.createBiquadFilter();
+
+    bassFilter.type = "lowshelf";
+    bassFilter.frequency.value = BASS_SETTINGS.frequency;
+    bassFilter.gain.value = BASS_SETTINGS.gain;
+
+    const dynamicGain = context.createGain();
+    dynamicGain.gain.value = 1;
+
+    bassFilter.connect(dynamicGain);
+
+    const analyser = context.createAnalyser();
+    analyser.fftSize = 1024;
+    analyser.smoothingTimeConstant = 0.75;
+
+    bassFilter.connect(analyser);
+
+    const samples = new Float32Array(analyser.fftSize);
+
+    let animationFrame = null;
+
+    function update() {
+        analyser.getFloatTimeDomainData(samples);
+
+        let sum = 0;
+
+        for (let i = 0; i < samples.length; i++) {
+            sum += samples[i] * samples[i];
+        }
+
+        const rms = Math.sqrt(sum / samples.length);
+
+        /*
+           Natural Bass strength: 15%
+           Small adaptive gain movement.
+        */
+
+        const targetGain =
+            1 + Math.min(
+                BASS_SETTINGS.strength,
+                rms * BASS_SETTINGS.strength * 2
+            );
+
+        const now = context.currentTime;
+
+        dynamicGain.gain.setTargetAtTime(
+            targetGain,
+            now,
+            0.08
+        );
+
+        animationFrame = requestAnimationFrame(update);
+    }
+
+    function start() {
+        if (animationFrame !== null) return;
+        update();
+    }
+
+    function stop() {
+        if (animationFrame !== null) {
+            cancelAnimationFrame(animationFrame);
+            animationFrame = null;
+        }
+
+        dynamicGain.gain.setTargetAtTime(
+            1,
+            context.currentTime,
+            0.1
+        );
+    }
+
+    return {
+        input: bassFilter,
+        output: dynamicGain,
+        analyser,
+        dynamicGain,
+        start,
+        stop
+    };
+}
+
+/* SPECTRUM EXTENSION APPROXIMATION */
+
+function createSpectrumExtension(context) {
+    const dry = context.createGain();
+    const shaper = context.createWaveShaper();
+    const wet = context.createGain();
+    const merger = context.createGain();
+
+    const curve = new Float32Array(2048);
+
+    for (let i = 0; i < curve.length; i++) {
+        const x = (i * 2) / (curve.length - 1) - 1;
+
+        /*
+           Gentle harmonic enhancement.
+           This is not the proprietary ViPER algorithm.
+        */
+
+        curve[i] = Math.tanh(x * 1.12);
+    }
+
+    shaper.curve = curve;
+    shaper.oversample = "4x";
+
+    const strength = SPECTRUM_EXTENSION.strength;
+
+    dry.gain.value = 1 - strength;
+    wet.gain.value = strength;
+
+    const input = context.createGain();
+
+    input.connect(dry);
+    input.connect(shaper);
+
+    shaper.connect(wet);
+
+    dry.connect(merger);
+    wet.connect(merger);
+
+    return {
+        input,
+        output: merger,
+        shaper,
+        dry,
+        wet
+    };
+}
+
+/* HEADPHONE PROFILE APPROXIMATION */
+
+function createHeadphoneProfile(context) {
+    const low = context.createBiquadFilter();
+
+    low.type = "lowshelf";
+    low.frequency.value = HEADPHONE_PROFILE.lowFrequency;
+    low.gain.value = HEADPHONE_PROFILE.lowGain;
+
+    const high = context.createBiquadFilter();
+
+    high.type = "highshelf";
+    high.frequency.value = HEADPHONE_PROFILE.highFrequency;
+    high.gain.value = HEADPHONE_PROFILE.highGain;
+
+    low.connect(high);
+
+    return {
+        input: low,
+        output: high,
+        low,
+        high
+    };
+}
+
 /* CREATE PLAYER AUDIO GRAPH */
 
 function setupAudioGraph(audio) {
@@ -926,19 +1128,17 @@ function setupAudioGraph(audio) {
 
     const equalizer = createFIREqualizer(context);
 
-    /* Natural Bass approximation: 60 Hz / +3.5 dB */
-
-    const bass = context.createBiquadFilter();
-    bass.type = "lowshelf";
-    bass.frequency.value = 60;
-    bass.gain.value = 3.5;
-
-    /* Natural Clarity approximation: +3.5 dB */
+    const bass = createDynamicBass(context);
 
     const clarity = context.createBiquadFilter();
+
     clarity.type = "highshelf";
-    clarity.frequency.value = 10000;
-    clarity.gain.value = 3.5;
+    clarity.frequency.value = CLARITY_SETTINGS.frequency;
+    clarity.gain.value = CLARITY_SETTINGS.gain;
+
+    const headphone = createHeadphoneProfile(context);
+
+    const spectrum = createSpectrumExtension(context);
 
     const cross = createCrossChannel(context);
 
@@ -963,17 +1163,27 @@ function setupAudioGraph(audio) {
     const panner = context.createStereoPanner();
     panner.pan.value = 0;
 
+    /*
+       Main signal chain:
+       EQ → Dynamic Bass → Clarity → Headphone Profile
+       → Spectrum Extension → Output
+    */
+
     source.connect(equalizer.input);
-    equalizer.output.connect(bass);
-    bass.connect(clarity);
+    equalizer.output.connect(bass.input);
+    bass.output.connect(clarity);
+    clarity.connect(headphone.input);
 
-    /* Dry signal */
+    headphone.output.connect(spectrum.input);
 
-    clarity.connect(dryGain);
+    /*
+       Dry signal remains active.
+       IRS is blended separately at 30% wet.
+    */
 
-    /* IRS signal */
+    spectrum.output.connect(dryGain);
 
-    clarity.connect(cross.input);
+    spectrum.output.connect(cross.input);
     cross.output.connect(convolver);
     convolver.connect(wetGain);
 
@@ -989,13 +1199,16 @@ function setupAudioGraph(audio) {
         equalizer,
         bass,
         clarity,
+        headphone,
+        spectrum,
         cross,
         convolver,
         dryGain,
         wetGain,
         limiter,
         outputGain,
-        panner
+        panner,
+        raf: null
     };
 
     audioGraphs.set(audio, graph);
@@ -1010,14 +1223,20 @@ function setupAudioGraph(audio) {
 function updateAudioGraph(graph) {
     const now = audioContext.currentTime;
 
+    /*
+       Corrected IRS mixing:
+       Dry remains at 1.0.
+       Wet signal is added at 30%.
+    */
+
     graph.dryGain.gain.setTargetAtTime(
-        irsEnabled ? 0 : 1,
+        1,
         now,
         0.025
     );
 
     graph.wetGain.gain.setTargetAtTime(
-        irsEnabled ? 1 : 0,
+        irsEnabled ? 0.30 : 0,
         now,
         0.025
     );
@@ -1064,7 +1283,7 @@ irsToggle.addEventListener("click", async () => {
         irsToggle.setAttribute("aria-pressed", "true");
 
         irsStatus.innerHTML =
-            "Impulse response loaded<br>Convolver active";
+            "Impulse response loaded<br>30% wet mix active";
 
         irsStatus.classList.add("active");
 
@@ -1107,20 +1326,30 @@ async function startTrack(track) {
 
     tracks.forEach(otherTrack => {
         if (otherTrack !== track) {
-            otherTrack.querySelector("audio").pause();
+            const otherAudio = otherTrack.querySelector("audio");
+
+            otherAudio.pause();
+
+            const otherGraph = audioGraphs.get(otherAudio);
+
+            if (otherGraph) {
+                otherGraph.bass.stop();
+            }
         }
     });
 
     try {
         const context = getAudioContext();
 
-        setupAudioGraph(audio);
+        const graph = setupAudioGraph(audio);
 
         if (context.state === "suspended") {
             await context.resume();
         }
 
         await audio.play();
+
+        graph.bass.start();
 
     } catch (error) {
         console.error("Audio playback failed:", error);
@@ -1145,17 +1374,35 @@ tracks.forEach(track => {
             await startTrack(track);
         } else {
             audio.pause();
+
+            const graph = audioGraphs.get(audio);
+
+            if (graph) {
+                graph.bass.stop();
+            }
         }
     });
 
     audio.addEventListener("play", () => {
         playButton.textContent = "Ⅱ";
         track.classList.add("playing");
+
+        const graph = audioGraphs.get(audio);
+
+        if (graph) {
+            graph.bass.start();
+        }
     });
 
     audio.addEventListener("pause", () => {
         playButton.textContent = "▶";
         track.classList.remove("playing");
+
+        const graph = audioGraphs.get(audio);
+
+        if (graph) {
+            graph.bass.stop();
+        }
     });
 
     audio.addEventListener("loadedmetadata", () => {
@@ -1200,6 +1447,12 @@ tracks.forEach(track => {
         playButton.textContent = "▶";
         track.classList.remove("playing");
         progress.value = 0;
+
+        const graph = audioGraphs.get(audio);
+
+        if (graph) {
+            graph.bass.stop();
+        }
 
         if (!audio.loop) {
             const nextTrack = track.nextElementSibling;
