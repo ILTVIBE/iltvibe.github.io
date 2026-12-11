@@ -8,22 +8,18 @@
 <meta name="theme-color" content="#000000">
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 :root {
     --accent: #A78BFA;
     --accent-rgb: 167, 139, 250;
-    --accent-soft: rgba(167, 139, 250, 0.12);
-    --accent-border: rgba(167, 139, 250, 0.35);
-    --accent-glow: rgba(167, 139, 250, 0.28);
-    --accent-backlight: rgba(167, 139, 250, 0.13);
+    --accent-soft: rgba(167,139,250,.12);
+    --accent-border: rgba(167,139,250,.35);
+    --accent-glow: rgba(167,139,250,.28);
+    --accent-backlight: rgba(167,139,250,.13);
 }
 
-html {
-    background: #000;
-}
+html { background: #000; }
 
 body {
     margin: 0;
@@ -42,21 +38,9 @@ body::before {
     z-index: -1;
     pointer-events: none;
     background:
-        radial-gradient(
-            ellipse at 50% 0%,
-            var(--accent-backlight),
-            transparent 55%
-        ),
-        radial-gradient(
-            ellipse at 0% 50%,
-            rgba(var(--accent-rgb), 0.07),
-            transparent 45%
-        ),
-        radial-gradient(
-            ellipse at 100% 80%,
-            rgba(var(--accent-rgb), 0.06),
-            transparent 45%
-        );
+        radial-gradient(ellipse at 50% 0%,var(--accent-backlight),transparent 55%),
+        radial-gradient(ellipse at 0% 50%,rgba(var(--accent-rgb),.07),transparent 45%),
+        radial-gradient(ellipse at 100% 80%,rgba(var(--accent-rgb),.06),transparent 45%);
 }
 
 .container {
@@ -101,9 +85,9 @@ body::before {
     border-radius: 16px;
     border: 1px solid var(--accent-border);
     box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.65),
+        0 20px 50px rgba(0,0,0,.65),
         0 0 20px var(--accent-glow),
-        0 0 45px rgba(var(--accent-rgb), 0.08);
+        0 0 45px rgba(var(--accent-rgb),.08);
 }
 
 /* ALBUM INFO */
@@ -125,11 +109,9 @@ body::before {
     letter-spacing: 1px;
 }
 
-.album-info a {
-    color: inherit;
-}
+.album-info a { color: inherit; }
 
-/* IRS AUDIO FX PANEL */
+/* AUDIO FX PANEL */
 
 .irs-panel {
     max-width: 460px;
@@ -137,10 +119,10 @@ body::before {
     padding: 15px 17px;
     border: 1px solid var(--accent-border);
     border-radius: 13px;
-    background: rgba(var(--accent-rgb), 0.045);
+    background: rgba(var(--accent-rgb),.045);
     box-shadow:
-        0 0 15px rgba(var(--accent-rgb), 0.08),
-        inset 0 0 15px rgba(var(--accent-rgb), 0.025);
+        0 0 15px rgba(var(--accent-rgb),.08),
+        inset 0 0 15px rgba(var(--accent-rgb),.025);
 }
 
 .irs-heading {
@@ -182,7 +164,7 @@ body::before {
     font-weight: 800;
     letter-spacing: 1px;
     cursor: pointer;
-    transition: 0.2s ease;
+    transition: .2s ease;
 }
 
 .irs-toggle.active {
@@ -199,9 +181,7 @@ body::before {
     line-height: 1.5;
 }
 
-.irs-status.active {
-    color: var(--accent);
-}
+.irs-status.active { color: var(--accent); }
 
 .irs-wet-row {
     display: flex;
@@ -225,7 +205,7 @@ body::before {
     -webkit-appearance: none;
     border-radius: 10px;
     outline: none;
-    background: rgba(255,255,255,0.16);
+    background: rgba(255,255,255,.16);
     accent-color: var(--accent);
     cursor: pointer;
 }
@@ -259,31 +239,31 @@ body::before {
 
 .track {
     --track-color: #22D3EE;
-    --track-rgb: 34, 211, 238;
+    --track-rgb: 34,211,238;
 
     display: flex;
     align-items: center;
     gap: 14px;
     background: #101010;
-    border: 1px solid rgba(var(--track-rgb), 0.22);
+    border: 1px solid rgba(var(--track-rgb),.22);
     border-radius: 14px;
     padding: 16px 17px;
     margin-bottom: 12px;
     transition:
-        background 0.25s ease,
-        transform 0.25s ease,
-        border-color 0.25s ease,
-        box-shadow 0.25s ease;
+        background .25s ease,
+        transform .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease;
 }
 
 .track:hover,
 .track.playing {
-    background: rgba(var(--track-rgb), 0.07);
-    border-color: rgba(var(--track-rgb), 0.65);
+    background: rgba(var(--track-rgb),.07);
+    border-color: rgba(var(--track-rgb),.65);
     box-shadow:
-        0 0 12px rgba(var(--track-rgb), 0.15),
-        0 0 28px rgba(var(--track-rgb), 0.08),
-        inset 0 0 15px rgba(var(--track-rgb), 0.035);
+        0 0 12px rgba(var(--track-rgb),.15),
+        0 0 28px rgba(var(--track-rgb),.08),
+        inset 0 0 15px rgba(var(--track-rgb),.035);
 }
 
 .track-number {
@@ -292,7 +272,7 @@ body::before {
     font-size: 13px;
     text-align: center;
     flex-shrink: 0;
-    text-shadow: 0 0 10px rgba(var(--track-rgb), 0.5);
+    text-shadow: 0 0 10px rgba(var(--track-rgb),.5);
 }
 
 .track-title {
@@ -301,7 +281,7 @@ body::before {
     font-size: 15px;
     font-weight: 600;
     line-height: 1.35;
-    transition: color 0.2s ease;
+    transition: color .2s ease;
     min-width: 0;
 }
 
@@ -310,7 +290,7 @@ body::before {
     color: var(--track-color);
 }
 
-/* CUSTOM NEON AUDIO PLAYER */
+/* AUDIO PLAYER */
 
 .audio-area {
     width: 260px;
@@ -333,7 +313,7 @@ body::before {
 }
 
 .loop-toggle {
-    border: 1px solid rgba(var(--track-rgb), 0.35);
+    border: 1px solid rgba(var(--track-rgb),.35);
     border-radius: 20px;
     padding: 4px 10px;
     background: transparent;
@@ -342,13 +322,13 @@ body::before {
     font-size: 11px;
     line-height: 1.2;
     cursor: pointer;
-    transition: 0.2s ease;
+    transition: .2s ease;
 }
 
 .loop-toggle.active {
     color: var(--track-color);
     border-color: var(--track-color);
-    background: rgba(var(--track-rgb), 0.12);
+    background: rgba(var(--track-rgb),.12);
 }
 
 .remastered-label {
@@ -369,15 +349,13 @@ body::before {
     padding: 8px 10px;
     border-radius: 30px;
     background: #080808;
-    border: 1px solid rgba(var(--track-rgb), 0.35);
+    border: 1px solid rgba(var(--track-rgb),.35);
     box-shadow:
-        0 0 9px rgba(var(--track-rgb), 0.12),
-        inset 0 0 10px rgba(var(--track-rgb), 0.035);
+        0 0 9px rgba(var(--track-rgb),.12),
+        inset 0 0 10px rgba(var(--track-rgb),.035);
 }
 
-.audio-player audio {
-    display: none;
-}
+.audio-player audio { display: none; }
 
 .play-button {
     display: flex;
@@ -388,7 +366,7 @@ body::before {
     background: transparent;
     color: var(--track-color);
     cursor: pointer;
-    transition: 0.2s ease;
+    transition: .2s ease;
     width: 30px;
     height: 30px;
     font-size: 19px;
@@ -418,7 +396,7 @@ body::before {
     border-radius: 10px;
     outline: none;
     cursor: pointer;
-    background: rgba(255, 255, 255, 0.16);
+    background: rgba(255,255,255,.16);
     accent-color: var(--track-color);
 }
 
@@ -431,7 +409,7 @@ body::before {
     background: var(--track-color);
     box-shadow:
         0 0 7px var(--track-color),
-        0 0 15px rgba(var(--track-rgb), 0.6);
+        0 0 15px rgba(var(--track-rgb),.6);
 }
 
 .progress::-moz-range-thumb {
@@ -459,7 +437,7 @@ body::before {
     font-weight: 400;
     letter-spacing: 0;
     background: transparent;
-    transition: 0.2s ease;
+    transition: .2s ease;
     position: relative;
     left: 50%;
     transform: translateX(-50%);
@@ -477,7 +455,7 @@ footer {
     text-align: center;
     margin-top: 55px;
     padding-top: 20px;
-    border-top: 1px solid rgba(var(--accent-rgb), 0.14);
+    border-top: 1px solid rgba(var(--accent-rgb),.14);
     color: #666;
     font-size: 11px;
     letter-spacing: 2px;
@@ -486,17 +464,9 @@ footer {
 /* MOBILE */
 
 @media (max-width: 500px) {
-    .container {
-        padding: 35px 15px 50px;
-    }
-
-    .logo {
-        font-size: 32px;
-    }
-
-    .album-title {
-        font-size: 27px;
-    }
+    .container { padding: 35px 15px 50px; }
+    .logo { font-size: 32px; }
+    .album-title { font-size: 27px; }
 
     .track {
         padding: 14px 12px;
@@ -527,9 +497,7 @@ footer {
         font-size: 11px;
     }
 
-    .irs-panel {
-        padding: 14px;
-    }
+    .irs-panel { padding: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -543,85 +511,57 @@ footer {
 </head>
 
 <body>
-
 <div class="container">
 
-    <div class="logo">
-        ILTVIBE
-    </div>
-
-    <div class="tagline">
-        I LIKE THE VIBE
-    </div>
-
-    <!-- EP VIBE BANNER -->
+    <div class="logo">ILTVIBE</div>
+    <div class="tagline">I LIKE THE VIBE</div>
 
     <div class="album-cover">
-        <img
-            src="epviberemastered.png"
-            alt="EP VIBE — ILTVIBE"
-        >
+        <img src="epviberemastered.png" alt="EP VIBE — ILTVIBE">
     </div>
 
-    <!-- ALBUM TITLE -->
-
-    <h1 class="album-title">
-        EP VIBE
-    </h1>
+    <h1 class="album-title">EP VIBE</h1>
 
     <div class="album-info">
         ILTVIBE · 08 TRACKS ·
         <a href="https://iltvibe.github.io/asa01.html">REMASTERED</a>
     </div>
 
-    <!-- IRS CONVOLVER CONTROL -->
+    <!-- ILTVIBE PERSONAL AUDIO SETTINGS -->
 
     <div class="irs-panel">
-
         <div class="irs-heading">
             <span class="irs-title">ILTVIBE AUDIO FX</span>
-            <span class="irs-version">IRS CONVOLVER</span>
+            <span class="irs-version">PERSONAL SOUND PROFILE</span>
         </div>
 
         <div class="irs-controls">
-            <button
-                class="irs-toggle"
-                id="irsToggle"
-                type="button"
-                aria-pressed="false"
-            >
+            <button class="irs-toggle" id="irsToggle"
+                type="button" aria-pressed="false">
                 IRS: OFF
             </button>
 
             <span class="irs-status" id="irsStatus">
-                Original audio<br>Processing bypassed
+                Audio profile ready<br>Convolver bypassed
             </span>
         </div>
 
         <div class="irs-wet-row">
-            <span class="irs-wet-label">WET LEVEL</span>
+            <span class="irs-wet-label">CROSS CHANNEL</span>
 
-            <input
-                class="irs-wet"
-                id="irsWet"
-                type="range"
-                min="0"
-                max="100"
-                value="25"
-                aria-label="IRS wet level"
-            >
+            <input class="irs-wet" id="irsWet"
+                type="range" min="0" max="100" value="30"
+                aria-label="Convolver cross channel">
 
-            <span class="irs-wet-value" id="irsWetValue">25%</span>
+            <span class="irs-wet-value" id="irsWetValue">30%</span>
         </div>
-
     </div>
 
     <!-- TRACK 01 -->
 
-    <div class="track" style="--track-color:#C084FC; --track-rgb:192,132,252;">
+    <div class="track" style="--track-color:#C084FC;--track-rgb:192,132,252;">
         <div class="track-number">01</div>
         <div class="track-title">FUBU</div>
-
         <div class="audio-area">
             <div class="audio-player">
                 <audio preload="none" crossorigin="anonymous">
@@ -640,10 +580,9 @@ footer {
 
     <!-- TRACK 02 -->
 
-    <div class="track" style="--track-color:#60A5FA; --track-rgb:96,165,250;">
+    <div class="track" style="--track-color:#60A5FA;--track-rgb:96,165,250;">
         <div class="track-number">02</div>
         <div class="track-title">Makaibang Mundo</div>
-
         <div class="audio-area">
             <div class="audio-player">
                 <audio preload="none" crossorigin="anonymous">
@@ -662,10 +601,9 @@ footer {
 
     <!-- TRACK 03 -->
 
-    <div class="track" style="--track-color:#F472B6; --track-rgb:244,114,182;">
+    <div class="track" style="--track-color:#F472B6;--track-rgb:244,114,182;">
         <div class="track-number">03</div>
         <div class="track-title">Zhynn</div>
-
         <div class="audio-area">
             <div class="audio-player">
                 <audio preload="none" crossorigin="anonymous">
@@ -684,10 +622,9 @@ footer {
 
     <!-- TRACK 04 -->
 
-    <div class="track" style="--track-color:#FB7185; --track-rgb:251,113,133;">
+    <div class="track" style="--track-color:#FB7185;--track-rgb:251,113,133;">
         <div class="track-number">04</div>
         <div class="track-title">Ikaw Pa Rin</div>
-
         <div class="audio-area">
             <div class="audio-player">
                 <audio preload="none" crossorigin="anonymous">
@@ -706,10 +643,9 @@ footer {
 
     <!-- TRACK 05 -->
 
-    <div class="track" style="--track-color:#22D3EE; --track-rgb:34,211,238;">
+    <div class="track" style="--track-color:#22D3EE;--track-rgb:34,211,238;">
         <div class="track-number">05</div>
         <div class="track-title">1004</div>
-
         <div class="audio-area">
             <div class="audio-player">
                 <audio preload="none" crossorigin="anonymous">
@@ -728,10 +664,9 @@ footer {
 
     <!-- TRACK 06 -->
 
-    <div class="track" style="--track-color:#34D399; --track-rgb:52,211,153;">
+    <div class="track" style="--track-color:#34D399;--track-rgb:52,211,153;">
         <div class="track-number">06</div>
         <div class="track-title">ENIALE</div>
-
         <div class="audio-area">
             <div class="audio-player">
                 <audio preload="none" crossorigin="anonymous">
@@ -750,10 +685,9 @@ footer {
 
     <!-- TRACK 07 -->
 
-    <div class="track" style="--track-color:#FBBF24; --track-rgb:251,191,36;">
+    <div class="track" style="--track-color:#FBBF24;--track-rgb:251,191,36;">
         <div class="track-number">07</div>
         <div class="track-title">Sa'yo Lang</div>
-
         <div class="audio-area">
             <div class="audio-player">
                 <audio preload="none" crossorigin="anonymous">
@@ -772,10 +706,9 @@ footer {
 
     <!-- TRACK 08 -->
 
-    <div class="track" style="--track-color:#A78BFA; --track-rgb:167,139,250;">
+    <div class="track" style="--track-color:#A78BFA;--track-rgb:167,139,250;">
         <div class="track-number">08</div>
         <div class="track-title">Ikaw Pa Rin (Studio Version)</div>
-
         <div class="audio-area">
             <div class="audio-player">
                 <audio preload="none" crossorigin="anonymous">
@@ -792,25 +725,18 @@ footer {
         </div>
     </div>
 
-    <!-- EP ALBUM BUTTON -->
-
-    <a class="back" href="ep-album.html">
-        EP ALBUM
-    </a>
-
-    <!-- FOOTER -->
+    <a class="back" href="ep-album.html">EP ALBUM</a>
 
     <footer>
         <strong>ILTVIBE</strong><br>
         I LIKE THE VIBE<br><br>
-
-        Original Lyrics & Concept by 알윈 아놀린.<br>
+        Original Lyrics &amp; Concept by 알윈 아놀린.<br>
         © 2026 ILTVIBE - All rights reserved.
     </footer>
 
 </div>
 
-<!-- AUDIO ENGINE + IRS CONVOLVER -->
+<!-- AUDIO ENGINE -->
 
 <script>
 const tracks = document.querySelectorAll(".track");
@@ -824,9 +750,24 @@ let audioContext = null;
 let impulseResponse = null;
 let impulseLoadPromise = null;
 let irsEnabled = false;
-let wetLevel = Number(irsWet.value) / 100;
+let crossChannel = 0.30;
 
 const audioGraphs = new Map();
+
+/* YOUR FIR EQ VALUES */
+
+const EQ_SETTINGS = [
+    [31, 3.5],
+    [63, 2.5],
+    [125, 0.5],
+    [250, -1.0],
+    [500, 0.0],
+    [1000, 1.0],
+    [2000, 2.5],
+    [4000, 3.0],
+    [8000, 2.5],
+    [16000, 4.0]
+];
 
 function formatTime(seconds) {
     if (!Number.isFinite(seconds)) return "0:00";
@@ -834,10 +775,11 @@ function formatTime(seconds) {
     const minutes = Math.floor(seconds / 60);
     const remainingSeconds = Math.floor(seconds % 60);
 
-    return minutes + ":" + String(remainingSeconds).padStart(2, "0");
+    return minutes + ":" +
+        String(remainingSeconds).padStart(2, "0");
 }
 
-/* CREATE SHARED AUDIO CONTEXT */
+/* AUDIO CONTEXT */
 
 function getAudioContext() {
     if (!audioContext) {
@@ -854,16 +796,11 @@ function getAudioContext() {
     return audioContext;
 }
 
-/* LOAD THE IRS FILE */
+/* LOAD IRS */
 
 async function loadImpulseResponse() {
-    if (impulseResponse) {
-        return impulseResponse;
-    }
-
-    if (impulseLoadPromise) {
-        return impulseLoadPromise;
-    }
+    if (impulseResponse) return impulseResponse;
+    if (impulseLoadPromise) return impulseLoadPromise;
 
     impulseLoadPromise = (async () => {
         const response = await fetch("./DeEssedMaster.irs", {
@@ -871,16 +808,12 @@ async function loadImpulseResponse() {
         });
 
         if (!response.ok) {
-            throw new Error(
-                "IRS file could not be loaded. HTTP " + response.status
-            );
+            throw new Error("IRS file HTTP " + response.status);
         }
 
         const arrayBuffer = await response.arrayBuffer();
 
-        const context = getAudioContext();
-
-        impulseResponse = await context.decodeAudioData(
+        impulseResponse = await getAudioContext().decodeAudioData(
             arrayBuffer.slice(0)
         );
 
@@ -899,26 +832,88 @@ async function loadImpulseResponse() {
     }
 }
 
-/* APPLY IRS WET / DRY MIX */
+/* FIR EQUALIZER APPROXIMATION */
 
-function updateAudioGraph(graph) {
-    const wet = irsEnabled ? wetLevel : 0;
-    const dry = irsEnabled ? 1 - wetLevel : 1;
+function createFIREqualizer(context) {
+    const filters = [];
 
-    graph.dryGain.gain.setTargetAtTime(
-        dry,
-        audioContext.currentTime,
-        0.025
-    );
+    EQ_SETTINGS.forEach(([frequency, gain]) => {
+        const filter = context.createBiquadFilter();
 
-    graph.wetGain.gain.setTargetAtTime(
-        wet,
-        audioContext.currentTime,
-        0.025
-    );
+        filter.type = "peaking";
+        filter.frequency.value = frequency;
+        filter.Q.value = 1;
+        filter.gain.value = gain;
+
+        filters.push(filter);
+    });
+
+    for (let i = 0; i < filters.length - 1; i++) {
+        filters[i].connect(filters[i + 1]);
+    }
+
+    return {
+        input: filters[0],
+        output: filters[filters.length - 1],
+        filters
+    };
 }
 
-/* CREATE ONE GRAPH PER TRACK */
+/* CONVOLVER CROSS CHANNEL */
+
+function createCrossChannel(context) {
+    const splitter = context.createChannelSplitter(2);
+    const merger = context.createChannelMerger(2);
+
+    const leftToLeft = context.createGain();
+    const rightToLeft = context.createGain();
+    const leftToRight = context.createGain();
+    const rightToRight = context.createGain();
+
+    splitter.connect(leftToLeft, 0);
+    splitter.connect(rightToLeft, 1);
+    splitter.connect(leftToRight, 0);
+    splitter.connect(rightToRight, 1);
+
+    leftToLeft.connect(merger, 0, 0);
+    rightToLeft.connect(merger, 0, 0);
+    leftToRight.connect(merger, 0, 1);
+    rightToRight.connect(merger, 0, 1);
+
+    function update(value) {
+        const amount = Math.max(0, Math.min(1, value));
+
+        leftToLeft.gain.value = 1 - amount;
+        rightToLeft.gain.value = amount;
+
+        leftToRight.gain.value = amount;
+        rightToRight.gain.value = 1 - amount;
+    }
+
+    update(crossChannel);
+
+    return {
+        input: splitter,
+        output: merger,
+        update
+    };
+}
+
+/* MASTER LIMITER APPROXIMATION */
+
+function createMasterLimiter(context) {
+    const limiter = context.createDynamicsCompressor();
+
+    limiter.threshold.value = -1.0;
+    limiter.knee.value = 0;
+    limiter.ratio.value = 20;
+    limiter.attack.value = 0.003;
+    limiter.release.value = 0.15;
+
+    return limiter;
+}
+
+/* CREATE PLAYER AUDIO GRAPH */
 
 function setupAudioGraph(audio) {
     if (audioGraphs.has(audio)) {
@@ -928,31 +923,79 @@ function setupAudioGraph(audio) {
     const context = getAudioContext();
 
     const source = context.createMediaElementSource(audio);
-    const convolver = context.createConvolver();
 
-    const dryGain = context.createGain();
-    const wetGain = context.createGain();
-    const masterGain = context.createGain();
+    const equalizer = createFIREqualizer(context);
+
+    /* Natural Bass approximation: 60 Hz / +3.5 dB */
+
+    const bass = context.createBiquadFilter();
+    bass.type = "lowshelf";
+    bass.frequency.value = 60;
+    bass.gain.value = 3.5;
+
+    /* Natural Clarity approximation: +3.5 dB */
+
+    const clarity = context.createBiquadFilter();
+    clarity.type = "highshelf";
+    clarity.frequency.value = 10000;
+    clarity.gain.value = 3.5;
+
+    const cross = createCrossChannel(context);
+
+    const convolver = context.createConvolver();
 
     if (impulseResponse) {
         convolver.buffer = impulseResponse;
     }
 
-    source.connect(dryGain);
-    dryGain.connect(masterGain);
+    const dryGain = context.createGain();
+    const wetGain = context.createGain();
 
-    source.connect(convolver);
+    const limiter = createMasterLimiter(context);
+
+    /* Output gain: 0.0 dB */
+
+    const outputGain = context.createGain();
+    outputGain.gain.value = 1;
+
+    /* Output pan: 50:50 */
+
+    const panner = context.createStereoPanner();
+    panner.pan.value = 0;
+
+    source.connect(equalizer.input);
+    equalizer.output.connect(bass);
+    bass.connect(clarity);
+
+    /* Dry signal */
+
+    clarity.connect(dryGain);
+
+    /* IRS signal */
+
+    clarity.connect(cross.input);
+    cross.output.connect(convolver);
     convolver.connect(wetGain);
-    wetGain.connect(masterGain);
 
-    masterGain.connect(context.destination);
+    dryGain.connect(limiter);
+    wetGain.connect(limiter);
+
+    limiter.connect(outputGain);
+    outputGain.connect(panner);
+    panner.connect(context.destination);
 
     const graph = {
         source,
+        equalizer,
+        bass,
+        clarity,
+        cross,
         convolver,
         dryGain,
         wetGain,
-        masterGain
+        limiter,
+        outputGain,
+        panner
     };
 
     audioGraphs.set(audio, graph);
@@ -962,7 +1005,25 @@ function setupAudioGraph(audio) {
     return graph;
 }
 
-/* UPDATE ALL TRACKS */
+/* UPDATE AUDIO SETTINGS */
+
+function updateAudioGraph(graph) {
+    const now = audioContext.currentTime;
+
+    graph.dryGain.gain.setTargetAtTime(
+        irsEnabled ? 0 : 1,
+        now,
+        0.025
+    );
+
+    graph.wetGain.gain.setTargetAtTime(
+        irsEnabled ? 1 : 0,
+        now,
+        0.025
+    );
+
+    graph.cross.update(crossChannel);
+}
 
 function updateAllAudioGraphs() {
     audioGraphs.forEach(graph => {
@@ -970,12 +1031,11 @@ function updateAllAudioGraphs() {
     });
 }
 
-/* IRS TOGGLE */
+/* IRS ON / OFF */
 
 irsToggle.addEventListener("click", async () => {
     if (irsEnabled) {
         irsEnabled = false;
-
         updateAllAudioGraphs();
 
         irsToggle.textContent = "IRS: OFF";
@@ -983,10 +1043,9 @@ irsToggle.addEventListener("click", async () => {
         irsToggle.setAttribute("aria-pressed", "false");
 
         irsStatus.innerHTML =
-            "Original audio<br>Processing bypassed";
+            "Audio profile active<br>Convolver bypassed";
 
         irsStatus.classList.remove("active");
-
         return;
     }
 
@@ -998,7 +1057,6 @@ irsToggle.addEventListener("click", async () => {
         await loadImpulseResponse();
 
         irsEnabled = true;
-
         updateAllAudioGraphs();
 
         irsToggle.textContent = "IRS: ON";
@@ -1014,6 +1072,7 @@ irsToggle.addEventListener("click", async () => {
         console.error("IRS loading failed:", error);
 
         irsEnabled = false;
+        updateAllAudioGraphs();
 
         irsToggle.textContent = "IRS: OFF";
         irsToggle.classList.remove("active");
@@ -1031,10 +1090,10 @@ irsToggle.addEventListener("click", async () => {
     }
 });
 
-/* WET LEVEL */
+/* CROSS CHANNEL DEFAULT 30% */
 
 irsWet.addEventListener("input", () => {
-    wetLevel = Number(irsWet.value) / 100;
+    crossChannel = Number(irsWet.value) / 100;
 
     irsWetValue.textContent = irsWet.value + "%";
 
@@ -1047,10 +1106,9 @@ async function startTrack(track) {
     const audio = track.querySelector("audio");
 
     tracks.forEach(otherTrack => {
-        if (otherTrack === track) return;
-
-        const otherAudio = otherTrack.querySelector("audio");
-        otherAudio.pause();
+        if (otherTrack !== track) {
+            otherTrack.querySelector("audio").pause();
+        }
     });
 
     try {
@@ -1073,7 +1131,7 @@ async function startTrack(track) {
     }
 }
 
-/* INITIALIZE PLAYER CONTROLS */
+/* PLAYER CONTROLS */
 
 tracks.forEach(track => {
     const audio = track.querySelector("audio");
