@@ -139,8 +139,6 @@ body:before{
  touch-action:pan-y;
  isolation:isolate;
 }
-
-/* Base rail */
 .seek-rail{
  position:absolute;
  left:3px;right:3px;top:50%;
@@ -151,8 +149,6 @@ body:before{
  border:1px solid rgba(var(--card-rgb),.18);
  overflow:visible;
 }
-
-/* Animated trail fill */
 .trail-fill{
  position:absolute;
  left:0;top:-1px;
@@ -165,14 +161,8 @@ body:before{
  transition:width .08s linear;
  overflow:visible;
 }
-
-/* Theme-specific animated trail treatments */
-.trail-fill:before,
-.trail-fill:after{
- content:"";
- position:absolute;
- inset:-5px 0;
- pointer-events:none;
+.trail-fill:before,.trail-fill:after{
+ content:"";position:absolute;inset:-5px 0;pointer-events:none;
 }
 
 /* 01 FIREBALL + FLAME TRAIL */
@@ -245,8 +235,7 @@ body:before{
  background:linear-gradient(90deg,#2563eb,#67e8f9,#fff);
  box-shadow:0 0 7px #38bdf8;
 }
-.track[data-effect="ship"] .trail-fill:before,
-.track[data-effect="ship"] .trail-fill:after{
+.track[data-effect="ship"] .trail-fill:before,.track[data-effect="ship"] .trail-fill:after{
  height:2px;top:-4px;bottom:auto;
  background:#22d3ee;box-shadow:0 0 8px #22d3ee;
  animation:laserPulse .35s ease-in-out infinite alternate;
@@ -254,23 +243,111 @@ body:before{
 .track[data-effect="ship"] .trail-fill:after{top:4px;background:#818cf8;box-shadow:0 0 8px #818cf8}
 @keyframes laserPulse{to{opacity:.35;filter:brightness(2)}}
 
-/* 06 ECG HEARTBEAT + PULSE */
+/* 06 SUPER MARIO WORLD: BRICK / PIPE / ENEMY TRACK */
+.track[data-effect="heart"] .seek-rail{
+ height:12px;
+ border:1px solid #a16207;
+ border-radius:2px;
+ background:
+ repeating-linear-gradient(90deg,transparent 0 17px,rgba(255,255,255,.22) 18px 19px,transparent 20px 36px),
+ linear-gradient(180deg,#b45309 0%,#854d0e 48%,#713f12 50%,#a16207 100%);
+ box-shadow:0 0 7px rgba(234,179,8,.5),inset 0 1px 3px rgba(255,230,150,.4);
+}
 .track[data-effect="heart"] .trail-fill{
- background:linear-gradient(90deg,#059669,#4ade80);
- box-shadow:0 0 8px #4ade80;
+ height:6px;top:2px;
+ border-radius:0;
+ background:linear-gradient(180deg,#fff176,#facc15 45%,#f97316);
+ box-shadow:0 0 6px #facc15,0 0 13px #f97316;
 }
 .track[data-effect="heart"] .trail-fill:before{
- inset:-8px 0;
- background:repeating-linear-gradient(90deg,transparent 0 10px,#fff 11px,#4ade80 12px,transparent 14px);
- clip-path:polygon(0 50%,20% 50%,25% 20%,30% 80%,35% 50%,55% 50%,60% 5%,65% 90%,70% 50%,100% 50%,100% 60%,70% 60%,65% 100%,60% 15%,55% 60%,35% 60%,30% 90%,25% 30%,20% 60%,0 60%);
- animation:heartbeat .7s linear infinite;
+ inset:-3px 0;
+ background:repeating-linear-gradient(90deg,transparent 0 8px,rgba(255,255,255,.75) 9px 10px,transparent 11px 15px);
+ animation:marioSpark .35s linear infinite;
 }
-@keyframes heartbeat{to{background-position:24px 0}}
+@keyframes marioSpark{to{background-position:15px 0}}
+
+/* Goomba and Koopa enemies displayed along the track */
+.mario-enemies{
+ display:none;
+ position:absolute;
+ inset:-12px 0;
+ pointer-events:none;
+ z-index:3;
+ align-items:center;
+ justify-content:space-around;
+ overflow:visible;
+}
+.track[data-effect="heart"] .mario-enemies{display:flex}
+.mario-enemy{
+ position:relative;
+ display:block;
+ width:17px;height:19px;
+ image-rendering:pixelated;
+ filter:drop-shadow(0 0 3px rgba(0,0,0,.9));
+ animation:enemyBounce .65s steps(2,end) infinite;
+}
+.mario-enemy:nth-child(even){animation-delay:-.3s}
+.mario-enemy.goomba{
+ background:
+ radial-gradient(ellipse at 31% 46%,#fff 0 10%,transparent 11%),
+ radial-gradient(ellipse at 69% 46%,#fff 0 10%,transparent 11%),
+ radial-gradient(ellipse at 32% 48%,#171717 0 5%,transparent 6%),
+ radial-gradient(ellipse at 68% 48%,#171717 0 5%,transparent 6%),
+ linear-gradient(180deg,transparent 0 15%,#a65b20 16% 75%,transparent 76%),
+ linear-gradient(90deg,transparent 0 12%,#713b1b 13% 87%,transparent 88%);
+ clip-path:polygon(30% 0,70% 0,88% 18%,100% 55%,85% 76%,72% 76%,72% 100%,55% 100%,50% 83%,43% 100%,25% 100%,25% 77%,12% 76%,0 55%,12% 18%);
+}
+.mario-enemy.koopa{
+ background:
+ radial-gradient(circle at 34% 48%,#171717 0 7%,transparent 8%),
+ radial-gradient(circle at 67% 48%,#171717 0 7%,transparent 8%),
+ linear-gradient(90deg,transparent 0 10%,#facc15 11% 89%,transparent 90%);
+ clip-path:polygon(35% 0,70% 0,85% 17%,100% 42%,90% 72%,75% 77%,75% 100%,60% 100%,50% 82%,40% 100%,25% 100%,25% 77%,10% 72%,0 42%,15% 17%);
+}
+.mario-enemy.koopa:after{
+ content:"";position:absolute;left:3px;top:8px;width:11px;height:8px;
+ background:#16a34a;border:1px solid #14532d;border-radius:45% 45% 35% 35%;
+ box-shadow:0 0 3px #4ade80;
+}
+@keyframes enemyBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+
+/* Mario pixel hero scrubber */
+.track[data-effect="heart"] .scrubber{
+ width:27px;height:29px;
+ filter:drop-shadow(0 0 4px #facc15) drop-shadow(0 0 8px #f97316);
+}
+.track[data-effect="heart"] .scrubber-core{
+ position:relative;
+ width:25px;height:27px;
+ border:0;border-radius:0;
+ background:
+ /* cap brim */
+ linear-gradient(#7f1d1d,#7f1d1d) 4px 0/17px 4px no-repeat,
+ linear-gradient(#ef4444,#b91c1c) 7px 3px/15px 5px no-repeat,
+ linear-gradient(#ef4444,#b91c1c) 3px 5px/19px 4px no-repeat,
+ /* face */
+ linear-gradient(#f5c18b,#f5c18b) 7px 9px/13px 7px no-repeat,
+ linear-gradient(#fff,#fff) 8px 10px/4px 3px no-repeat,
+ linear-gradient(#fff,#fff) 15px 10px/4px 3px no-repeat,
+ linear-gradient(#171717,#171717) 10px 11px/2px 2px no-repeat,
+ linear-gradient(#171717,#171717) 16px 11px/2px 2px no-repeat,
+ /* moustache */
+ linear-gradient(#542d18,#542d18) 8px 14px/12px 3px no-repeat,
+ /* blue overalls */
+ linear-gradient(#2563eb,#1d4ed8) 5px 17px/17px 8px no-repeat,
+ linear-gradient(#facc15,#facc15) 8px 18px/3px 3px no-repeat,
+ linear-gradient(#facc15,#facc15) 16px 18px/3px 3px no-repeat,
+ /* shoes */
+ linear-gradient(#78350f,#78350f) 2px 24px/8px 3px no-repeat,
+ linear-gradient(#78350f,#78350f) 16px 24px/8px 3px no-repeat;
+ image-rendering:pixelated;
+ box-shadow:none;
+ animation:marioRun .22s steps(2,end) infinite;
+}
+@keyframes marioRun{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-2px) rotate(4deg)}}
 
 /* 07 AUDIO WAVEFORM + SOUND CORE */
-.track[data-effect="wave"] .trail-fill{
- background:linear-gradient(90deg,#e11d48,#fb7185);
-}
+.track[data-effect="wave"] .trail-fill{background:linear-gradient(90deg,#e11d48,#fb7185)}
 .track[data-effect="wave"] .trail-fill:before{
  inset:-8px 0;
  background:repeating-linear-gradient(90deg,transparent 0 3px,rgba(255,255,255,.95) 4px,transparent 5px 8px);
@@ -280,10 +357,7 @@ body:before{
 @keyframes waveMotion{to{background-position:16px 0}}
 
 /* 08 STARDUST + SHOOTING COMET */
-.track[data-effect="comet"] .trail-fill{
- background:linear-gradient(90deg,transparent,#c084fc,#fff);
- box-shadow:0 0 9px #c084fc;
-}
+.track[data-effect="comet"] .trail-fill{background:linear-gradient(90deg,transparent,#c084fc,#fff);box-shadow:0 0 9px #c084fc}
 .track[data-effect="comet"] .trail-fill:before{
  inset:-7px 0;
  background:radial-gradient(circle,#fff 1px,transparent 2px),radial-gradient(circle,#d8b4fe 1px,transparent 2px);
@@ -293,81 +367,42 @@ body:before{
 @keyframes stardust{to{background-position:-13px 0,-19px 0}}
 
 /* 09 PIXEL GLITCH + CYBER CUBE */
-.track[data-effect="pixel"] .trail-fill{
- background:repeating-linear-gradient(90deg,#facc15 0 5px,#fff 5px 6px,#a16207 6px 9px);
- box-shadow:0 0 8px #facc15;
-}
-.track[data-effect="pixel"] .trail-fill:before{
- inset:-5px 0;
- background:repeating-linear-gradient(90deg,transparent 0 9px,rgba(255,255,255,.9) 10px 13px,transparent 14px 18px);
- animation:pixelShift .23s steps(3) infinite;
-}
+.track[data-effect="pixel"] .trail-fill{background:repeating-linear-gradient(90deg,#facc15 0 5px,#fff 5px 6px,#a16207 6px 9px);box-shadow:0 0 8px #facc15}
+.track[data-effect="pixel"] .trail-fill:before{inset:-5px 0;background:repeating-linear-gradient(90deg,transparent 0 9px,rgba(255,255,255,.9) 10px 13px,transparent 14px 18px);animation:pixelShift .23s steps(3) infinite}
 @keyframes pixelShift{to{background-position:18px 0}}
 
 /* 10 LASER GRID + CROSSHAIR */
-.track[data-effect="grid"] .trail-fill{
- background:linear-gradient(90deg,#2563eb,#60a5fa,#fff);
- box-shadow:0 0 8px #60a5fa;
-}
-.track[data-effect="grid"] .trail-fill:before{
- inset:-5px 0;
- background:repeating-linear-gradient(90deg,transparent 0 8px,rgba(255,255,255,.8) 9px,transparent 10px);
- animation:gridScan .5s linear infinite;
-}
+.track[data-effect="grid"] .trail-fill{background:linear-gradient(90deg,#2563eb,#60a5fa,#fff);box-shadow:0 0 8px #60a5fa}
+.track[data-effect="grid"] .trail-fill:before{inset:-5px 0;background:repeating-linear-gradient(90deg,transparent 0 8px,rgba(255,255,255,.8) 9px,transparent 10px);animation:gridScan .5s linear infinite}
 @keyframes gridScan{to{background-position:18px 0}}
 
 /* 11 PLASMA RIBBON + SHURIKEN */
-.track[data-effect="plasma"] .trail-fill{
- height:4px;
- background:linear-gradient(90deg,#16a34a,#4ade80,#fff,#16a34a);
- background-size:200% 100%;
- box-shadow:0 0 9px #4ade80;
- animation:ribbonFlow .8s linear infinite;
-}
-.track[data-effect="plasma"] .trail-fill:before{
- inset:-6px 0;
- background:linear-gradient(0deg,transparent,rgba(74,222,128,.65),transparent);
- filter:blur(3px);
- animation:ribbonWave .5s ease-in-out infinite alternate;
-}
+.track[data-effect="plasma"] .trail-fill{height:4px;background:linear-gradient(90deg,#16a34a,#4ade80,#fff,#16a34a);background-size:200% 100%;box-shadow:0 0 9px #4ade80;animation:ribbonFlow .8s linear infinite}
+.track[data-effect="plasma"] .trail-fill:before{inset:-6px 0;background:linear-gradient(0deg,transparent,rgba(74,222,128,.65),transparent);filter:blur(3px);animation:ribbonWave .5s ease-in-out infinite alternate}
 @keyframes ribbonFlow{to{background-position:200% 0}}
 @keyframes ribbonWave{to{transform:skewY(8deg);opacity:.4}}
 
 /* 12 SPARK TRAIL + PHOENIX CORE */
-.track[data-effect="phoenix"] .trail-fill{
- background:linear-gradient(90deg,#fb7185,#f97316,#fde68a);
- box-shadow:0 0 9px #fb7185,0 0 15px #f97316;
-}
-.track[data-effect="phoenix"] .trail-fill:before{
- inset:-8px 0;
- background:radial-gradient(circle,#fff 1px,transparent 2px),radial-gradient(circle,#fb7185 2px,transparent 3px);
- background-size:10px 12px,17px 15px;
- animation:phoenixSparks .35s linear infinite;
-}
+.track[data-effect="phoenix"] .trail-fill{background:linear-gradient(90deg,#fb7185,#f97316,#fde68a);box-shadow:0 0 9px #fb7185,0 0 15px #f97316}
+.track[data-effect="phoenix"] .trail-fill:before{inset:-8px 0;background:radial-gradient(circle,#fff 1px,transparent 2px),radial-gradient(circle,#fb7185 2px,transparent 3px);background-size:10px 12px,17px 15px;animation:phoenixSparks .35s linear infinite}
 @keyframes phoenixSparks{to{background-position:-10px -12px,-17px -15px}}
 
 /* MOVING SCRUBBER */
 .scrubber{
- position:absolute;
- top:50%;
- left:var(--progress);
+ position:absolute;top:50%;left:var(--progress);
  width:20px;height:20px;
  transform:translate(-50%,-50%);
- z-index:4;
- display:grid;
- place-items:center;
- pointer-events:none;
- transition:left .08s linear;
+ z-index:4;display:grid;place-items:center;
+ pointer-events:none;transition:left .08s linear;
 }
 .scrubber-core{
- width:12px;height:12px;
- border-radius:50%;
+ width:12px;height:12px;border-radius:50%;
  background:radial-gradient(circle at 35% 30%,#fff 0 12%,var(--card-energy) 38%,rgba(var(--card-rgb),.5) 75%);
  border:1px solid white;
  box-shadow:0 0 6px white,0 0 12px var(--card-energy),0 0 22px var(--card-energy);
 }
 
-/* Fireball orb */
+/* FIREBALL */
 .track[data-effect="fire"] .scrubber-core{
  width:18px;height:18px;border:0;
  background:radial-gradient(circle at 35% 30%,#fff 0 10%,#ffe66d 25%,#ff6a00 58%,#ff2400 80%);
@@ -376,7 +411,7 @@ body:before{
 }
 @keyframes fireOrb{to{transform:scale(1.18);filter:brightness(1.5)}}
 
-/* Pac-Man */
+/* PAC-MAN */
 .track[data-effect="pacman"] .scrubber-core{
  width:19px;height:19px;border:0;border-radius:50%;
  background:#fde047;
@@ -390,98 +425,44 @@ body:before{
 }
 
 /* Lightning orb */
-.track[data-effect="lightning"] .scrubber-core{
- width:17px;height:17px;border:1px solid #fff;
- background:radial-gradient(circle,#fff 0 15%,#7dd3fc 35%,#2563eb 70%);
- box-shadow:0 0 8px #fff,0 0 18px #38bdf8;
- animation:electricOrb .15s steps(2) infinite alternate;
-}
+.track[data-effect="lightning"] .scrubber-core{width:17px;height:17px;border:1px solid #fff;background:radial-gradient(circle,#fff 0 15%,#7dd3fc 35%,#2563eb 70%);box-shadow:0 0 8px #fff,0 0 18px #38bdf8;animation:electricOrb .15s steps(2) infinite alternate}
 @keyframes electricOrb{to{filter:brightness(2);transform:scale(1.15)}}
 
 /* Mini reactor triangle */
-.track[data-effect="reactor"] .scrubber-core{
- width:19px;height:19px;border-radius:0;border:0;
- clip-path:polygon(50% 0,100% 90%,0 90%);
- background:linear-gradient(135deg,#fff,#22d3ee 55%,#0369a1);
- box-shadow:0 0 12px #22d3ee;
- animation:miniReactor .8s linear infinite;
-}
+.track[data-effect="reactor"] .scrubber-core{width:19px;height:19px;border-radius:0;border:0;clip-path:polygon(50% 0,100% 90%,0 90%);background:linear-gradient(135deg,#fff,#22d3ee 55%,#0369a1);box-shadow:0 0 12px #22d3ee;animation:miniReactor .8s linear infinite}
 @keyframes miniReactor{to{transform:rotate(360deg)}}
 
 /* Spaceship */
-.track[data-effect="ship"] .scrubber-core{
- width:23px;height:15px;border:0;border-radius:50% 50% 35% 35%;
- background:linear-gradient(180deg,#fff,#38bdf8 50%,#1d4ed8);
- clip-path:polygon(50% 0,100% 100%,50% 75%,0 100%);
- box-shadow:0 0 12px #38bdf8;
-}
+.track[data-effect="ship"] .scrubber-core{width:23px;height:15px;border:0;border-radius:50% 50% 35% 35%;background:linear-gradient(180deg,#fff,#38bdf8 50%,#1d4ed8);clip-path:polygon(50% 0,100% 100%,50% 75%,0 100%);box-shadow:0 0 12px #38bdf8}
 
-/* Heart pulse */
-.track[data-effect="heart"] .scrubber-core{
- width:17px;height:17px;border:0;border-radius:50%;
- background:#4ade80;box-shadow:0 0 8px #4ade80;
- animation:heartPulse .65s ease-in-out infinite;
-}
-@keyframes heartPulse{50%{transform:scale(1.35);box-shadow:0 0 18px #4ade80}}
+/* Heart pulse - not used as Mario scrubber anymore */
+.track[data-effect="heart"] .scrubber-core{width:25px;height:27px;border:0;border-radius:0;background:#ef4444;box-shadow:0 0 12px #facc15}
 
 /* Sound core */
-.track[data-effect="wave"] .scrubber-core{
- width:16px;height:16px;border:2px solid white;
- background:#fb7185;box-shadow:0 0 13px #fb7185;
- animation:soundCore .35s ease-in-out infinite alternate;
-}
+.track[data-effect="wave"] .scrubber-core{width:16px;height:16px;border:2px solid white;background:#fb7185;box-shadow:0 0 13px #fb7185;animation:soundCore .35s ease-in-out infinite alternate}
 @keyframes soundCore{to{transform:scale(1.3);filter:brightness(1.7)}}
 
 /* Comet */
-.track[data-effect="comet"] .scrubber-core{
- width:16px;height:16px;border:0;
- background:radial-gradient(circle,#fff 0 20%,#e9d5ff 40%,#a855f7 80%);
- box-shadow:0 0 12px #c084fc;
-}
+.track[data-effect="comet"] .scrubber-core{width:16px;height:16px;border:0;background:radial-gradient(circle,#fff 0 20%,#e9d5ff 40%,#a855f7 80%);box-shadow:0 0 12px #c084fc}
 
 /* Cyber cube */
-.track[data-effect="pixel"] .scrubber-core{
- width:16px;height:16px;border:1px solid white;border-radius:2px;
- background:#facc15;box-shadow:0 0 12px #facc15;
- animation:cubeSpin .8s steps(4) infinite;
-}
+.track[data-effect="pixel"] .scrubber-core{width:16px;height:16px;border:1px solid white;border-radius:2px;background:#facc15;box-shadow:0 0 12px #facc15;animation:cubeSpin .8s steps(4) infinite}
 @keyframes cubeSpin{to{transform:rotate(360deg)}}
 
 /* Crosshair */
-.track[data-effect="grid"] .scrubber-core{
- width:17px;height:17px;border:2px solid #60a5fa;border-radius:50%;
- background:transparent;
- box-shadow:0 0 10px #60a5fa,inset 0 0 6px #60a5fa;
-}
-.track[data-effect="grid"] .scrubber-core:after{
- content:"";position:absolute;width:4px;height:4px;background:white;border-radius:50%;
-}
+.track[data-effect="grid"] .scrubber-core{width:17px;height:17px;border:2px solid #60a5fa;border-radius:50%;background:transparent;box-shadow:0 0 10px #60a5fa,inset 0 0 6px #60a5fa}
+.track[data-effect="grid"] .scrubber-core:after{content:"";position:absolute;width:4px;height:4px;background:white;border-radius:50%}
 
 /* Shuriken */
-.track[data-effect="plasma"] .scrubber-core{
- width:19px;height:19px;border:0;border-radius:0;
- background:linear-gradient(135deg,#fff,#4ade80);
- clip-path:polygon(50% 0,62% 35%,100% 20%,72% 50%,100% 80%,62% 65%,50% 100%,38% 65%,0 80%,28% 50%,0 20%,38% 35%);
- filter:drop-shadow(0 0 7px #4ade80);
- animation:shurikenSpin .7s linear infinite;
-}
+.track[data-effect="plasma"] .scrubber-core{width:19px;height:19px;border:0;border-radius:0;background:linear-gradient(135deg,#fff,#4ade80);clip-path:polygon(50% 0,62% 35%,100% 20%,72% 50%,100% 80%,62% 65%,50% 100%,38% 65%,0 80%,28% 50%,0 20%,38% 35%);filter:drop-shadow(0 0 7px #4ade80);animation:shurikenSpin .7s linear infinite}
 @keyframes shurikenSpin{to{transform:rotate(360deg)}}
 
 /* Phoenix core */
-.track[data-effect="phoenix"] .scrubber-core{
- width:19px;height:19px;border:0;border-radius:50%;
- background:radial-gradient(circle,#fff 0 15%,#fde68a 35%,#f97316 70%,#fb7185);
- box-shadow:0 0 9px #fff,0 0 20px #f97316;
- animation:phoenixPulse .4s ease-in-out infinite alternate;
-}
+.track[data-effect="phoenix"] .scrubber-core{width:19px;height:19px;border:0;border-radius:50%;background:radial-gradient(circle,#fff 0 15%,#fde68a 35%,#f97316 70%,#fb7185);box-shadow:0 0 9px #fff,0 0 20px #f97316;animation:phoenixPulse .4s ease-in-out infinite alternate}
 @keyframes phoenixPulse{to{transform:scale(1.3);filter:brightness(1.6)}}
 
-/* Native range is transparent but remains fully clickable and seekable */
-.seek-input{
- position:absolute;inset:0;width:100%;height:100%;
- opacity:0;cursor:pointer;margin:0;z-index:8;
- touch-action:pan-y;
-}
+/* Native range remains clickable and seekable */
+.seek-input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0;z-index:8;touch-action:pan-y}
 .seek-input::-webkit-slider-thumb{appearance:none;width:30px;height:30px}
 .seek-input::-moz-range-thumb{width:30px;height:30px;opacity:0}
 
@@ -601,6 +582,14 @@ tracks.forEach((track,index)=>{
    <div class="seek-wrap">
     <div class="seek-rail">
      <div class="trail-fill"></div>
+     <div class="mario-enemies" aria-hidden="true">
+      <span class="mario-enemy goomba"></span>
+      <span class="mario-enemy koopa"></span>
+      <span class="mario-enemy goomba"></span>
+      <span class="mario-enemy koopa"></span>
+      <span class="mario-enemy goomba"></span>
+      <span class="mario-enemy koopa"></span>
+     </div>
     </div>
     <div class="scrubber"><div class="scrubber-core"></div></div>
     <input class="seek-input" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek track">
