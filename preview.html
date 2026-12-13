@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE NEXT VIBE - ILTVIBE</title>
+<meta name="theme-color" content="#04070d">
+
+<style>
+*{box-sizing:border-box}
+
+:root{
+ --accent:#A78BFA;
+ --accent-rgb:167,139,250;
+ --rgb1:#ff0055;
+ --rgb2:#00eaff;
+}
+
+html,body{margin:0;min-height:100%;background:#04070d}
+
+body{
+ color:#eafaff;
+ font-family:Arial,Helvetica,sans-serif;
+ min-height:100vh;
+ position:relative;
+ isolation:isolate;
+ overflow-x:hidden;
+ background:
+  radial-gradient(ellipse at 50% 0%,rgba(0,180,255,.10),transparent 55%),
+  #04070d;
+}
+
+/* HOLOGRAPHIC DESK GRID */
+
+body::before{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-3;
+ pointer-events:none;
+ background-image:
+  linear-gradient(rgba(0,210,255,.075) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(0,210,255,.075) 1px,transparent 1px),
+  linear-gradient(rgba(0,210,255,.025) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(0,210,255,.025) 1px,transparent 1px);
+ background-size:50px 50px,50px 50px,10px 10px,10px 10px;
+ mask-image:linear-gradient(to bottom,#000,rgba(0,0,0,.65) 75%,transparent);
+}
+
+body::after{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:10;
+ pointer-events:none;
+ opacity:.18;
+ background:repeating-linear-gradient(
+  to bottom,
+  transparent 0px,
+  transparent 3px,
+  rgba(0,210,255,.10) 4px
+ );
+}
+
+/* HUD */
+
+.hud{
+ position:fixed;
+ z-index:20;
+ top:12px;
+ left:13px;
+ color:var(--accent);
+ font-family:monospace;
+ font-size:10px;
+ letter-spacing:2px;
+ line-height:1.8;
+ opacity:.8;
+ text-shadow:0 0 8px var(--accent);
+ pointer-events:none;
+}
+
+.hud-right{
+ position:fixed;
+ z-index:20;
+ top:12px;
+ right:13px;
+ color:#5edfff;
+ font:10px/1.8 monospace;
+ letter-spacing:2px;
+ text-align:right;
+ opacity:.65;
+ pointer-events:none;
+}
+
+.hud-line{
+ width:48px;
+ height:2px;
+ margin-top:4px;
+ background:var(--accent);
+ box-shadow:0 0 9px var(--accent);
+}
+
+/* TOUCH RIPPLE */
+
+.ripple{
+ position:fixed;
+ z-index:30;
+ width:12px;
+ height:12px;
+ border:1px solid var(--accent);
+ border-radius:50%;
+ transform:translate(-50%,-50%) scale(0);
+ pointer-events:none;
+ box-shadow:0 0 15px var(--accent),inset 0 0 12px var(--accent);
+ animation:rippleExpand .75s ease-out forwards;
+}
+
+@keyframes rippleExpand{
+ to{
+  transform:translate(-50%,-50%) scale(18);
+  opacity:0;
+ }
+}
+
+/* MAIN LAYOUT */
+
+.container{
+ width:100%;
+ max-width:720px;
+ margin:auto;
+ padding:48px 20px 30px;
+ position:relative;
+ z-index:1;
+}
+
+.logo{
+ text-align:center;
+ font-size:38px;
+ font-weight:900;
+ letter-spacing:6px;
+ color:#fff;
+ text-shadow:0 0 14px var(--accent),0 0 35px rgba(var(--accent-rgb),.35);
+}
+
+.tagline{
+ text-align:center;
+ color:#75b8ce;
+ font-size:10px;
+ letter-spacing:4px;
+ margin:7px 0 35px;
+}
+
+/* ALBUM COVER */
+
+.album-cover{
+ width:100%;
+ max-width:700px;
+ margin:0 auto 25px;
+ position:relative;
+}
+
+.album-cover::after{
+ content:"";
+ position:absolute;
+ inset:-5px;
+ border:1px solid rgba(var(--accent-rgb),.25);
+ clip-path:polygon(0 0,30px 0,30px 2px,calc(100% - 30px) 2px,calc(100% - 30px) 0,100% 0,100% 100%,70% 100%,70% calc(100% - 2px),30px calc(100% - 2px),30px 100%,0 100%);
+ pointer-events:none;
+}
+
+.album-cover img{
+ display:block;
+ width:100%;
+ aspect-ratio:16/9;
+ object-fit:cover;
+ border:1px solid rgba(var(--accent-rgb),.5);
+ box-shadow:0 0 25px rgba(var(--accent-rgb),.18),0 20px 45px #000;
+}
+
+.album-title{
+ text-align:center;
+ font-size:30px;
+ font-weight:900;
+ margin:0;
+ letter-spacing:2px;
+ text-shadow:0 0 15px var(--accent);
+}
+
+.album-info{
+ text-align:center;
+ color:var(--accent);
+ font-size:11px;
+ letter-spacing:2px;
+ margin:9px 0 32px;
+}
+
+.album-info a{color:var(--accent);text-decoration:none}
+
+/* FUI TRACK CARDS */
+
+.track{
+ --accent:#38BDF8;
+ --accent-rgb:56,189,248;
+ --rgb1:#ff0055;
+ --rgb2:#00eaff;
+
+ position:relative;
+ display:flex;
+ flex-wrap:wrap;
+ align-items:center;
+ gap:13px;
+ padding:17px 15px;
+ margin-bottom:15px;
+ background:linear-gradient(135deg,rgba(8,35,52,.70),rgba(4,12,24,.86));
+ border:1px solid rgba(var(--accent-rgb),.42);
+ clip-path:polygon(
+  0 0,calc(100% - 20px) 0,100% 20px,
+  100% 100%,20px 100%,0 calc(100% - 20px)
+ );
+ isolation:isolate;
+ transition:transform .25s ease,filter .25s ease;
+}
+
+.track::before{
+ content:"";
+ position:absolute;
+ inset:0;
+ z-index:-1;
+ pointer-events:none;
+ background:
+  linear-gradient(rgba(75,205,255,.045) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(75,205,255,.045) 1px,transparent 1px);
+ background-size:8px 8px;
+}
+
+.track::after{
+ content:"";
+ position:absolute;
+ inset:5px;
+ z-index:0;
+ pointer-events:none;
+ border:1px solid rgba(var(--accent-rgb),.12);
+ clip-path:polygon(0 0,25px 0,25px 2px,calc(100% - 25px) 2px,calc(100% - 25px) 0,100% 0,100% 100%,75% 100%,75% calc(100% - 2px),25px calc(100% - 2px),25px 100%,0 100%);
+}
+
+.track.playing{
+ transform:translateY(-3px) perspective(700px) rotateX(1deg);
+ filter:brightness(1.18);
+ border-color:var(--accent);
+ box-shadow:0 0 18px rgba(var(--accent-rgb),.25);
+ animation:cardFlicker 5s infinite;
+}
+
+@keyframes cardFlicker{
+ 0%,95%,100%{filter:brightness(1.12)}
+ 96%{filter:brightness(1.5)}
+ 97%{filter:brightness(.8)}
+ 98%{filter:brightness(1.3)}
+}
+
+.track-number{
+ position:relative;
+ z-index:2;
+ width:32px;
+ padding:5px 3px;
+ text-align:center;
+ font:900 12px monospace;
+ color:#03101a;
+ background:var(--accent);
+ box-shadow:0 0 12px var(--accent);
+ flex-shrink:0;
+}
+
+.track-title{
+ position:relative;
+ z-index:2;
+ flex:1;
+ min-width:0;
+ color:#bceeff;
+ font-size:15px;
+ font-weight:700;
+ letter-spacing:.5px;
+}
+
+.track.playing .track-title{
+ color:#fff;
+ text-shadow:-1px 0 var(--rgb1),1.5px 0 var(--rgb2),0 0 12px var(--accent);
+ animation:titleGlitch 4.5s infinite;
+}
+
+@keyframes titleGlitch{
+ 0%,91%,100%{transform:translateX(0)}
+ 92%{transform:translateX(-1px)}
+ 93%{transform:translateX(1px)}
+ 94%{transform:translateX(0)}
+}
+
+/* PLAYER */
+
+.audio-area{
+ position:relative;
+ z-index:2;
+ width:100%;
+ display:flex;
+ flex-direction:column;
+ gap:10px;
+}
+
+.custom-player{
+ display:flex;
+ align-items:center;
+ gap:11px;
+ min-height:58px;
+ padding:10px;
+ background:rgba(1,9,18,.78);
+ border:1px solid rgba(var(--accent-rgb),.25);
+}
+
+.track.playing .custom-player{
+ border-color:var(--accent);
+ box-shadow:0 0 12px rgba(var(--accent-rgb),.16);
+}
+
+.play-button{
+ width:34px;
+ height:34px;
+ flex-shrink:0;
+ border:1px solid var(--accent);
+ background:rgba(var(--accent-rgb),.12);
+ color:#fff;
+ font-size:15px;
+ cursor:pointer;
+ box-shadow:0 0 9px rgba(var(--accent-rgb),.25);
+}
+
+.track.playing .play-button{
+ color:#03101a;
+ background:var(--accent);
+ box-shadow:0 0 14px var(--accent);
+}
+
+.time-display{
+ min-width:76px;
+ color:#b7dce9;
+ font:11px monospace;
+ white-space:nowrap;
+}
+
+.seek-wrap{
+ position:relative;
+ flex:1;
+ min-width:35px;
+ height:27px;
+ display:flex;
+ align-items:center;
+}
+
+.seek-track{
+ position:absolute;
+ left:0;
+ right:0;
+ height:10px;
+ background:#102332;
+ border:1px solid rgba(100,220,255,.2);
+ overflow:hidden;
+}
+
+.seek-fill{
+ width:0%;
+ height:100%;
+ background:repeating-linear-gradient(
+  90deg,
+  var(--accent) 0 7px,
+  transparent 7px 10px
+ );
+ box-shadow:0 0 10px var(--accent);
+}
+
+.seek-wrap input{
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ opacity:0;
+ cursor:pointer;
+ z-index:5;
+}
+
+.seek-knob{
+ position:absolute;
+ top:50%;
+ left:0;
+ width:13px;
+ height:13px;
+ transform:translate(-50%,-50%);
+ background:#fff;
+ border:2px solid var(--accent);
+ box-shadow:0 0 10px var(--accent);
+ pointer-events:none;
+}
+
+/* SEGMENTED POWER METER */
+
+.segment-meter{
+ display:grid;
+ grid-template-columns:repeat(22,1fr);
+ gap:3px;
+ height:5px;
+ margin-top:3px;
+}
+
+.segment-meter span{
+ background:rgba(100,190,220,.13);
+ border:1px solid rgba(100,190,220,.12);
+}
+
+.track.playing .segment-meter span.active{
+ background:var(--accent);
+ border-color:var(--accent);
+ box-shadow:0 0 7px var(--accent);
+}
+
+.track-controls{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+}
+
+.loop-toggle{
+ border:1px solid rgba(var(--accent-rgb),.35);
+ background:rgba(var(--accent-rgb),.08);
+ color:#9ac8d8;
+ padding:6px 12px;
+ font-size:10px;
+ letter-spacing:1px;
+ cursor:pointer;
+}
+
+.loop-toggle.active{
+ background:var(--accent);
+ color:#03101a;
+ border-color:#fff;
+ box-shadow:0 0 12px var(--accent);
+}
+
+.remastered-label{
+ color:var(--accent);
+ font-size:9px;
+ letter-spacing:2px;
+ font-weight:800;
+}
+
+/* BOTTOM HOLOGRAPHIC PROJECTOR DOCK */
+
+.projector{
+ position:relative;
+ margin:55px auto 15px;
+ width:100%;
+ max-width:550px;
+ min-height:210px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:flex-end;
+ padding:15px 10px 20px;
+ perspective:800px;
+ --projector-color:var(--accent);
+}
+
+.projector-label{
+ color:rgba(130,220,255,.6);
+ font:9px monospace;
+ letter-spacing:3px;
+ margin-bottom:10px;
+}
+
+.logo-stage{
+ position:relative;
+ width:min(100%,330px);
+ height:145px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ transform-style:preserve-3d;
+}
+
+.logo-stage img{
+ position:absolute;
+ max-width:90%;
+ max-height:130px;
+ width:auto;
+ height:auto;
+ object-fit:contain;
+ opacity:0;
+ transform:translateY(12px) scale(.94);
+ filter:
+  drop-shadow(0 0 5px var(--projector-color))
+  drop-shadow(0 0 17px var(--projector-color));
+ transition:opacity .7s ease,transform .7s ease,filter .5s ease;
+}
+
+.logo-stage img.visible{
+ opacity:.85;
+ transform:translateY(-9px) scale(1);
+}
+
+.projector.playing .logo-stage img.visible{
+ animation:logoFloat 2.8s ease-in-out infinite;
+}
+
+@keyframes logoFloat{
+ 0%,100%{transform:translateY(-8px) scale(1)}
+ 50%{transform:translateY(-17px) scale(1.015)}
+}
+
+.logo-stage.glitch img.visible{
+ animation:logoBurst .2s steps(2) 1;
+}
+
+@keyframes logoBurst{
+ 0%{
+  opacity:1;
+  transform:translate(-3px,-12px) skewX(-5deg);
+  filter:drop-shadow(-5px 0 #ff0055) drop-shadow(5px 0 #00eaff);
+  clip-path:inset(0 0 60% 0);
+ }
+ 35%{
+  opacity:.3;
+  transform:translate(4px,-7px) skewX(4deg);
+  clip-path:inset(35% 0 30% 0);
+ }
+ 70%{
+  opacity:1;
+  transform:translate(-2px,-13px);
+  clip-path:inset(65% 0 5% 0);
+ }
+ 100%{
+  opacity:.85;
+  transform:translateY(-9px);
+  clip-path:inset(0);
+ }
+}
+
+/* RGB GHOST LAYERS */
+
+.logo-stage::before,
+.logo-stage::after{
+ content:"";
+ position:absolute;
+ width:100%;
+ height:100%;
+ pointer-events:none;
+ opacity:0;
+}
+
+.projector.playing .logo-stage.glitch::before{
+ opacity:.8;
+ background:linear-gradient(transparent 40%,rgba(255,0,85,.25) 41%,transparent 44%);
+ transform:translateX(-4px);
+}
+
+.projector.playing .logo-stage.glitch::after{
+ opacity:.8;
+ background:linear-gradient(transparent 65%,rgba(0,238,255,.25) 66%,transparent 69%);
+ transform:translateX(4px);
+}
+
+/* EMITTER LINE */
+
+.emitter{
+ position:relative;
+ width:80%;
+ max-width:310px;
+ height:3px;
+ margin-top:-2px;
+ background:linear-gradient(90deg,transparent,var(--projector-color),#fff,var(--projector-color),transparent);
+ box-shadow:0 0 8px var(--projector-color),0 0 22px var(--projector-color);
+ transition:all .5s ease;
+}
+
+.emitter::before{
+ content:"";
+ position:absolute;
+ left:10%;
+ right:10%;
+ top:-8px;
+ height:14px;
+ background:radial-gradient(ellipse,var(--projector-color),transparent 70%);
+ opacity:.5;
+ filter:blur(5px);
+}
+
+.projector:not(.playing) .emitter{
+ opacity:.35;
+ box-shadow:0 0 5px var(--projector-color);
+}
+
+.projector:not(.playing) .logo-stage img.visible{
+ opacity:.24;
+ filter:grayscale(.35) drop-shadow(0 0 5px var(--projector-color));
+ transform:translateY(0) scale(.92);
+}
+
+.projector-status{
+ margin-top:12px;
+ color:var(--projector-color);
+ font:9px monospace;
+ letter-spacing:2px;
+ opacity:.65;
+}
+
+/* HOME + FOOTER */
+
+.back{
+ display:block;
+ width:fit-content;
+ margin:30px auto 0;
+ padding:10px 25px;
+ color:#c9f4ff;
+ border:1px solid rgba(var(--accent-rgb),.4);
+ text-decoration:none;
+ font-size:12px;
+ letter-spacing:2px;
+}
+
+footer{
+ margin-top:40px;
+ padding:20px 0 10px;
+ text-align:center;
+ border-top:1px solid rgba(var(--accent-rgb),.16);
+ color:#66818d;
+ font-size:10px;
+ letter-spacing:2px;
+ line-height:1.8;
+}
+
+/* MOBILE */
+
+@media(max-width:500px){
+ .container{padding:42px 14px 25px}
+ .logo{font-size:32px}
+ .album-title{font-size:25px}
+ .track{padding:14px 11px;gap:9px}
+ .track-title{font-size:14px}
+ .custom-player{gap:7px;padding:9px 7px}
+ .time-display{font-size:10px;min-width:68px}
+ .projector{margin-top:42px}
+ .logo-stage{height:125px}
+ .logo-stage img{max-height:115px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation-duration:.01ms!important;
+  animation-iteration-count:1!important;
+  scroll-behavior:auto!important;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<div class="hud">
+ DESK INTERFACE<br>
+ X: <span id="coordX">000</span><br>
+ Y: <span id="coordY">000</span>
+ <div class="hud-line"></div>
+</div>
+
+<div class="hud-right">
+ ILTVIBE SYSTEM<br>
+ HOLO PROJECTION<br>
+ <span id="systemStatus">STANDBY</span>
+</div>
+
+<div class="container">
+
+ <div class="logo">ILTVIBE</div>
+ <div class="tagline">I LIKE THE VIBE</div>
+
+ <div class="album-cover">
+  <img src="the-next-vibe.png" alt="THE NEXT VIBE - ILTVIBE">
+ </div>
+
+ <h1 class="album-title">THE NEXT VIBE</h1>
+
+ <div class="album-info">
+  ILTVIBE · 12 TRACKS ·
+  <a href="https://iltvibe.github.io/asa01.html">REMASTERED</a>
+ </div>
+
+ <div id="trackList"></div>
+
+ <!-- BOTTOM LOGO PROJECTOR -->
+
+ <section class="projector" id="projector">
+  <div class="projector-label">ILTVIBE // HOLOGRAPHIC LOGO PROJECTOR</div>
+
+  <div class="logo-stage" id="logoStage">
+   <img src="logo1.png" alt="ILTVIBE Logo 1" class="visible">
+   <img src="logo2.png" alt="ILTVIBE Logo 2">
+   <img src="logo3.png" alt="ILTVIBE Logo 3">
+   <img src="logo4.png" alt="ILTVIBE Logo 4">
+   <img src="logo5.png" alt="ILTVIBE Logo 5">
+   <img src="logo6.png" alt="ILTVIBE Logo 6">
+   <img src="logo7.png" alt="ILTVIBE Logo 7">
+   <img src="logo8.png" alt="ILTVIBE Logo 8">
+   <img src="logo9.png" alt="ILTVIBE Logo 9">
+   <img src="logo10.png" alt="ILTVIBE Logo 10">
+   <img src="logo11.png" alt="ILTVIBE Logo 11">
+   <img src="logo12.png" alt="ILTVIBE Logo 12">
+  </div>
+
+  <div class="emitter"></div>
+  <div class="projector-status" id="projectorStatus">HOLOGRAM STANDBY</div>
+ </section>
+
+ <a class="back" href="index.html">HOME</a>
+
+ <footer>
+  <strong>ILTVIBE</strong><br>
+  I LIKE THE VIBE<br><br>
+  Original Lyrics &amp; Concept by 알윈 아놀린.<br>
+  © 2026 ILTVIBE - All rights reserved.
+ </footer>
+
+</div>
+
+<script>
+const trackData=[
+ {name:"Sinta",color:"#FF3B6B",rgb:"255,59,107",src:"https://wifi-888.github.io/sayolangremastered.mp3"},
+ {name:"Saranghae",color:"#38BDF8",rgb:"56,189,248",src:"PASTE-MP3-LINK-HERE"},
+ {name:"Ano Ba Talaga Tayo?",color:"#A3E635",rgb:"163,230,53",src:"PASTE-MP3-LINK-HERE"},
+ {name:"Love Reverse",color:"#C084FC",rgb:"192,132,252",src:"PASTE-MP3-LINK-HERE"},
+ {name:"Minamahal Kita",color:"#F97316",rgb:"249,115,22",src:"PASTE-MP3-LINK-HERE"},
+ {name:"Soulmyna",color:"#2DD4BF",rgb:"45,212,191",src:"PASTE-MP3-LINK-HERE"},
+ {name:"7 Black Roses",color:"#F43F5E",rgb:"244,63,94",src:"PASTE-MP3-LINK-HERE"},
+ {name:"IG OFFICIAL",color:"#E879F9",rgb:"232,121,249",src:"PASTE-MP3-LINK-HERE"},
+ {name:"8-3-1-6-15-18-5-22-5-18",color:"#FACC15",rgb:"250,204,21",src:"PASTE-MP3-LINK-HERE"},
+ {name:"Atluser",color:"#60A5FA",rgb:"96,165,250",src:"PASTE-MP3-LINK-HERE"},
+ {name:"Don't Forget Me",color:"#4ADE80",rgb:"74,222,128",src:"PASTE-MP3-LINK-HERE"},
+ {name:"Usok",color:"#FB7185",rgb:"251,113,133",src:"PASTE-MP3-LINK-HERE"}
+];
+
+const trackList=document.getElementById("trackList");
+const root=document.documentElement;
+const projector=document.getElementById("projector");
+const logoStage=document.getElementById("logoStage");
+const logoImages=[...logoStage.querySelectorAll("img")];
+
+let activeTrack=null;
+let logoIndex=0;
+let logoTimer=null;
+let glitchTimer=null;
+let audioContext=null;
+
+function formatTime(value){
+ if(!Number.isFinite(value))return "0:00";
+ return Math.floor(value/60)+":"+String(Math.floor(value%60)).padStart(2,"0");
+}
+
+/* CREATE THE TRACK CARDS */
+
+trackData.forEach((data,index)=>{
+ const number=String(index+1).padStart(2,"0");
+
+ const card=document.createElement("div");
+ card.className="track";
+ card.style.setProperty("--accent",data.color);
+ card.style.setProperty("--accent-rgb",data.rgb);
+
+ card.innerHTML=`
+  <div class="track-number">${number}</div>
+  <div class="track-title">${data.name}</div>
+  <div class="audio-area">
+   <div class="custom-player">
+    <button class="play-button" type="button" aria-label="Play">▶</button>
+    <span class="time-display">0:00 / 0:00</span>
+    <div class="seek-wrap">
+     <div class="seek-track"><div class="seek-fill"></div></div>
+     <div class="seek-knob"></div>
+     <input type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek audio">
+    </div>
+   </div>
+   <div class="segment-meter">
+    ${Array.from({length:22},()=>"<span></span>").join("")}
+   </div>
+   <div class="track-controls">
+    <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
+    <span class="remastered-label">REMASTERED HQ</span>
+   </div>
+   <audio preload="none" data-src="${data.src}"></audio>
+  </div>`;
+
+ trackList.appendChild(card);
+});
+
+/* ACCENT SYNCHRONIZATION */
+
+function activateTrackTheme(track){
+ const style=getComputedStyle(track);
+ const color=style.getPropertyValue("--accent").trim();
+ const rgb=style.getPropertyValue("--accent-rgb").trim();
+
+ root.style.setProperty("--accent",color);
+ root.style.setProperty("--accent-rgb",rgb);
+ projector.style.setProperty("--projector-color",color);
+
+ document.getElementById("systemStatus").textContent="ACTIVE";
+}
+
+/* PROJECTOR LOGO CYCLE */
+
+function showLogo(index){
+ logoImages.forEach((img,i)=>{
+  img.classList.toggle("visible",i===index);
+ });
+}
+
+function triggerLogoGlitch(){
+ if(!activeTrack)return;
+
+ logoStage.classList.remove("glitch");
+ void logoStage.offsetWidth;
+ logoStage.classList.add("glitch");
+
+ setTimeout(()=>logoStage.classList.remove("glitch"),230);
+}
+
+function startProjector(){
+ projector.classList.add("playing");
+ document.getElementById("projectorStatus").textContent="HOLOGRAM ACTIVE";
+ document.getElementById("systemStatus").textContent="PLAYING";
+
+ clearInterval(logoTimer);
+ clearInterval(glitchTimer);
+
+ logoTimer=setInterval(()=>{
+  if(!activeTrack)return;
+  logoIndex=(logoIndex+1)%logoImages.length;
+  showLogo(logoIndex);
+ },3500);
+
+ glitchTimer=setInterval(()=>{
+  if(activeTrack)triggerLogoGlitch();
+ },5200);
+
+ triggerLogoGlitch();
+}
+
+function stopProjector(){
+ projector.classList.remove("playing");
+ document.getElementById("projectorStatus").textContent="HOLOGRAM STANDBY";
+ document.getElementById("systemStatus").textContent="STANDBY";
+
+ clearInterval(logoTimer);
+ clearInterval(glitchTimer);
+
+ logoStage.classList.remove("glitch");
+}
+
+/* WEB AUDIO BLIP - SEPARATE FROM MUSIC */
+
+function playBlip(){
+ try{
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContextClass)return;
+
+  if(!audioContext)audioContext=new AudioContextClass();
+
+  if(audioContext.state==="suspended")audioContext.resume();
+
+  const oscillator=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+
+  oscillator.type="sine";
+  oscillator.frequency.setValueAtTime(880,audioContext.currentTime);
+  oscillator.frequency.exponentialRampToValueAtTime(420,audioContext.currentTime+.075);
+
+  gain.gain.setValueAtTime(.045,audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+.09);
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime+.1);
+ }catch(error){}
+}
+
+/* RIPPLE + HUD COORDINATES */
+
+function screenInteraction(event){
+ const x=event.clientX;
+ const y=event.clientY;
+
+ document.getElementById("coordX").textContent=String(Math.round(x)).padStart(3,"0");
+ document.getElementById("coordY").textContent=String(Math.round(y)).padStart(3,"0");
+
+ const ripple=document.createElement("div");
+ ripple.className="ripple";
+ ripple.style.left=x+"px";
+ ripple.style.top=y+"px";
+ document.body.appendChild(ripple);
+
+ setTimeout(()=>ripple.remove(),800);
+}
+
+document.addEventListener("pointerdown",event=>{
+ screenInteraction(event);
+});
+
+/* PLAYER FUNCTIONALITY */
+
+const cards=[...document.querySelectorAll(".track")];
+
+function updateMeter(card,percentage){
+ const segments=[...card.querySelectorAll(".segment-meter span")];
+ const count=Math.round((percentage/100)*segments.length);
+
+ segments.forEach((segment,i)=>{
+  segment.classList.toggle("active",i<count);
+ });
+}
+
+cards.forEach((card,index)=>{
+ const audio=card.querySelector("audio");
+ const button=card.querySelector(".play-button");
+ const time=card.querySelector(".time-display");
+ const seek=card.querySelector('input[type="range"]');
+ const fill=card.querySelector(".seek-fill");
+ const knob=card.querySelector(".seek-knob");
+ const loop=card.querySelector(".loop-toggle");
+
+ const source=audio.dataset.src;
+ if(source && source!=="PASTE-MP3-LINK-HERE")audio.src=source;
+
+ loop.addEventListener("click",()=>{
+  playBlip();
+  audio.loop=!audio.loop;
+  loop.classList.toggle("active",audio.loop);
+  loop.textContent=audio.loop?"↻ Loop: ON":"↻ Loop";
+  loop.setAttribute("aria-pressed",String(audio.loop));
+  triggerLogoGlitch();
+ });
+
+ button.addEventListener("click",()=>{
+  playBlip();
+  triggerLogoGlitch();
+
+  if(!audio.src){
+   alert("Add your MP3 link first.");
+   return;
+  }
+
+  if(audio.paused){
+   cards.forEach(other=>{
+    const otherAudio=other.querySelector("audio");
+    if(otherAudio!==audio)otherAudio.pause();
+   });
+   audio.play().catch(()=>alert("Unable to play this MP3. Check the link."));
+  }else{
+   audio.pause();
+  }
+ });
+
+ audio.addEventListener("play",()=>{
+  activeTrack=card;
+  cards.forEach(other=>other.classList.toggle("playing",other===card));
+
+  activateTrackTheme(card);
+  button.textContent="Ⅱ";
+  button.setAttribute("aria-label","Pause");
+
+  logoIndex=index%logoImages.length;
+  showLogo(logoIndex);
+  startProjector();
+ });
+
+ audio.addEventListener("pause",()=>{
+  card.classList.remove("playing");
+  button.textContent="▶";
+  button.setAttribute("aria-label","Play");
+
+  if(activeTrack===card){
+   activeTrack=null;
+   stopProjector();
+  }
+ });
+
+ audio.addEventListener("ended",()=>{
+  card.classList.remove("playing");
+  button.textContent="▶";
+  button.setAttribute("aria-label","Play");
+
+  fill.style.width="0%";
+  knob.style.left="0%";
+  seek.value=0;
+  updateMeter(card,0);
+
+  if(activeTrack===card){
+   activeTrack=null;
+   stopProjector();
+  }
+
+  if(!audio.loop){
+   const next=cards[index+1];
+   if(next){
+    const nextAudio=next.querySelector("audio");
+    if(nextAudio && nextAudio.src)nextAudio.play().catch(()=>{});
+   }
+  }
+ });
+
+ audio.addEventListener("loadedmetadata",()=>{
+  time.textContent="0:00 / "+formatTime(audio.duration);
+ });
+
+ audio.addEventListener("timeupdate",()=>{
+  if(!Number.isFinite(audio.duration)||audio.duration<=0)return;
+
+  const percentage=(audio.currentTime/audio.duration)*100;
+
+  seek.value=percentage;
+  fill.style.width=percentage+"%";
+  knob.style.left=percentage+"%";
+  time.textContent=formatTime(audio.currentTime)+" / "+formatTime(audio.duration);
+
+  updateMeter(card,percentage);
+ });
+
+ seek.addEventListener("input",()=>{
+  if(!Number.isFinite(audio.duration)||audio.duration<=0)return;
+
+  const percentage=Number(seek.value);
+  audio.currentTime=(percentage/100)*audio.duration;
+
+  fill.style.width=percentage+"%";
+  knob.style.left=percentage+"%";
+  updateMeter(card,percentage);
+ });
+
+ audio.addEventListener("error",()=>{
+  time.textContent="Audio unavailable";
+ });
+});
+
+/* INITIAL LOGO */
+
+showLogo(0);
+</script>
+
+</body>
+</html>
