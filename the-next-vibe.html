@@ -96,28 +96,32 @@ body::before{
 
 .album-info{
     text-align:center;
-    color:#eee;
+    color:var(--accent);
     font-size:13px;
     margin-bottom:35px;
+    text-shadow:0 0 8px var(--accent-glow);
+    transition:color .4s ease,text-shadow .4s ease;
 }
 
 /* HIDDEN-IN-PLAIN-SIGHT EASTER EGG LINK */
 
 .album-info a{
-    color:inherit;
+    color:var(--accent);
     text-decoration:none;
     cursor:inherit;
     outline:none;
+    text-shadow:0 0 8px var(--accent-glow);
+    transition:color .4s ease,text-shadow .4s ease;
     -webkit-tap-highlight-color:transparent;
 }
 
 .album-info a:hover,
 .album-info a:focus,
 .album-info a:active{
-    color:inherit;
+    color:var(--accent);
     text-decoration:none;
     outline:none;
-    text-shadow:none;
+    text-shadow:0 0 8px var(--accent-glow);
 }
 
 /* TRACKS */
