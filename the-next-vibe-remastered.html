@@ -31,6 +31,17 @@ body{
     isolation:isolate;
 }
 
+.background-video{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:-2;
+    pointer-events:none;
+    opacity:.24;
+}
+
 body::before{
     content:"";
     position:fixed;
@@ -38,6 +49,7 @@ body::before{
     z-index:-1;
     pointer-events:none;
     background:
+        linear-gradient(rgba(0,0,0,.76),rgba(0,0,0,.88)),
         radial-gradient(ellipse at 50% 0%,var(--accent-backlight),transparent 55%),
         radial-gradient(ellipse at 0% 50%,rgba(var(--accent-rgb),.07),transparent 45%),
         radial-gradient(ellipse at 100% 80%,rgba(var(--accent-rgb),.06),transparent 45%);
@@ -543,6 +555,21 @@ footer{
 </head>
 
 <body>
+
+<!-- SILENT BACKGROUND VIDEO -->
+<video
+    class="background-video"
+    autoplay
+    muted
+    loop
+    playsinline
+    webkit-playsinline
+    preload="auto"
+    aria-hidden="true"
+>
+    <source src="silent-background.mp4" type="video/mp4">
+</video>
+
 <div class="container">
 
     <div class="logo">ILTVIBE</div>
@@ -1038,6 +1065,44 @@ try{
 }catch(error){
     // Page works even if browser storage is unavailable.
 }
+</script>
+
+<!-- NOSLEEP.JS -->
+<script src="https://cdn.jsdelivr.net/npm/nosleep.js@0.12.0/dist/NoSleep.min.js"></script>
+
+<script>
+(() => {
+    const noSleep = new NoSleep();
+    let enabled = false;
+
+    function activateNoSleep() {
+        if (enabled) return;
+
+        noSleep.enable()
+            .then(() => {
+                enabled = true;
+            })
+            .catch(error => {
+                console.warn("NoSleep could not be enabled:", error);
+            });
+    }
+
+    document.addEventListener("click", activateNoSleep, {
+        once: true,
+        passive: true
+    });
+
+    document.addEventListener("touchstart", activateNoSleep, {
+        once: true,
+        passive: true
+    });
+
+    document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && enabled) {
+            noSleep.enable().catch(() => {});
+        }
+    });
+})();
 </script>
 
 </body>
