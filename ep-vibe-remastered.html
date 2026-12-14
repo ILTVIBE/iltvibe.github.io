@@ -35,6 +35,19 @@ body {
     isolation: isolate;
 }
 
+/* SILENT VIDEO BACKGROUND */
+
+.background-video {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    pointer-events: none;
+    opacity: 0.24;
+}
+
 body::before {
     content: "";
     position: fixed;
@@ -42,6 +55,10 @@ body::before {
     z-index: -1;
     pointer-events: none;
     background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.76),
+            rgba(0, 0, 0, 0.88)
+        ),
         radial-gradient(
             ellipse at 50% 0%,
             var(--accent-backlight),
@@ -64,6 +81,8 @@ body::before {
     max-width: 720px;
     margin: auto;
     padding: 45px 20px 60px;
+    position: relative;
+    z-index: 1;
 }
 
 /* LOGO */
@@ -125,6 +144,11 @@ body::before {
     letter-spacing: 1px;
 }
 
+.album-info a {
+    color: inherit;
+    text-decoration: none;
+}
+
 /* TRACK CARDS */
 
 .track {
@@ -134,7 +158,7 @@ body::before {
     display: flex;
     align-items: center;
     gap: 14px;
-    background: #101010;
+    background: rgba(16, 16, 16, 0.90);
     border: 1px solid rgba(var(--track-rgb), 0.22);
     border-radius: 14px;
     padding: 16px 17px;
@@ -148,7 +172,7 @@ body::before {
 
 .track:hover,
 .track.playing {
-    background: rgba(var(--track-rgb), 0.07);
+    background: rgba(var(--track-rgb), 0.09);
     border-color: rgba(var(--track-rgb), 0.65);
     box-shadow:
         0 0 12px rgba(var(--track-rgb), 0.15),
@@ -410,6 +434,21 @@ footer {
 
 <body>
 
+<!-- SILENT LOOPING BACKGROUND VIDEO -->
+
+<video
+    class="background-video"
+    autoplay
+    muted
+    loop
+    playsinline
+    webkit-playsinline
+    preload="auto"
+    aria-hidden="true"
+>
+    <source src="silent-background.mp4" type="video/mp4">
+</video>
+
 <div class="container">
 
     <div class="logo">
@@ -437,182 +476,181 @@ footer {
 
     <div class="album-info">
         ILTVIBE · 08 TRACKS · <a href="https://iltvibe.github.io/asa01.html">REMASTERED</a>
-    </p>
     </div>
 
-    <!-- TRACK 01 - NEON PURPLE -->
+    <!-- TRACK 01 -->
 
     <div class="track" style="--track-color:#C084FC; --track-rgb:192,132,252;">
         <div class="track-number">01</div>
         <div class="track-title">FUBU</div>
 
         <div class="audio-area">
-        <div class="audio-player">
-            <audio preload="none">
-                <source src="https://wifi-888.github.io/fuburemastered.mp3" type="audio/mpeg">
-            </audio>
-            <button class="play-button" aria-label="Play FUBU">▶</button>
-            <span class="time-display">0:00 / 0:00</span>
-            <input class="progress" type="range" min="0" max="100" value="0" aria-label="Seek FUBU">
-        </div>
-        <div class="audio-meta-row">
-            <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
-            <span class="remastered-label">REMASTERED HQ</span>
-        </div>
+            <div class="audio-player">
+                <audio preload="none">
+                    <source src="https://wifi-888.github.io/fuburemastered.mp3" type="audio/mpeg">
+                </audio>
+                <button class="play-button" aria-label="Play FUBU">▶</button>
+                <span class="time-display">0:00 / 0:00</span>
+                <input class="progress" type="range" min="0" max="100" value="0" aria-label="Seek FUBU">
+            </div>
+            <div class="audio-meta-row">
+                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
+                <span class="remastered-label">REMASTERED HQ</span>
+            </div>
         </div>
     </div>
 
-    <!-- TRACK 02 - NEON BLUE -->
+    <!-- TRACK 02 -->
 
     <div class="track" style="--track-color:#60A5FA; --track-rgb:96,165,250;">
         <div class="track-number">02</div>
         <div class="track-title">Makaibang Mundo</div>
 
         <div class="audio-area">
-        <div class="audio-player">
-            <audio preload="none">
-                <source src="https://wifi-888.github.io/magkaibangmundoremastered.mp3" type="audio/mpeg">
-            </audio>
-            <button class="play-button" aria-label="Play Makaibang Mundo">▶</button>
-            <span class="time-display">0:00 / 0:00</span>
-            <input class="progress" type="range" min="0" max="100" value="0" aria-label="Seek Makaibang Mundo">
-        </div>
-        <div class="audio-meta-row">
-            <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
-            <span class="remastered-label">REMASTERED HQ</span>
-        </div>
+            <div class="audio-player">
+                <audio preload="none">
+                    <source src="https://wifi-888.github.io/magkaibangmundoremastered.mp3" type="audio/mpeg">
+                </audio>
+                <button class="play-button" aria-label="Play Makaibang Mundo">▶</button>
+                <span class="time-display">0:00 / 0:00</span>
+                <input class="progress" type="range" min="0" max="100" value="0" aria-label="Seek Makaibang Mundo">
+            </div>
+            <div class="audio-meta-row">
+                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
+                <span class="remastered-label">REMASTERED HQ</span>
+            </div>
         </div>
     </div>
 
-    <!-- TRACK 03 - NEON PINK -->
+    <!-- TRACK 03 -->
 
     <div class="track" style="--track-color:#F472B6; --track-rgb:244,114,182;">
         <div class="track-number">03</div>
         <div class="track-title">Zhynn</div>
 
         <div class="audio-area">
-        <div class="audio-player">
-            <audio preload="none">
-                <source src="https://wifi-888.github.io/zhynnremastered.mp3" type="audio/mpeg">
-            </audio>
-            <button class="play-button" aria-label="Play Zhynn">▶</button>
-            <span class="time-display">0:00 / 0:00</span>
-            <input class="progress" type="range" min="0" max="100" value="0" aria-label="Seek Zhynn">
-        </div>
-        <div class="audio-meta-row">
-            <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
-            <span class="remastered-label">REMASTERED HQ</span>
-        </div>
+            <div class="audio-player">
+                <audio preload="none">
+                    <source src="https://wifi-888.github.io/zhynnremastered.mp3" type="audio/mpeg">
+                </audio>
+                <button class="play-button" aria-label="Play Zhynn">▶</button>
+                <span class="time-display">0:00 / 0:00</span>
+                <input class="progress" type="range" min="0" max="100" value="0" aria-label="Seek Zhynn">
+            </div>
+            <div class="audio-meta-row">
+                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
+                <span class="remastered-label">REMASTERED HQ</span>
+            </div>
         </div>
     </div>
 
-    <!-- TRACK 04 - NEON RED -->
+    <!-- TRACK 04 -->
 
     <div class="track" style="--track-color:#FB7185; --track-rgb:251,113,133;">
         <div class="track-number">04</div>
         <div class="track-title">Ikaw Pa Rin</div>
 
         <div class="audio-area">
-        <div class="audio-player">
-            <audio preload="none">
-                <source src="https://wifi-888.github.io/ikawparinremastered.mp3" type="audio/mpeg">
-            </audio>
-            <button class="play-button" aria-label="Play Ikaw Pa Rin">▶</button>
-            <span class="time-display">0:00 / 0:00</span>
-            <input class="progress" type="range" min="0" max="100" value="0" aria-label="Seek Ikaw Pa Rin">
-        </div>
-        <div class="audio-meta-row">
-            <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
-            <span class="remastered-label">REMASTERED HQ</span>
-        </div>
+            <div class="audio-player">
+                <audio preload="none">
+                    <source src="https://wifi-888.github.io/ikawparinremastered.mp3" type="audio/mpeg">
+                </audio>
+                <button class="play-button" aria-label="Play Ikaw Pa Rin">▶</button>
+                <span class="time-display">0:00 / 0:00</span>
+                <input class="progress" type="range" min="0" max="100" value="0" aria-label="Seek Ikaw Pa Rin">
+            </div>
+            <div class="audio-meta-row">
+                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
+                <span class="remastered-label">REMASTERED HQ</span>
+            </div>
         </div>
     </div>
 
-    <!-- TRACK 05 - NEON CYAN -->
+    <!-- TRACK 05 -->
 
     <div class="track" style="--track-color:#22D3EE; --track-rgb:34,211,238;">
         <div class="track-number">05</div>
         <div class="track-title">1004</div>
 
         <div class="audio-area">
-        <div class="audio-player">
-            <audio preload="none">
-                <source src="https://wifi-888.github.io/1004remastered.mp3" type="audio/mpeg">
-            </audio>
-            <button class="play-button" aria-label="Play 1004">▶</button>
-            <span class="time-display">0:00 / 0:00</span>
-            <input class="progress" type="range" min="0" max="100" value="0" aria-label="Seek 1004">
-        </div>
-        <div class="audio-meta-row">
-            <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
-            <span class="remastered-label">REMASTERED HQ</span>
-        </div>
+            <div class="audio-player">
+                <audio preload="none">
+                    <source src="https://wifi-888.github.io/1004remastered.mp3" type="audio/mpeg">
+                </audio>
+                <button class="play-button" aria-label="Play 1004">▶</button>
+                <span class="time-display">0:00 / 0:00</span>
+                <input class="progress" type="range" min="0" max="100" value="0" aria-label="Seek 1004">
+            </div>
+            <div class="audio-meta-row">
+                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
+                <span class="remastered-label">REMASTERED HQ</span>
+            </div>
         </div>
     </div>
 
-    <!-- TRACK 06 - NEON GREEN -->
+    <!-- TRACK 06 -->
 
     <div class="track" style="--track-color:#34D399; --track-rgb:52,211,153;">
         <div class="track-number">06</div>
         <div class="track-title">ENIALE</div>
 
         <div class="audio-area">
-        <div class="audio-player">
-            <audio preload="none">
-                <source src="https://wifi-888.github.io/enialeremastered.mp3" type="audio/mpeg">
-            </audio>
-            <button class="play-button" aria-label="Play ENIALE">▶</button>
-            <span class="time-display">0:00 / 0:00</span>
-            <input class="progress" type="range" min="0" max="100" value="0" aria-label="Seek ENIALE">
-        </div>
-        <div class="audio-meta-row">
-            <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
-            <span class="remastered-label">REMASTERED HQ</span>
-        </div>
+            <div class="audio-player">
+                <audio preload="none">
+                    <source src="https://wifi-888.github.io/enialeremastered.mp3" type="audio/mpeg">
+                </audio>
+                <button class="play-button" aria-label="Play ENIALE">▶</button>
+                <span class="time-display">0:00 / 0:00</span>
+                <input class="progress" type="range" min="0" max="100" value="0" aria-label="Seek ENIALE">
+            </div>
+            <div class="audio-meta-row">
+                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
+                <span class="remastered-label">REMASTERED HQ</span>
+            </div>
         </div>
     </div>
 
-    <!-- TRACK 07 - NEON GOLD -->
+    <!-- TRACK 07 -->
 
     <div class="track" style="--track-color:#FBBF24; --track-rgb:251,191,36;">
         <div class="track-number">07</div>
         <div class="track-title">Sa'yo Lang</div>
 
         <div class="audio-area">
-        <div class="audio-player">
-            <audio preload="none">
-                <source src="https://wifi-888.github.io/sayolangremastered.mp3" type="audio/mpeg">
-            </audio>
-            <button class="play-button" aria-label="Play Sa'yo Lang">▶</button>
-            <span class="time-display">0:00 / 0:00</span>
-            <input class="progress" type="range" min="0" max="100" value="0" aria-label="Seek Sa'yo Lang">
-        </div>
-        <div class="audio-meta-row">
-            <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
-            <span class="remastered-label">REMASTERED HQ</span>
-        </div>
+            <div class="audio-player">
+                <audio preload="none">
+                    <source src="https://wifi-888.github.io/sayolangremastered.mp3" type="audio/mpeg">
+                </audio>
+                <button class="play-button" aria-label="Play Sa'yo Lang">▶</button>
+                <span class="time-display">0:00 / 0:00</span>
+                <input class="progress" type="range" min="0" max="100" value="0" aria-label="Seek Sa'yo Lang">
+            </div>
+            <div class="audio-meta-row">
+                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
+                <span class="remastered-label">REMASTERED HQ</span>
+            </div>
         </div>
     </div>
 
-    <!-- TRACK 08 - NEON VIOLET -->
+    <!-- TRACK 08 -->
 
     <div class="track" style="--track-color:#A78BFA; --track-rgb:167,139,250;">
         <div class="track-number">08</div>
         <div class="track-title">Ikaw Pa Rin (Studio Version)</div>
 
         <div class="audio-area">
-        <div class="audio-player">
-            <audio preload="none">
-                <source src="https://wifi-888.github.io/ikawparinstudioremastered.mp3" type="audio/mpeg">
-            </audio>
-            <button class="play-button" aria-label="Play Ikaw Pa Rin Studio Version">▶</button>
-            <span class="time-display">0:00 / 0:00</span>
-            <input class="progress" type="range" min="0" max="100" value="0" aria-label="Seek Ikaw Pa Rin Studio Version">
-        </div>
-        <div class="audio-meta-row">
-            <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
-            <span class="remastered-label">REMASTERED HQ</span>
-        </div>
+            <div class="audio-player">
+                <audio preload="none">
+                    <source src="https://wifi-888.github.io/ikawparinstudioremastered.mp3" type="audio/mpeg">
+                </audio>
+                <button class="play-button" aria-label="Play Ikaw Pa Rin Studio Version">▶</button>
+                <span class="time-display">0:00 / 0:00</span>
+                <input class="progress" type="range" min="0" max="100" value="0" aria-label="Seek Ikaw Pa Rin Studio Version">
+            </div>
+            <div class="audio-meta-row">
+                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
+                <span class="remastered-label">REMASTERED HQ</span>
+            </div>
         </div>
     </div>
 
@@ -625,11 +663,11 @@ footer {
     <!-- FOOTER -->
 
     <footer>
-      <strong>ILTVIBE</strong><br>
-      I LIKE THE VIBE<br><br>
+        <strong>ILTVIBE</strong><br>
+        I LIKE THE VIBE<br><br>
 
-      Original Lyrics & Concept by 알윈 아놀린.<br>
-      © 2026 ILTVIBE - All rights reserved.
+        Original Lyrics & Concept by 알윈 아놀린.<br>
+        © 2026 ILTVIBE - All rights reserved.
     </footer>
 
 </div>
@@ -668,16 +706,11 @@ tracks.forEach(track => {
                 }
             });
 
-            audio.play().then(() => {
-                playButton.textContent = "Ⅱ";
-                track.classList.add("playing");
-            }).catch(error => {
+            audio.play().catch(error => {
                 console.error("Audio playback failed:", error);
             });
         } else {
             audio.pause();
-            playButton.textContent = "▶";
-            track.classList.remove("playing");
         }
     });
 
@@ -729,13 +762,10 @@ tracks.forEach(track => {
 
         if (!audio.loop) {
             const nextTrack = track.nextElementSibling;
+
             if (nextTrack && nextTrack.classList.contains("track")) {
                 const nextAudio = nextTrack.querySelector("audio");
-                const nextButton = nextTrack.querySelector(".play-button");
-                nextAudio.play().then(() => {
-                    nextButton.textContent = "Ⅱ";
-                    nextTrack.classList.add("playing");
-                }).catch(error => {
+                nextAudio.play().catch(error => {
                     console.error("Auto-next playback failed:", error);
                 });
             }
@@ -809,6 +839,47 @@ try {
 } catch (error) {
     // Page works even if browser storage is unavailable.
 }
+</script>
+
+<!-- NOSLEEP.JS: NO VISIBLE BUTTON OR TEXT -->
+
+<script src="https://cdn.jsdelivr.net/npm/nosleep.js@0.12.0/dist/NoSleep.min.js"></script>
+
+<script>
+(() => {
+    const noSleep = new NoSleep();
+    let enabled = false;
+
+    // Activate after the first user interaction.
+    // No additional visible controls are created.
+    function activateNoSleep() {
+        if (enabled) return;
+
+        noSleep.enable()
+            .then(() => {
+                enabled = true;
+            })
+            .catch(error => {
+                console.warn("NoSleep could not be enabled:", error);
+            });
+    }
+
+    document.addEventListener("click", activateNoSleep, {
+        once: true,
+        passive: true
+    });
+
+    document.addEventListener("touchstart", activateNoSleep, {
+        once: true,
+        passive: true
+    });
+
+    document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && enabled) {
+            noSleep.enable().catch(() => {});
+        }
+    });
+})();
 </script>
 
 </body>
