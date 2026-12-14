@@ -3,85 +3,81 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>THE NEXT VIBE - ILTVIBE</title>
+<meta name="theme-color" content="#000000">
 
 <style>
-* {
-    box-sizing: border-box;
+*{box-sizing:border-box}
+
+:root{
+    --accent:#A78BFA;
+    --accent-rgb:167,139,250;
+    --accent-soft:rgba(167,139,250,0.12);
+    --accent-border:rgba(167,139,250,0.35);
+    --accent-glow:rgba(167,139,250,0.28);
 }
 
-:root {
-    --accent: #A78BFA;
-    --accent-rgb: 167,139,250;
-    --accent-soft: rgba(167,139,250,0.12);
-    --accent-border: rgba(167,139,250,0.35);
-    --accent-glow: rgba(167,139,250,0.28);
+html{background:#000}
+
+body{
+    margin:0;
+    background:#000;
+    color:#fff;
+    font-family:Arial,Helvetica,sans-serif;
+    position:relative;
+    min-height:100vh;
 }
 
-html {
-    background: #000000;
-}
-
-body {
-    margin: 0;
-    background: #000000;
-    color: #ffffff;
-    font-family: Arial, Helvetica, sans-serif;
-    position: relative;
-    min-height: 100vh;
-}
-
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:0;
     background:
-        radial-gradient(ellipse at 50% 0%, var(--accent-glow), transparent 48%),
-        radial-gradient(ellipse at 0% 55%, rgba(var(--accent-rgb),0.08), transparent 42%),
-        radial-gradient(ellipse at 100% 85%, rgba(var(--accent-rgb),0.07), transparent 40%);
+        radial-gradient(ellipse at 50% 0%,var(--accent-glow),transparent 48%),
+        radial-gradient(ellipse at 0% 55%,rgba(var(--accent-rgb),0.08),transparent 42%),
+        radial-gradient(ellipse at 100% 85%,rgba(var(--accent-rgb),0.07),transparent 40%);
 }
 
-.container {
-    position: relative;
-    z-index: 1;
-    max-width: 720px;
-    margin: auto;
-    padding: 45px 20px 60px;
+.container{
+    position:relative;
+    z-index:1;
+    max-width:720px;
+    margin:auto;
+    padding:45px 20px 60px;
 }
 
 /* LOGO */
 
-.logo {
-    text-align: center;
-    font-size: 40px;
-    font-weight: bold;
-    letter-spacing: 5px;
-    margin-bottom: 5px;
-    text-shadow: 0 0 18px var(--accent-glow);
+.logo{
+    text-align:center;
+    font-size:40px;
+    font-weight:bold;
+    letter-spacing:5px;
+    margin-bottom:5px;
+    text-shadow:0 0 18px var(--accent-glow);
 }
 
-.tagline {
-    text-align: center;
-    color: #888;
-    font-size: 12px;
-    letter-spacing: 3px;
-    margin-bottom: 35px;
+.tagline{
+    text-align:center;
+    color:#eee;
+    font-size:12px;
+    letter-spacing:3px;
+    margin-bottom:35px;
 }
 
 /* ALBUM BANNER */
 
-.album-cover {
-    width: 100%;
-    max-width: 700px;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    display: block;
-    margin: 0 auto 28px;
-    border-radius: 16px;
-    border: 1px solid var(--accent-border);
+.album-cover{
+    width:100%;
+    max-width:700px;
+    aspect-ratio:16/9;
+    object-fit:cover;
+    display:block;
+    margin:0 auto 28px;
+    border-radius:16px;
+    border:1px solid var(--accent-border);
     box-shadow:
         0 15px 45px rgba(0,0,0,0.65),
         0 0 25px var(--accent-glow);
@@ -89,175 +85,186 @@ body::before {
 
 /* ALBUM INFO */
 
-.album-title {
-    text-align: center;
-    font-size: 32px;
-    font-weight: bold;
-    margin-bottom: 8px;
-    text-shadow: 0 0 16px var(--accent-glow);
+.album-title{
+    text-align:center;
+    font-size:32px;
+    font-weight:bold;
+    margin-bottom:8px;
+    color:#fff;
+    text-shadow:0 0 16px var(--accent-glow);
 }
 
-.album-info {
-    text-align: center;
-    color: #888;
-    font-size: 13px;
-    margin-bottom: 35px;
+.album-info{
+    text-align:center;
+    color:#eee;
+    font-size:13px;
+    margin-bottom:35px;
+}
+
+/* HIDDEN-IN-PLAIN-SIGHT EASTER EGG LINK */
+
+.album-info a{
+    color:inherit;
+    text-decoration:none;
+    cursor:inherit;
+    outline:none;
+    -webkit-tap-highlight-color:transparent;
+}
+
+.album-info a:hover,
+.album-info a:focus,
+.album-info a:active{
+    color:inherit;
+    text-decoration:none;
+    outline:none;
+    text-shadow:none;
 }
 
 /* TRACKS */
 
-.track {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-
-    background: #0c0c0c;
-    border: 1px solid #252525;
-    border-radius: 14px;
-
-    padding: 16px 18px;
-    margin-bottom: 12px;
-
-    transition: 0.25s ease;
+.track{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    background:#0c0c0c;
+    border:1px solid #252525;
+    border-radius:14px;
+    padding:16px 18px;
+    margin-bottom:12px;
+    transition:0.25s ease;
 }
 
-.track:hover {
-    transform: translateY(-2px);
-    border-color: var(--accent-border);
-    background: var(--accent-soft);
-    box-shadow: 0 0 18px var(--accent-glow);
+.track:hover{
+    transform:translateY(-2px);
+    border-color:var(--accent-border);
+    background:var(--accent-soft);
+    box-shadow:0 0 18px var(--accent-glow);
 }
 
-.track-left {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    min-width: 0;
+.track-left{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    min-width:0;
 }
 
-.track-number {
-    color: var(--accent);
-    font-size: 13px;
-    min-width: 22px;
+.track-number{
+    color:var(--accent);
+    font-size:13px;
+    min-width:22px;
 }
 
-.track-title {
-    font-size: 15px;
-    font-weight: 500;
-    color: #777;
+.track-title{
+    font-size:15px;
+    font-weight:500;
+    color:#fff;
 }
 
 /* LISTEN BUTTON */
 
-.listen {
-    flex-shrink: 0;
-
-    text-decoration: none;
-    color: #ffffff;
-
-    border: 1px solid var(--accent-border);
-    border-radius: 8px;
-
-    padding: 8px 14px;
-
-    font-size: 11px;
-    letter-spacing: 1px;
-
-    transition: 0.2s ease;
+.listen{
+    flex-shrink:0;
+    text-decoration:none;
+    color:#fff;
+    border:1px solid var(--accent-border);
+    border-radius:8px;
+    padding:8px 14px;
+    font-size:11px;
+    letter-spacing:1px;
+    transition:0.2s ease;
 }
 
-.listen:hover {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #000000;
-    box-shadow: 0 0 15px var(--accent-glow);
+.listen:hover{
+    background:var(--accent);
+    border-color:var(--accent);
+    color:#000;
+    box-shadow:0 0 15px var(--accent-glow);
 }
 
 /* HOME BUTTON */
 
-.back {
-    display: block;
-    width: fit-content;
-
-    margin: 35px auto 0;
-    padding: 11px 24px;
-
-    border: 1px solid var(--accent-border);
-    border-radius: 8px;
-
-    color: #ffffff;
-    text-decoration: none;
-    text-align: center;
-
-    font-size: 13px;
-    letter-spacing: 0;
-
-    background: transparent;
-    transition: 0.2s ease;
+.back{
+    display:block;
+    width:fit-content;
+    margin:35px auto 0;
+    padding:11px 24px;
+    border:1px solid var(--accent-border);
+    border-radius:8px;
+    color:#fff;
+    text-decoration:none;
+    text-align:center;
+    font-size:13px;
+    letter-spacing:0;
+    background:transparent;
+    transition:0.2s ease;
 }
 
-.back:hover {
-    background: var(--accent-soft);
-    border-color: var(--accent);
-    box-shadow: 0 0 15px var(--accent-glow);
-    text-decoration: none;
+.back:hover{
+    background:var(--accent-soft);
+    border-color:var(--accent);
+    box-shadow:0 0 15px var(--accent-glow);
+    text-decoration:none;
 }
 
 /* FOOTER */
 
-footer {
-    text-align: center;
-    color: #555;
-    font-size: 11px;
-    margin-top: 45px;
-    letter-spacing: 1px;
+footer{
+    text-align:center;
+    color:#bbb;
+    font-size:11px;
+    margin-top:45px;
+    letter-spacing:1px;
+}
+
+footer strong{
+    color:#fff;
 }
 
 /* MOBILE */
 
-@media (max-width: 500px) {
-    .container {
-        padding: 35px 16px 50px;
+@media(max-width:500px){
+    .container{
+        padding:35px 16px 50px;
     }
 
-    .logo {
-        font-size: 32px;
-        letter-spacing: 4px;
+    .logo{
+        font-size:32px;
+        letter-spacing:4px;
     }
 
-    .tagline {
-        margin-bottom: 28px;
+    .tagline{
+        margin-bottom:28px;
     }
 
-    .album-cover {
-        border-radius: 12px;
-        margin-bottom: 24px;
+    .album-cover{
+        border-radius:12px;
+        margin-bottom:24px;
     }
 
-    .album-title {
-        font-size: 27px;
+    .album-title{
+        font-size:27px;
     }
 
-    .track {
-        padding: 14px;
+    .track{
+        padding:14px;
     }
 
-    .track-title {
-        font-size: 14px;
+    .track-title{
+        font-size:14px;
     }
 
-    .listen {
-        padding: 7px 11px;
-        font-size: 10px;
+    .listen{
+        padding:7px 11px;
+        font-size:10px;
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media(prefers-reduced-motion:reduce){
     *,
     *::before,
-    *::after {
-        transition: none !important;
+    *::after{
+        transition:none!important;
     }
 }
 </style>
@@ -267,15 +274,8 @@ footer {
 
 <div class="container">
 
-    <!-- LOGO -->
-
-    <div class="logo">
-        ILTVIBE
-    </div>
-
-    <div class="tagline">
-        I LIKE THE VIBE
-    </div>
+    <div class="logo">ILTVIBE</div>
+    <div class="tagline">I LIKE THE VIBE</div>
 
     <!-- ALBUM BANNER -->
 
@@ -285,15 +285,13 @@ footer {
         class="album-cover"
     >
 
-    <!-- ALBUM INFO -->
-
     <div class="album-title">
         THE NEXT VIBE
     </div>
 
     <div class="album-info">
-        ILTVIBE · 12 TRACKS · <a href="https://iltvibe.github.io/asa01.html">REMASTERED</a>
-    </p>
+        ILTVIBE · 12 TRACKS ·
+        <a href="https://iltvibe.github.io/asa01.html">REMASTERED</a>
     </div>
 
     <!-- TRACK 1 -->
@@ -303,10 +301,7 @@ footer {
             <div class="track-number">01</div>
             <div class="track-title">H-T-U (CodeVibe Version)</div>
         </div>
-
-        <a href="YOUTUBE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="listen">
-            LISTEN
-        </a>
+        <a href="YOUTUBE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="listen">LISTEN</a>
     </div>
 
     <!-- TRACK 2 -->
@@ -316,10 +311,7 @@ footer {
             <div class="track-number">02</div>
             <div class="track-title">2385 (CodeVibe Version)</div>
         </div>
-
-        <a href="YOUTUBE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="listen">
-            LISTEN
-        </a>
+        <a href="YOUTUBE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="listen">LISTEN</a>
     </div>
 
     <!-- TRACK 3 -->
@@ -329,10 +321,7 @@ footer {
             <div class="track-number">03</div>
             <div class="track-title">Ang Cute Mo Po</div>
         </div>
-
-        <a href="YOUTUBE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="listen">
-            LISTEN
-        </a>
+        <a href="YOUTUBE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="listen">LISTEN</a>
     </div>
 
     <!-- TRACK 4 -->
@@ -342,10 +331,7 @@ footer {
             <div class="track-number">04</div>
             <div class="track-title">Sintunado</div>
         </div>
-
-        <a href="YOUTUBE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="listen">
-            LISTEN
-        </a>
+        <a href="YOUTUBE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="listen">LISTEN</a>
     </div>
 
     <!-- TRACK 5 -->
@@ -355,10 +341,7 @@ footer {
             <div class="track-number">05</div>
             <div class="track-title">Lìtost</div>
         </div>
-
-        <a href="YOUTUBE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="listen">
-            LISTEN
-        </a>
+        <a href="YOUTUBE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="listen">LISTEN</a>
     </div>
 
     <!-- TRACK 6 -->
@@ -366,12 +349,9 @@ footer {
     <div class="track">
         <div class="track-left">
             <div class="track-number">06</div>
-            <div class="track-title">Laro</div>
+            <div class="track-title">LARO</div>
         </div>
-
-        <a href="YOUTUBE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="listen">
-            LISTEN
-        </a>
+        <a href="YOUTUBE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="listen">LISTEN</a>
     </div>
 
     <!-- TRACK 7 -->
@@ -381,10 +361,7 @@ footer {
             <div class="track-number">07</div>
             <div class="track-title">143</div>
         </div>
-
-        <a href="YOUTUBE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="listen">
-            LISTEN
-        </a>
+        <a href="YOUTUBE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="listen">LISTEN</a>
     </div>
 
     <!-- TRACK 8 -->
@@ -394,10 +371,7 @@ footer {
             <div class="track-number">08</div>
             <div class="track-title">K.O.</div>
         </div>
-
-        <a href="YOUTUBE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="listen">
-            LISTEN
-        </a>
+        <a href="YOUTUBE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="listen">LISTEN</a>
     </div>
 
     <!-- TRACK 9 -->
@@ -407,10 +381,7 @@ footer {
             <div class="track-number">09</div>
             <div class="track-title">Mahal Kita</div>
         </div>
-
-        <a href="YOUTUBE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="listen">
-            LISTEN
-        </a>
+        <a href="YOUTUBE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="listen">LISTEN</a>
     </div>
 
     <!-- TRACK 10 -->
@@ -420,10 +391,7 @@ footer {
             <div class="track-number">10</div>
             <div class="track-title">10:43*</div>
         </div>
-
-        <a href="YOUTUBE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="listen">
-            LISTEN
-        </a>
+        <a href="YOUTUBE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="listen">LISTEN</a>
     </div>
 
     <!-- TRACK 11 -->
@@ -431,12 +399,9 @@ footer {
     <div class="track">
         <div class="track-left">
             <div class="track-number">11</div>
-            <div class="track-title">The CodeVibe (CodeVibe Vesrion)</div>
+            <div class="track-title">CodeVibe</div>
         </div>
-
-        <a href="YOUTUBE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="listen">
-            LISTEN
-        </a>
+        <a href="YOUTUBE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="listen">LISTEN</a>
     </div>
 
     <!-- TRACK 12 -->
@@ -446,87 +411,62 @@ footer {
             <div class="track-number">12</div>
             <div class="track-title">Huling Menit</div>
         </div>
-
-        <a href="YOUTUBE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="listen">
-            LISTEN
-        </a>
+        <a href="YOUTUBE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="listen">LISTEN</a>
     </div>
 
-    <!-- HOME -->
-
-    <a href="index.html" class="back">
-        HOME
-    </a>
-
-    <!-- FOOTER -->
+    <a href="index.html" class="back">HOME</a>
 
     <footer>
-      <strong>ILTVIBE</strong><br>
-      I LIKE THE VIBE<br><br>
-
-      Original Lyrics & Concept by 알윈 아놀린.<br>
-      © 2026 ILTVIBE - All rights reserved.
+        <strong>ILTVIBE</strong><br>
+        I LIKE THE VIBE<br><br>
+        Original Lyrics &amp; Concept by 알윈 아놀린.<br>
+        © 2026 ILTVIBE - All rights reserved.
     </footer>
 
 </div>
 
 <script>
-const themes = [
-    { name: "Electric Purple", accent: "#A78BFA", rgb: "167,139,250" },
-    { name: "Neon Blue", accent: "#60A5FA", rgb: "96,165,250" },
-    { name: "Cyber Cyan", accent: "#22D3EE", rgb: "34,211,238" },
-    { name: "Neon Pink", accent: "#F472B6", rgb: "244,114,182" },
-    { name: "Champagne Gold", accent: "#FBBF24", rgb: "251,191,36" },
-    { name: "Emerald Green", accent: "#34D399", rgb: "52,211,153" },
-    { name: "Deep Crimson", accent: "#FB7185", rgb: "251,113,133" },
-    { name: "Violet", accent: "#C084FC", rgb: "192,132,252" }
+const themes=[
+    {name:"Electric Purple",accent:"#A78BFA",rgb:"167,139,250"},
+    {name:"Neon Blue",accent:"#60A5FA",rgb:"96,165,250"},
+    {name:"Cyber Cyan",accent:"#22D3EE",rgb:"34,211,238"},
+    {name:"Neon Pink",accent:"#F472B6",rgb:"244,114,182"},
+    {name:"Champagne Gold",accent:"#FBBF24",rgb:"251,191,36"},
+    {name:"Emerald Green",accent:"#34D399",rgb:"52,211,153"},
+    {name:"Deep Crimson",accent:"#FB7185",rgb:"251,113,133"},
+    {name:"Violet",accent:"#C084FC",rgb:"192,132,252"}
 ];
 
-let previousTheme = null;
+let previousTheme=null;
 
-try {
-    previousTheme = localStorage.getItem("iltvibeTheme");
-} catch (error) {
-    previousTheme = null;
+try{
+    previousTheme=localStorage.getItem("iltvibeTheme");
+}catch(error){
+    previousTheme=null;
 }
 
-let availableThemes = themes.filter(theme => theme.name !== previousTheme);
+let availableThemes=themes.filter(
+    theme=>theme.name!==previousTheme
+);
 
-if (availableThemes.length === 0) {
-    availableThemes = themes;
+if(availableThemes.length===0){
+    availableThemes=themes;
 }
 
-const selectedTheme =
-    availableThemes[Math.floor(Math.random() * availableThemes.length)];
+const selectedTheme=
+    availableThemes[Math.floor(Math.random()*availableThemes.length)];
 
-document.documentElement.style.setProperty(
-    "--accent",
-    selectedTheme.accent
-);
+const root=document.documentElement;
 
-document.documentElement.style.setProperty(
-    "--accent-rgb",
-    selectedTheme.rgb
-);
+root.style.setProperty("--accent",selectedTheme.accent);
+root.style.setProperty("--accent-rgb",selectedTheme.rgb);
+root.style.setProperty("--accent-soft",`rgba(${selectedTheme.rgb},0.12)`);
+root.style.setProperty("--accent-border",`rgba(${selectedTheme.rgb},0.35)`);
+root.style.setProperty("--accent-glow",`rgba(${selectedTheme.rgb},0.28)`);
 
-document.documentElement.style.setProperty(
-    "--accent-soft",
-    `rgba(${selectedTheme.rgb},0.12)`
-);
-
-document.documentElement.style.setProperty(
-    "--accent-border",
-    `rgba(${selectedTheme.rgb},0.35)`
-);
-
-document.documentElement.style.setProperty(
-    "--accent-glow",
-    `rgba(${selectedTheme.rgb},0.28)`
-);
-
-try {
-    localStorage.setItem("iltvibeTheme", selectedTheme.name);
-} catch (error) {
+try{
+    localStorage.setItem("iltvibeTheme",selectedTheme.name);
+}catch(error){
     // Page still works if localStorage is unavailable.
 }
 </script>
