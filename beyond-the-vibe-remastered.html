@@ -30,6 +30,19 @@ body {
     isolation:isolate;
 }
 
+/* SILENT BACKGROUND VIDEO */
+
+.background-video {
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:-2;
+    pointer-events:none;
+    opacity:0.24;
+}
+
 body::before {
     content:"";
     position:fixed;
@@ -37,6 +50,7 @@ body::before {
     z-index:-1;
     pointer-events:none;
     background:
+        linear-gradient(rgba(0,0,0,.76),rgba(0,0,0,.88)),
         radial-gradient(ellipse at 50% 0%,var(--accent-backlight),transparent 55%),
         radial-gradient(ellipse at 0% 50%,rgba(var(--accent-rgb),.07),transparent 45%),
         radial-gradient(ellipse at 100% 80%,rgba(var(--accent-rgb),.06),transparent 45%);
@@ -114,7 +128,6 @@ body::before {
 
 /* =================================================
    SVG ELECTRIC LIGHTNING
-   Hidden by default. Only the playing track shows it.
 ================================================= */
 
 .electric-svg {
@@ -165,9 +178,7 @@ body::before {
         drop-shadow(0 0 6px var(--accent));
 }
 
-/* =================================================
-   OUTER TRACK
-================================================= */
+/* OUTER TRACK */
 
 .track {
     position:relative;
@@ -176,21 +187,15 @@ body::before {
     align-items:center;
     gap:14px;
     background:#090909;
-
-    /* Static idle border */
     border:1px solid var(--accent-border);
     border-radius:14px;
-
     padding:16px 17px;
     margin-bottom:17px;
     overflow:visible;
     isolation:isolate;
-
     box-shadow:0 0 5px rgba(var(--accent-rgb),.07);
     transition:transform .25s ease,box-shadow .25s ease;
 }
-
-/* Keep track content above SVG lightning */
 
 .track > *:not(.electric-svg) {
     position:relative;
@@ -251,9 +256,7 @@ body::before {
     gap:12px;
 }
 
-/* =================================================
-   INNER PLAYER
-================================================= */
+/* INNER PLAYER */
 
 .custom-player {
     position:relative;
@@ -266,10 +269,7 @@ body::before {
     padding:12px 14px;
     border-radius:40px;
     background:#242929;
-
-    /* Static idle border */
     border:1px solid var(--accent-border);
-
     box-shadow:
         0 0 8px rgba(var(--accent-rgb),.10),
         inset 0 0 12px rgba(255,255,255,.025);
@@ -325,9 +325,7 @@ body::before {
     font-variant-numeric:tabular-nums;
 }
 
-/* =================================================
-   SEEK BAR
-================================================= */
+/* SEEK BAR */
 
 .seek-wrap {
     position:relative;
@@ -350,8 +348,6 @@ body::before {
     background:#555e5e;
     box-shadow:0 0 4px rgba(var(--accent-rgb),.3);
 }
-
-/* Slider lightning is also hidden when idle */
 
 .seek-lightning {
     position:absolute;
@@ -430,8 +426,6 @@ body::before {
     pointer-events:none;
 }
 
-/* No idle knob animation */
-
 .seek-knob::before,
 .seek-knob::after {
     content:"";
@@ -455,8 +449,6 @@ body::before {
     0% { transform:scale(.7); opacity:1; }
     100% { transform:scale(1.7); opacity:0; }
 }
-
-/* Pulse only on the active playing track */
 
 .track.playing .seek-knob::before {
     animation:knobPulse .65s steps(3,end) infinite;
@@ -599,6 +591,21 @@ footer {
 </head>
 
 <body>
+
+<!-- SILENT BACKGROUND VIDEO -->
+<video
+    class="background-video"
+    autoplay
+    muted
+    loop
+    playsinline
+    webkit-playsinline
+    preload="auto"
+    aria-hidden="true"
+>
+    <source src="silent-background.mp4" type="video/mp4">
+</video>
+
 <div class="container">
 
     <div class="logo">ILTVIBE</div>
@@ -653,9 +660,7 @@ const tracks = [
 const list=document.getElementById("track-list");
 const root=document.documentElement;
 
-/* =================================================
-   ACCENT COLORS
-================================================= */
+/* ACCENT COLORS */
 
 function setAccent(element,color,rgb) {
     element.style.setProperty("--accent",color);
@@ -670,9 +675,7 @@ function randomBetween(min,max) {
     return min+Math.random()*(max-min);
 }
 
-/* =================================================
-   JAGGED RECTANGLE BORDER GENERATOR
-================================================= */
+/* JAGGED RECTANGLE BORDER GENERATOR */
 
 function makeBorderBolt(width,height,radius,amplitude) {
     const w=Math.max(20,width);
@@ -704,36 +707,13 @@ function makeBorderBolt(width,height,radius,amplitude) {
         }
     }
 
-    addLine(
-        r+pad,pad,
-        w-r-pad,pad,
-        Math.max(5,Math.floor(w/13))
-    );
-
+    addLine(r+pad,pad,w-r-pad,pad,Math.max(5,Math.floor(w/13)));
     addArc(w-r-pad,r+pad,r,-90,0,6);
-
-    addLine(
-        w-pad,r+pad,
-        w-pad,h-r-pad,
-        Math.max(4,Math.floor(h/12))
-    );
-
+    addLine(w-pad,r+pad,w-pad,h-r-pad,Math.max(4,Math.floor(h/12)));
     addArc(w-r-pad,h-r-pad,r,0,90,6);
-
-    addLine(
-        w-r-pad,h-pad,
-        r+pad,h-pad,
-        Math.max(5,Math.floor(w/13))
-    );
-
+    addLine(w-r-pad,h-pad,r+pad,h-pad,Math.max(5,Math.floor(w/13)));
     addArc(r+pad,h-r-pad,r,90,180,6);
-
-    addLine(
-        pad,h-r-pad,
-        pad,r+pad,
-        Math.max(4,Math.floor(h/12))
-    );
-
+    addLine(pad,h-r-pad,pad,r+pad,Math.max(4,Math.floor(h/12)));
     addArc(r+pad,r+pad,r,180,270,6);
 
     const jagged=points.map((point,index)=>{
@@ -804,12 +784,7 @@ function makeJaggedLine(x1,y1,x2,y2,steps=5,spread=2) {
     ).join(" ");
 }
 
-/* =================================================
-   CREATE BORDER SVG
-   No interval is created here.
-   The central animation controller redraws it only
-   while its track is playing.
-================================================= */
+/* CREATE BORDER SVG */
 
 function createBorderSVG(element,type) {
     const svg=document.createElementNS(
@@ -863,9 +838,7 @@ function createBorderSVG(element,type) {
     };
 }
 
-/* =================================================
-   SLIDER LIGHTNING GENERATOR
-================================================= */
+/* SLIDER LIGHTNING GENERATOR */
 
 function createSliderLightning(seekWrap) {
     const svg=document.createElementNS(
@@ -938,8 +911,6 @@ function createSliderLightning(seekWrap) {
                 );
             }
 
-            /* Forks around the moving knob */
-
             for(let i=0;i<4;i++) {
                 const direction=i%2===0?1:-1;
 
@@ -967,10 +938,7 @@ function createSliderLightning(seekWrap) {
     return redraw;
 }
 
-/* =================================================
-   SINGLE ACTIVE LIGHTNING CONTROLLER
-   Only one timer can run at a time.
-================================================= */
+/* SINGLE ACTIVE LIGHTNING CONTROLLER */
 
 let activeLightning=null;
 let lightningTimer=null;
@@ -1007,8 +975,6 @@ function drawActiveLightning() {
     state.inner.redraw();
     state.slider(percentage);
 
-    /* Schedule the next redraw only for the active track */
-
     lightningTimer=setTimeout(()=>{
         lightningTimer=null;
 
@@ -1019,20 +985,12 @@ function drawActiveLightning() {
 }
 
 function startLightning(state) {
-    /* Immediately stop any previous track's animation */
-
     stopLightning();
-
     activeLightning=state;
-
-    /* First frame appears immediately */
-
     drawActiveLightning();
 }
 
-/* =================================================
-   BUILD 14 TRACKS
-================================================= */
+/* BUILD 14 TRACKS */
 
 tracks.forEach((track,index)=>{
     const number=String(index+1).padStart(2,"0");
@@ -1100,13 +1058,9 @@ tracks.forEach((track,index)=>{
         return minutes+":"+String(remaining).padStart(2,"0");
     }
 
-    /* Create SVG elements without starting any timers */
-
     const sliderDraw=createSliderLightning(seekWrap);
     const outerLightning=createBorderSVG(card,"track");
     const innerLightning=createBorderSVG(player,"player");
-
-    /* State object used by the single animation controller */
 
     const lightningState={
         card,
@@ -1154,8 +1108,6 @@ tracks.forEach((track,index)=>{
         }
 
         if(audio.paused) {
-            /* Stop all other tracks before starting this one */
-
             document.querySelectorAll(".track audio").forEach(other=>{
                 if(other!==audio) {
                     other.pause();
@@ -1170,13 +1122,9 @@ tracks.forEach((track,index)=>{
         }
     });
 
-    /* =================================================
-       PLAY EVENT
-    ================================================= */
+    /* PLAY EVENT */
 
     audio.addEventListener("play",()=>{
-        /* Enforce one playing track and one lightning animation */
-
         document.querySelectorAll(".track").forEach(other=>{
             if(other!==card) {
                 const otherAudio=other.querySelector("audio");
@@ -1199,17 +1147,13 @@ tracks.forEach((track,index)=>{
         startLightning(lightningState);
     });
 
-    /* =================================================
-       PAUSE EVENT
-    ================================================= */
+    /* PAUSE EVENT */
 
     audio.addEventListener("pause",()=>{
         card.classList.remove("playing");
 
         playButton.textContent="▶";
         playButton.setAttribute("aria-label","Play");
-
-        /* Stop immediately if this was the active track */
 
         if(activeLightning===lightningState) {
             stopLightning();
@@ -1237,19 +1181,12 @@ tracks.forEach((track,index)=>{
         audio.currentTime=(percentage/100)*audio.duration;
         seekKnob.style.left=percentage+"%";
 
-        /*
-           Redraw the slider immediately only if this track
-           is currently playing. Idle tracks remain static.
-        */
-
         if(activeLightning===lightningState && !audio.paused) {
             sliderDraw(percentage);
         }
     });
 
-    /* =================================================
-       AUTO-NEXT PLAYBACK
-    ================================================= */
+    /* AUTO-NEXT PLAYBACK */
 
     audio.addEventListener("ended",()=>{
         card.classList.remove("playing");
@@ -1286,14 +1223,10 @@ tracks.forEach((track,index)=>{
         timeDisplay.textContent="Audio unavailable";
     });
 
-    /* Add card to document */
-
     list.appendChild(card);
 });
 
-/* =================================================
-   RANDOM RGB THEME
-================================================= */
+/* RANDOM RGB THEME */
 
 const themes=[
     {name:"Electric Purple",color:"#A78BFA",rgb:"167, 139, 250"},
@@ -1329,10 +1262,7 @@ try {
     localStorage.setItem("iltvibeTheme",selectedTheme.name);
 } catch(error) {}
 
-/* =================================================
-   RESIZE FIX
-   Recalculate only the currently active lightning.
-================================================= */
+/* RESIZE FIX */
 
 let resizeTimer=null;
 
@@ -1361,11 +1291,7 @@ window.addEventListener("resize",()=>{
     },150);
 });
 
-/* =================================================
-   PAGE VISIBILITY
-   Stop animation while the page is in the background.
-   Resume only if the same track is still playing.
-================================================= */
+/* PAGE VISIBILITY */
 
 document.addEventListener("visibilitychange",()=>{
     if(document.hidden) {
@@ -1381,13 +1307,49 @@ document.addEventListener("visibilitychange",()=>{
     }
 });
 
-/* =================================================
-   CLEANUP
-================================================= */
+/* CLEANUP */
 
 window.addEventListener("pagehide",()=>{
     stopLightning();
 });
+</script>
+
+<!-- NOSLEEP.JS -->
+<script src="https://cdn.jsdelivr.net/npm/nosleep.js@0.12.0/dist/NoSleep.min.js"></script>
+
+<script>
+(() => {
+    const noSleep = new NoSleep();
+    let enabled = false;
+
+    function activateNoSleep() {
+        if (enabled) return;
+
+        noSleep.enable()
+            .then(() => {
+                enabled = true;
+            })
+            .catch(error => {
+                console.warn("NoSleep could not be enabled:", error);
+            });
+    }
+
+    document.addEventListener("click", activateNoSleep, {
+        once: true,
+        passive: true
+    });
+
+    document.addEventListener("touchstart", activateNoSleep, {
+        once: true,
+        passive: true
+    });
+
+    document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && enabled) {
+            noSleep.enable().catch(() => {});
+        }
+    });
+})();
 </script>
 
 </body>
