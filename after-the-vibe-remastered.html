@@ -31,6 +31,19 @@ body {
     isolation: isolate;
 }
 
+/* SILENT VIDEO BACKGROUND */
+
+.background-video {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    pointer-events: none;
+    opacity: 0.24;
+}
+
 body::before {
     content: "";
     position: fixed;
@@ -38,9 +51,25 @@ body::before {
     z-index: -1;
     pointer-events: none;
     background:
-        radial-gradient(ellipse at 50% 0%, var(--accent-backlight), transparent 55%),
-        radial-gradient(ellipse at 0% 50%, rgba(var(--accent-rgb), 0.07), transparent 45%),
-        radial-gradient(ellipse at 100% 80%, rgba(var(--accent-rgb), 0.06), transparent 45%);
+        linear-gradient(
+            rgba(0, 0, 0, 0.76),
+            rgba(0, 0, 0, 0.88)
+        ),
+        radial-gradient(
+            ellipse at 50% 0%,
+            var(--accent-backlight),
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at 0% 50%,
+            rgba(var(--accent-rgb), 0.07),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 100% 80%,
+            rgba(var(--accent-rgb), 0.06),
+            transparent 45%
+        );
 }
 
 .container {
@@ -546,9 +575,10 @@ footer {
 
 <body>
 
-<!-- INVISIBLE SILENT BACKGROUND VIDEO -->
+<!-- SILENT LOOPING BACKGROUND VIDEO -->
+
 <video
-    id="silentBackground"
+    class="background-video"
     autoplay
     muted
     loop
@@ -556,7 +586,6 @@ footer {
     webkit-playsinline
     preload="auto"
     aria-hidden="true"
-    style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;z-index:-9999;"
 >
     <source src="silent-background.mp4" type="video/mp4">
 </video>
@@ -1035,16 +1064,44 @@ try {
 }
 </script>
 
-<!-- NOSLEEP.JS -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/nosleep/0.12.0/NoSleep.min.js"></script>
-<script>
-(function () {
-    document.addEventListener("click", function enableNoSleep() {
-        if (typeof NoSleep === "undefined") return;
+<!-- NOSLEEP.JS: NO VISIBLE BUTTON OR TEXT -->
 
-        const noSleep = new NoSleep();
-        noSleep.enable().catch(function () {});
-    }, { once: true });
+<script src="https://cdn.jsdelivr.net/npm/nosleep.js@0.12.0/dist/NoSleep.min.js"></script>
+
+<script>
+(() => {
+    const noSleep = new NoSleep();
+    let enabled = false;
+
+    // Activate after the first user interaction.
+    // No additional visible controls are created.
+    function activateNoSleep() {
+        if (enabled) return;
+
+        noSleep.enable()
+            .then(() => {
+                enabled = true;
+            })
+            .catch(error => {
+                console.warn("NoSleep could not be enabled:", error);
+            });
+    }
+
+    document.addEventListener("click", activateNoSleep, {
+        once: true,
+        passive: true
+    });
+
+    document.addEventListener("touchstart", activateNoSleep, {
+        once: true,
+        passive: true
+    });
+
+    document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && enabled) {
+            noSleep.enable().catch(() => {});
+        }
+    });
 })();
 </script>
 
