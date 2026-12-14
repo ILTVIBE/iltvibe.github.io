@@ -8,9 +8,7 @@
 <meta name="theme-color" content="#000000">
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 :root {
     --accent: #A78BFA;
@@ -21,9 +19,7 @@
     --accent-backlight: rgba(167, 139, 250, 0.13);
 }
 
-html {
-    background: #000;
-}
+html { background: #000; }
 
 body {
     margin: 0;
@@ -55,7 +51,6 @@ body::before {
 }
 
 /* LOGO */
-
 .logo {
     text-align: center;
     font-size: 40px;
@@ -74,7 +69,6 @@ body::before {
 }
 
 /* ALBUM COVER */
-
 .album-cover {
     width: 100%;
     max-width: 700px;
@@ -95,7 +89,6 @@ body::before {
 }
 
 /* ALBUM INFO */
-
 .album-title {
     text-align: center;
     font-size: 32px;
@@ -114,7 +107,6 @@ body::before {
 }
 
 /* TRACK BOX */
-
 .track {
     position: relative;
     display: flex;
@@ -166,9 +158,7 @@ body::before {
 }
 
 @keyframes electricRotate {
-    to {
-        transform: rotate(360deg);
-    }
+    to { transform: rotate(360deg); }
 }
 
 .track:hover {
@@ -196,12 +186,9 @@ body::before {
     transition: color 0.2s ease;
 }
 
-.track:hover .track-title {
-    color: var(--accent);
-}
+.track:hover .track-title { color: var(--accent); }
 
 /* AUDIO PLAYER AREA */
-
 .audio-area {
     width: 100%;
     padding-left: 44px;
@@ -227,7 +214,6 @@ body::before {
 }
 
 /* PLAY BUTTON */
-
 .play-button {
     width: 30px;
     height: 30px;
@@ -252,7 +238,6 @@ body::before {
 }
 
 /* TIME */
-
 .time-display {
     color: #ddd;
     font-size: 12px;
@@ -262,7 +247,6 @@ body::before {
 }
 
 /* SEEK BAR */
-
 .seek-wrap {
     position: relative;
     flex: 1;
@@ -291,12 +275,7 @@ body::before {
     height: 100%;
     width: 0%;
     border-radius: 20px;
-    background: linear-gradient(
-        90deg,
-        var(--accent),
-        #fff,
-        var(--accent)
-    );
+    background: linear-gradient(90deg, var(--accent), #fff, var(--accent));
     background-size: 200% 100%;
     box-shadow:
         0 0 6px var(--accent),
@@ -316,7 +295,6 @@ body::before {
 }
 
 /* ELECTRIC SLIDER KNOB */
-
 .seek-knob {
     position: absolute;
     top: 50%;
@@ -363,29 +341,16 @@ body::before {
 }
 
 @keyframes knobPulse {
-    0% {
-        transform: scale(0.8);
-        opacity: 0.8;
-    }
-    100% {
-        transform: scale(1.5);
-        opacity: 0;
-    }
+    0% { transform: scale(0.8); opacity: 0.8; }
+    100% { transform: scale(1.5); opacity: 0; }
 }
 
 @keyframes sparkFlash {
-    from {
-        opacity: 0.3;
-        transform: scale(0.6);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1.3);
-    }
+    from { opacity: 0.3; transform: scale(0.6); }
+    to { opacity: 1; transform: scale(1.3); }
 }
 
 /* ELECTRIC CURRENT */
-
 .track.playing .seek-fill {
     background: linear-gradient(
         90deg,
@@ -404,12 +369,8 @@ body::before {
 }
 
 @keyframes currentFlow {
-    from {
-        background-position: 100% 0;
-    }
-    to {
-        background-position: -150% 0;
-    }
+    from { background-position: 100% 0; }
+    to { background-position: -150% 0; }
 }
 
 .track.playing .seek-knob {
@@ -428,7 +389,6 @@ body::before {
 }
 
 /* TRACK PLAYING LIGHTNING */
-
 .track.playing {
     border-color: var(--accent);
     animation: electricPulse 1.4s infinite alternate;
@@ -441,9 +401,7 @@ body::before {
 
 @keyframes electricPulse {
     from {
-        box-shadow:
-            0 0 5px var(--accent),
-            0 0 12px var(--accent-glow);
+        box-shadow: 0 0 5px var(--accent), 0 0 12px var(--accent-glow);
     }
     to {
         box-shadow:
@@ -454,7 +412,6 @@ body::before {
 }
 
 /* HOME BUTTON */
-
 .back {
     display: block;
     width: fit-content;
@@ -477,7 +434,6 @@ body::before {
 }
 
 /* FOOTER */
-
 footer {
     text-align: center;
     margin-top: 55px;
@@ -489,47 +445,16 @@ footer {
 }
 
 /* MOBILE */
-
 @media (max-width: 500px) {
-    .container {
-        padding: 35px 15px 50px;
-    }
-
-    .logo {
-        font-size: 32px;
-    }
-
-    .album-title {
-        font-size: 27px;
-    }
-
-    .track {
-        padding: 14px 12px;
-        gap: 9px;
-    }
-
-    .track-title {
-        font-size: 14px;
-    }
-
-    .audio-area {
-        padding-left: 0;
-    }
-
-    .custom-player {
-        gap: 8px;
-        padding: 10px 11px;
-    }
-
-    .time-display {
-        font-size: 11px;
-        min-width: 70px;
-    }
-
-    .seek-knob {
-        width: 18px;
-        height: 18px;
-    }
+    .container { padding: 35px 15px 50px; }
+    .logo { font-size: 32px; }
+    .album-title { font-size: 27px; }
+    .track { padding: 14px 12px; gap: 9px; }
+    .track-title { font-size: 14px; }
+    .audio-area { padding-left: 0; }
+    .custom-player { gap: 8px; padding: 10px 11px; }
+    .time-display { font-size: 11px; min-width: 70px; }
+    .seek-knob { width: 18px; height: 18px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -542,10 +467,7 @@ footer {
 }
 
 /* SMOOTH GLOBAL ACCENT TRANSITIONS */
-
-body::before {
-    transition: background 0.65s ease;
-}
+body::before { transition: background 0.65s ease; }
 
 .logo,
 .album-cover img,
@@ -553,8 +475,11 @@ body::before {
 .album-info,
 .back,
 footer {
-    transition: color 0.45s ease, border-color 0.45s ease,
-                box-shadow 0.45s ease, text-shadow 0.45s ease;
+    transition:
+        color 0.45s ease,
+        border-color 0.45s ease,
+        box-shadow 0.45s ease,
+        text-shadow 0.45s ease;
 }
 
 .album-info a {
@@ -565,7 +490,6 @@ footer {
 }
 
 /* PER-TRACK LOOP AND REMASTERED CONTROLS */
-
 .track-controls {
     width: 100%;
     display: flex;
@@ -586,9 +510,12 @@ footer {
     font-size: 11px;
     letter-spacing: 0.5px;
     cursor: pointer;
-    transition: color 0.25s ease, background 0.25s ease,
-                border-color 0.25s ease, box-shadow 0.25s ease,
-                text-shadow 0.25s ease;
+    transition:
+        color 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        text-shadow 0.25s ease;
 }
 
 .loop-toggle:hover {
@@ -600,8 +527,9 @@ footer {
     color: var(--accent);
     border-color: var(--accent);
     background: var(--accent-soft);
-    box-shadow: 0 0 8px var(--accent-glow),
-                0 0 17px var(--accent-backlight);
+    box-shadow:
+        0 0 8px var(--accent-glow),
+        0 0 17px var(--accent-backlight);
     text-shadow: 0 0 8px var(--accent-glow);
 }
 
@@ -613,46 +541,43 @@ footer {
     text-shadow: 0 0 9px var(--accent-glow);
     white-space: nowrap;
 }
-
 </style>
 </head>
 
 <body>
 
+<!-- INVISIBLE SILENT BACKGROUND VIDEO -->
+<video
+    id="silentBackground"
+    autoplay
+    muted
+    loop
+    playsinline
+    webkit-playsinline
+    preload="auto"
+    aria-hidden="true"
+    style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;z-index:-9999;"
+>
+    <source src="silent-background.mp4" type="video/mp4">
+</video>
+
 <div class="container">
 
-    <!-- ILTVIBE LOGO -->
-
     <div class="logo">ILTVIBE</div>
-
     <div class="tagline">I LIKE THE VIBE</div>
 
-    <!-- AFTER THE VIBE BANNER -->
-
     <div class="album-cover">
-        <img
-            src="aftertheviberemastered.png"
-            alt="AFTER THE VIBE — ILTVIBE"
-        >
+        <img src="aftertheviberemastered.png" alt="AFTER THE VIBE — ILTVIBE">
     </div>
-
-    <!-- ALBUM TITLE -->
 
     <h1 class="album-title">AFTER THE VIBE</h1>
 
     <div class="album-info">
         ILTVIBE · 12 TRACKS · <a href="https://iltvibe.github.io/asa01.html">REMASTERED</a>
-    </p>
     </div>
 
-    <!--
-    MP3 LINK GUIDE:
-    Palitan ang PASTE-MP3-LINK-HERE ng direct MP3 URL.
-    -->
-
     <!-- TRACK 01 -->
-
-    <div class="track" style="--accent: #FF3B6B; --accent-rgb: 255, 59, 107; --accent-soft: rgba(255, 59, 107, 0.12); --accent-border: rgba(255, 59, 107, 0.35); --accent-glow: rgba(255, 59, 107, 0.28); --accent-backlight: rgba(255, 59, 107, 0.13);">
+    <div class="track" style="--accent:#FF3B6B;--accent-rgb:255,59,107;--accent-soft:rgba(255,59,107,.12);--accent-border:rgba(255,59,107,.35);--accent-glow:rgba(255,59,107,.28);--accent-backlight:rgba(255,59,107,.13);">
         <div class="track-number">01</div>
         <div class="track-title">Sinta</div>
         <div class="audio-area">
@@ -660,9 +585,7 @@ footer {
                 <button class="play-button" aria-label="Play">▶</button>
                 <span class="time-display">0:00 / 0:00</span>
                 <div class="seek-wrap">
-                    <div class="seek-track">
-                        <div class="seek-fill"></div>
-                    </div>
+                    <div class="seek-track"><div class="seek-fill"></div></div>
                     <div class="seek-knob"></div>
                     <input type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek audio">
                 </div>
@@ -676,8 +599,7 @@ footer {
     </div>
 
     <!-- TRACK 02 -->
-
-    <div class="track" style="--accent: #38BDF8; --accent-rgb: 56, 189, 248; --accent-soft: rgba(56, 189, 248, 0.12); --accent-border: rgba(56, 189, 248, 0.35); --accent-glow: rgba(56, 189, 248, 0.28); --accent-backlight: rgba(56, 189, 248, 0.13);">
+    <div class="track" style="--accent:#38BDF8;--accent-rgb:56,189,248;--accent-soft:rgba(56,189,248,.12);--accent-border:rgba(56,189,248,.35);--accent-glow:rgba(56,189,248,.28);--accent-backlight:rgba(56,189,248,.13);">
         <div class="track-number">02</div>
         <div class="track-title">Saranghae (CodeVibe Version)</div>
         <div class="audio-area">
@@ -699,8 +621,7 @@ footer {
     </div>
 
     <!-- TRACK 03 -->
-
-    <div class="track" style="--accent: #A3E635; --accent-rgb: 163, 230, 53; --accent-soft: rgba(163, 230, 53, 0.12); --accent-border: rgba(163, 230, 53, 0.35); --accent-glow: rgba(163, 230, 53, 0.28); --accent-backlight: rgba(163, 230, 53, 0.13);">
+    <div class="track" style="--accent:#A3E635;--accent-rgb:163,230,53;--accent-soft:rgba(163,230,53,.12);--accent-border:rgba(163,230,53,.35);--accent-glow:rgba(163,230,53,.28);--accent-backlight:rgba(163,230,53,.13);">
         <div class="track-number">03</div>
         <div class="track-title">Ano Ba Talaga Tayo?</div>
         <div class="audio-area">
@@ -722,8 +643,7 @@ footer {
     </div>
 
     <!-- TRACK 04 -->
-
-    <div class="track" style="--accent: #C084FC; --accent-rgb: 192, 132, 252; --accent-soft: rgba(192, 132, 252, 0.12); --accent-border: rgba(192, 132, 252, 0.35); --accent-glow: rgba(192, 132, 252, 0.28); --accent-backlight: rgba(192, 132, 252, 0.13);">
+    <div class="track" style="--accent:#C084FC;--accent-rgb:192,132,252;--accent-soft:rgba(192,132,252,.12);--accent-border:rgba(192,132,252,.35);--accent-glow:rgba(192,132,252,.28);--accent-backlight:rgba(192,132,252,.13);">
         <div class="track-number">04</div>
         <div class="track-title">Love Reverse</div>
         <div class="audio-area">
@@ -745,8 +665,7 @@ footer {
     </div>
 
     <!-- TRACK 05 -->
-
-    <div class="track" style="--accent: #F97316; --accent-rgb: 249, 115, 22; --accent-soft: rgba(249, 115, 22, 0.12); --accent-border: rgba(249, 115, 22, 0.35); --accent-glow: rgba(249, 115, 22, 0.28); --accent-backlight: rgba(249, 115, 22, 0.13);">
+    <div class="track" style="--accent:#F97316;--accent-rgb:249,115,22;--accent-soft:rgba(249,115,22,.12);--accent-border:rgba(249,115,22,.35);--accent-glow:rgba(249,115,22,.28);--accent-backlight:rgba(249,115,22,.13);">
         <div class="track-number">05</div>
         <div class="track-title">Minamahal Kita</div>
         <div class="audio-area">
@@ -768,8 +687,7 @@ footer {
     </div>
 
     <!-- TRACK 06 -->
-
-    <div class="track" style="--accent: #2DD4BF; --accent-rgb: 45, 212, 191; --accent-soft: rgba(45, 212, 191, 0.12); --accent-border: rgba(45, 212, 191, 0.35); --accent-glow: rgba(45, 212, 191, 0.28); --accent-backlight: rgba(45, 212, 191, 0.13);">
+    <div class="track" style="--accent:#2DD4BF;--accent-rgb:45,212,191;--accent-soft:rgba(45,212,191,.12);--accent-border:rgba(45,212,191,.35);--accent-glow:rgba(45,212,191,.28);--accent-backlight:rgba(45,212,191,.13);">
         <div class="track-number">06</div>
         <div class="track-title">Soulmyna</div>
         <div class="audio-area">
@@ -791,8 +709,7 @@ footer {
     </div>
 
     <!-- TRACK 07 -->
-
-    <div class="track" style="--accent: #F43F5E; --accent-rgb: 244, 63, 94; --accent-soft: rgba(244, 63, 94, 0.12); --accent-border: rgba(244, 63, 94, 0.35); --accent-glow: rgba(244, 63, 94, 0.28); --accent-backlight: rgba(244, 63, 94, 0.13);">
+    <div class="track" style="--accent:#F43F5E;--accent-rgb:244,63,94;--accent-soft:rgba(244,63,94,.12);--accent-border:rgba(244,63,94,.35);--accent-glow:rgba(244,63,94,.28);--accent-backlight:rgba(244,63,94,.13);">
         <div class="track-number">07</div>
         <div class="track-title">7 Black Roses</div>
         <div class="audio-area">
@@ -814,8 +731,7 @@ footer {
     </div>
 
     <!-- TRACK 08 -->
-
-    <div class="track" style="--accent: #E879F9; --accent-rgb: 232, 121, 249; --accent-soft: rgba(232, 121, 249, 0.12); --accent-border: rgba(232, 121, 249, 0.35); --accent-glow: rgba(232, 121, 249, 0.28); --accent-backlight: rgba(232, 121, 249, 0.13);">
+    <div class="track" style="--accent:#E879F9;--accent-rgb:232,121,249;--accent-soft:rgba(232,121,249,.12);--accent-border:rgba(232,121,249,.35);--accent-glow:rgba(232,121,249,.28);--accent-backlight:rgba(232,121,249,.13);">
         <div class="track-number">08</div>
         <div class="track-title">IG OFFICIAL</div>
         <div class="audio-area">
@@ -837,8 +753,7 @@ footer {
     </div>
 
     <!-- TRACK 09 -->
-
-    <div class="track" style="--accent: #FACC15; --accent-rgb: 250, 204, 21; --accent-soft: rgba(250, 204, 21, 0.12); --accent-border: rgba(250, 204, 21, 0.35); --accent-glow: rgba(250, 204, 21, 0.28); --accent-backlight: rgba(250, 204, 21, 0.13);">
+    <div class="track" style="--accent:#FACC15;--accent-rgb:250,204,21;--accent-soft:rgba(250,204,21,.12);--accent-border:rgba(250,204,21,.35);--accent-glow:rgba(250,204,21,.28);--accent-backlight:rgba(250,204,21,.13);">
         <div class="track-number">09</div>
         <div class="track-title">8-3-1-6-15-18-5-22-5-18</div>
         <div class="audio-area">
@@ -860,8 +775,7 @@ footer {
     </div>
 
     <!-- TRACK 10 -->
-
-    <div class="track" style="--accent: #60A5FA; --accent-rgb: 96, 165, 250; --accent-soft: rgba(96, 165, 250, 0.12); --accent-border: rgba(96, 165, 250, 0.35); --accent-glow: rgba(96, 165, 250, 0.28); --accent-backlight: rgba(96, 165, 250, 0.13);">
+    <div class="track" style="--accent:#60A5FA;--accent-rgb:96,165,250;--accent-soft:rgba(96,165,250,.12);--accent-border:rgba(96,165,250,.35);--accent-glow:rgba(96,165,250,.28);--accent-backlight:rgba(96,165,250,.13);">
         <div class="track-number">10</div>
         <div class="track-title">Atluser</div>
         <div class="audio-area">
@@ -883,8 +797,7 @@ footer {
     </div>
 
     <!-- TRACK 11 -->
-
-    <div class="track" style="--accent: #4ADE80; --accent-rgb: 74, 222, 128; --accent-soft: rgba(74, 222, 128, 0.12); --accent-border: rgba(74, 222, 128, 0.35); --accent-glow: rgba(74, 222, 128, 0.28); --accent-backlight: rgba(74, 222, 128, 0.13);">
+    <div class="track" style="--accent:#4ADE80;--accent-rgb:74,222,128;--accent-soft:rgba(74,222,128,.12);--accent-border:rgba(74,222,128,.35);--accent-glow:rgba(74,222,128,.28);--accent-backlight:rgba(74,222,128,.13);">
         <div class="track-number">11</div>
         <div class="track-title">Don't Forget Me</div>
         <div class="audio-area">
@@ -906,8 +819,7 @@ footer {
     </div>
 
     <!-- TRACK 12 -->
-
-    <div class="track" style="--accent: #FB7185; --accent-rgb: 251, 113, 133; --accent-soft: rgba(251, 113, 133, 0.12); --accent-border: rgba(251, 113, 133, 0.35); --accent-glow: rgba(251, 113, 133, 0.28); --accent-backlight: rgba(251, 113, 133, 0.13);">
+    <div class="track" style="--accent:#FB7185;--accent-rgb:251,113,133;--accent-soft:rgba(251,113,133,.12);--accent-border:rgba(251,113,133,.35);--accent-glow:rgba(251,113,133,.28);--accent-backlight:rgba(251,113,133,.13);">
         <div class="track-number">12</div>
         <div class="track-title">Usok</div>
         <div class="audio-area">
@@ -928,24 +840,18 @@ footer {
         </div>
     </div>
 
-    <!-- HOME -->
-
     <a class="back" href="after-the-vibe-album.html">ALBUM</a>
 
-    <!-- FOOTER -->
-
     <footer>
-      <strong>ILTVIBE</strong><br>
-      I LIKE THE VIBE<br><br>
-
-      Original Lyrics & Concept by 알윈 아놀린.<br>
-      © 2026 ILTVIBE - All rights reserved.
+        <strong>ILTVIBE</strong><br>
+        I LIKE THE VIBE<br><br>
+        Original Lyrics & Concept by 알윈 아놀린.<br>
+        © 2026 ILTVIBE - All rights reserved.
     </footer>
 
 </div>
 
 <!-- CUSTOM AUDIO PLAYER SCRIPT -->
-
 <script>
 const allTracks = Array.from(document.querySelectorAll(".track"));
 const root = document.documentElement;
@@ -1035,16 +941,17 @@ allTracks.forEach((track, index) => {
 
         if (!audio.loop) {
             const nextTrack = allTracks[index + 1];
+
             if (nextTrack) {
                 const nextAudio = nextTrack.querySelector("audio");
+
                 if (nextAudio && nextAudio.src) {
                     allTracks.forEach(otherTrack => {
                         const otherAudio = otherTrack.querySelector("audio");
                         if (otherAudio !== nextAudio) otherAudio.pause();
                     });
-                    nextAudio.play().catch(() => {
-                        // Auto-next remains silent if the next MP3 cannot be played.
-                    });
+
+                    nextAudio.play().catch(() => {});
                 }
             }
         }
@@ -1061,6 +968,7 @@ allTracks.forEach((track, index) => {
         seekInput.value = percentage;
         seekFill.style.width = percentage + "%";
         seekKnob.style.left = percentage + "%";
+
         timeDisplay.textContent =
             formatTime(audio.currentTime) + " / " + formatTime(audio.duration);
     });
@@ -1070,6 +978,7 @@ allTracks.forEach((track, index) => {
 
         const percentage = Number(seekInput.value);
         const position = (percentage / 100) * audio.duration;
+
         seekFill.style.width = percentage + "%";
         seekKnob.style.left = percentage + "%";
         audio.currentTime = position;
@@ -1082,7 +991,6 @@ allTracks.forEach((track, index) => {
 </script>
 
 <!-- RANDOM RGB THEME -->
-
 <script>
 const themes = [
     { name: "Electric Purple", color: "#A78BFA", rgb: "167, 139, 250" },
@@ -1103,49 +1011,41 @@ try {
     previousTheme = null;
 }
 
-let availableThemes = themes.filter(
-    theme => theme.name !== previousTheme
-);
+let availableThemes = themes.filter(theme => theme.name !== previousTheme);
 
 if (availableThemes.length === 0) {
     availableThemes = themes;
 }
 
 const selectedTheme =
-    availableThemes[
-        Math.floor(Math.random() * availableThemes.length)
-    ];
+    availableThemes[Math.floor(Math.random() * availableThemes.length)];
 
-const root = document.documentElement;
-
+/* FIX: GINAMIT ANG ROOT NA NAIDECLARE SA UNANG SCRIPT */
 root.style.setProperty("--accent", selectedTheme.color);
 root.style.setProperty("--accent-rgb", selectedTheme.rgb);
-
-root.style.setProperty(
-    "--accent-soft",
-    `rgba(${selectedTheme.rgb}, 0.12)`
-);
-
-root.style.setProperty(
-    "--accent-border",
-    `rgba(${selectedTheme.rgb}, 0.35)`
-);
-
-root.style.setProperty(
-    "--accent-glow",
-    `rgba(${selectedTheme.rgb}, 0.28)`
-);
-
-root.style.setProperty(
-    "--accent-backlight",
-    `rgba(${selectedTheme.rgb}, 0.13)`
-);
+root.style.setProperty("--accent-soft", `rgba(${selectedTheme.rgb}, 0.12)`);
+root.style.setProperty("--accent-border", `rgba(${selectedTheme.rgb}, 0.35)`);
+root.style.setProperty("--accent-glow", `rgba(${selectedTheme.rgb}, 0.28)`);
+root.style.setProperty("--accent-backlight", `rgba(${selectedTheme.rgb}, 0.13)`);
 
 try {
     localStorage.setItem("iltvibeTheme", selectedTheme.name);
 } catch (error) {
     // Page works even if browser storage is unavailable.
 }
+</script>
+
+<!-- NOSLEEP.JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/nosleep/0.12.0/NoSleep.min.js"></script>
+<script>
+(function () {
+    document.addEventListener("click", function enableNoSleep() {
+        if (typeof NoSleep === "undefined") return;
+
+        const noSleep = new NoSleep();
+        noSleep.enable().catch(function () {});
+    }, { once: true });
+})();
 </script>
 
 </body>
