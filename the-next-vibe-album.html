@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>THE NEXT VIBE — EDITIONS | ILTVIBE</title>
+<title>The Next Vibe — Editions | ILTVIBE</title>
 <meta name="theme-color" content="#000000">
 
 <style>
@@ -130,7 +131,7 @@ body::before {
     margin-top: 9px;
 }
 
-/* BUTTON */
+/* SELECT BUTTON */
 
 .select-button {
     display: inline-block;
@@ -154,22 +155,35 @@ body::before {
     box-shadow: 0 0 15px var(--accent-glow);
 }
 
-/* BACK BUTTON */
+/* HOME BUTTON */
 
-.back {
+.home-button {
     display: block;
     width: fit-content;
+    min-width: 130px;
     margin: 40px auto 0;
-    color: #999;
+    padding: 12px 30px;
+    text-align: center;
+    border: 1px solid var(--accent-border);
+    border-radius: 10px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    box-shadow:
+        0 0 15px var(--accent-glow),
+        inset 0 0 12px rgba(var(--accent-rgb), 0.05);
     text-decoration: none;
-    font-size: 13px;
-    letter-spacing: 1px;
-    transition: 0.2s ease;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    transition: 0.25s ease;
 }
 
-.back:hover {
-    color: var(--accent);
-    text-shadow: 0 0 12px var(--accent-glow);
+.home-button:hover {
+    color: #000;
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 22px var(--accent-glow);
+    transform: translateY(-2px);
 }
 
 /* FOOTER */
@@ -222,84 +236,84 @@ footer {
 
     <div class="tagline">I LIKE THE VIBE</div>
 
-    <!-- RAW / ORIGINAL EDITION -->
+    <!-- YOUTUBE VIDEOS -->
 
     <div class="edition">
 
         <div class="banner">
             <img
-                src="the-next-vibe-raw.png"
-                alt="THE NEXT VIBE Raw Original Edition"
+                src="tnvibe.png"
+                alt="The Next Vibe YouTube Videos"
             >
         </div>
 
         <div class="edition-info">
 
             <h2 class="edition-title">
-                THE NEXT VIBE
+                The Next Vibe
             </h2>
 
             <div class="edition-label">
-                RAW · ORIGINAL EDITION
+                YOUTUBE
             </div>
 
             <div class="edition-description">
-                The original release of THE NEXT VIBE.
+                Watch the official videos of The Next Vibe.
             </div>
 
             <a class="select-button" href="/the-next-vibe.html">
-                THE NEXT VIBE
+                WATCH ON YOUTUBE
             </a>
 
         </div>
 
     </div>
 
-    <!-- REMASTERED EDITION -->
+    <!-- REMASTERED AUDIO STREAM -->
 
     <div class="edition">
 
         <div class="banner">
             <img
-                src="the-next-vibe-remastered.png"
-                alt="THE NEXT VIBE Remastered Edition"
+                src="tnvemastered.png"
+                alt="The Next Vibe Remastered Audio Stream"
             >
         </div>
 
         <div class="edition-info">
 
             <h2 class="edition-title">
-                THE NEXT VIBE
+                The Next Vibe
             </h2>
 
             <div class="edition-label">
-                REMASTERED EDITION
+                REMASTERED AUDIO STREAM
             </div>
 
             <div class="edition-description">
-                A refined audio edition of THE NEXT VIBE.
+                Stream all 12 remastered tracks in HQ.
             </div>
 
             <a class="select-button" href="/the-next-vibe-remastered.html">
-                THE NEXT VIBE REMASTERED
+                LISTEN NOW
             </a>
 
         </div>
 
     </div>
 
-    <!-- BACK TO HOME -->
+    <!-- HOME BUTTON -->
 
-    <a class="back" href="index.html">
-        ← BACK TO ILTVIBE
+    <a class="home-button" href="index.html">
+        HOME
     </a>
 
     <footer>
-      <strong>ILTVIBE</strong><br>
-      I LIKE THE VIBE<br><br>
+        <strong>ILTVIBE</strong><br>
+        I LIKE THE VIBE<br><br>
 
-      Original Lyrics & Concept by 알윈 아놀린.<br>
-      © 2026 ILTVIBE - All rights reserved.
+        Original Lyrics &amp; Concept by 알윈 아놀린.<br>
+        © 2026 ILTVIBE - All rights reserved.
     </footer>
 
 </div>
