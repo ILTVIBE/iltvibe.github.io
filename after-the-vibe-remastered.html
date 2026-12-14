@@ -32,7 +32,6 @@ body {
 }
 
 /* SILENT VIDEO BACKGROUND */
-
 .background-video {
     position: fixed;
     inset: 0;
@@ -77,6 +76,8 @@ body::before {
     max-width: 720px;
     margin: auto;
     padding: 45px 20px 60px;
+    position: relative;
+    z-index: 1;
 }
 
 /* LOGO */
@@ -576,7 +577,6 @@ footer {
 <body>
 
 <!-- SILENT LOOPING BACKGROUND VIDEO -->
-
 <video
     class="background-video"
     autoplay
@@ -1049,7 +1049,6 @@ if (availableThemes.length === 0) {
 const selectedTheme =
     availableThemes[Math.floor(Math.random() * availableThemes.length)];
 
-/* FIX: GINAMIT ANG ROOT NA NAIDECLARE SA UNANG SCRIPT */
 root.style.setProperty("--accent", selectedTheme.color);
 root.style.setProperty("--accent-rgb", selectedTheme.rgb);
 root.style.setProperty("--accent-soft", `rgba(${selectedTheme.rgb}, 0.12)`);
@@ -1065,7 +1064,6 @@ try {
 </script>
 
 <!-- NOSLEEP.JS: NO VISIBLE BUTTON OR TEXT -->
-
 <script src="https://cdn.jsdelivr.net/npm/nosleep.js@0.12.0/dist/NoSleep.min.js"></script>
 
 <script>
@@ -1073,8 +1071,6 @@ try {
     const noSleep = new NoSleep();
     let enabled = false;
 
-    // Activate after the first user interaction.
-    // No additional visible controls are created.
     function activateNoSleep() {
         if (enabled) return;
 
