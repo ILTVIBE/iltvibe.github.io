@@ -405,6 +405,20 @@
       box-shadow: 0 0 18px var(--accent-backlight);
     }
 
+    /* RANDOM ARTIST BIO MANIFESTO */
+
+    .vibe-manifesto {
+      max-width: 560px;
+      margin: 0 auto 22px;
+      color: var(--accent);
+      font-size: 12px;
+      line-height: 1.8;
+      letter-spacing: 0.8px;
+      text-align: center;
+      text-shadow: 0 0 10px var(--accent-glow);
+      transition: color 0.4s ease, text-shadow 0.4s ease;
+    }
+
     /* ABOUT THE ARTIST */
 
     .business-contact {
@@ -628,13 +642,18 @@
     </section>
 
     <!-- ARTIST BIO -->
-<section class="about">
+    <section class="about">
 
-  <a href="about.html" class="artist-about-link">
-    ARTIST BIO
-  </a>
+      <div class="vibe-manifesto" id="vibeManifesto">
+        Crafted with soul, not templates.
+      </div>
 
-</section>
+      <a href="about.html" class="artist-about-link">
+        ARTIST BIO
+      </a>
+
+    </section>
+
     <!-- ARCHIVE -->
     <section class="albums">
 
@@ -779,6 +798,31 @@
       "--accent-backlight",
       `rgba(${selectedTheme.rgb}, 0.12)`
     );
+
+
+    // RANDOM ARTIST BIO MANIFESTO
+
+    const vibeQuotes = [
+      "Crafted with soul, not templates.",
+      "Built for the vibe, not the textbook.",
+      "Zero templates. Pure instinct.",
+      "Turn down your brightness if you can't handle the glow.",
+      "Too much neon? Good. It wasn't made to be boring.",
+      "Designed by emotion, not by a checklist.",
+      "No cookie-cutter rules. Just raw vibe.",
+      "Ginawa para sa musika, hindi para sa standard template.",
+      "Neon is a mood, not a mistake.",
+      "Breaking standard layouts since day one."
+    ];
+
+    const manifesto = document.getElementById("vibeManifesto");
+
+    if (manifesto) {
+      const randomQuoteIndex =
+        Math.floor(Math.random() * vibeQuotes.length);
+
+      manifesto.textContent = vibeQuotes[randomQuoteIndex];
+    }
 
 
     // RANDOM VIBE VIDEOS
