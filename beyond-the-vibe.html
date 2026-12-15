@@ -203,6 +203,29 @@ body::before {
     box-shadow: 0 0 15px var(--accent-glow);
 }
 
+/* DISABLED LISTEN - TRACKS 02 TO 13 */
+
+#track-02 .listen,
+#track-03 .listen,
+#track-04 .listen,
+#track-05 .listen,
+#track-06 .listen,
+#track-07 .listen,
+#track-08 .listen,
+#track-09 .listen,
+#track-10 .listen,
+#track-11 .listen,
+#track-12 .listen,
+#track-13 .listen {
+    pointer-events: none;
+    opacity: 0.35;
+    cursor: not-allowed;
+    border-color: rgba(255, 255, 255, 0.12);
+    color: #666;
+    background: transparent;
+    box-shadow: none;
+}
+
 /* HOME BUTTON */
 
 .back {
@@ -348,7 +371,7 @@ footer {
 
     <!-- TRACK 2 -->
 
-    <div class="track">
+    <div class="track" id="track-02">
         <div class="track-left">
             <div class="track-number">02</div>
             <div class="track-title">G-R</div>
@@ -357,14 +380,16 @@ footer {
         <a href="https://youtu.be/2_jB4r1XhxI"
            target="_blank"
            rel="noopener noreferrer"
-           class="listen">
+           class="listen"
+           aria-disabled="true"
+           tabindex="-1">
             LISTEN
         </a>
     </div>
 
     <!-- TRACK 3 -->
 
-    <div class="track">
+    <div class="track" id="track-03">
         <div class="track-left">
             <div class="track-number">03</div>
             <div class="track-title">Onsra</div>
@@ -373,14 +398,16 @@ footer {
         <a href="https://youtu.be/Qo8IWfe4acI"
            target="_blank"
            rel="noopener noreferrer"
-           class="listen">
+           class="listen"
+           aria-disabled="true"
+           tabindex="-1">
             LISTEN
         </a>
     </div>
 
     <!-- TRACK 4 -->
 
-    <div class="track">
+    <div class="track" id="track-04">
         <div class="track-left">
             <div class="track-number">04</div>
             <div class="track-title">Five-5 (CodeVibe Version)</div>
@@ -389,14 +416,16 @@ footer {
         <a href="https://youtu.be/wQG1q98rQsM"
            target="_blank"
            rel="noopener noreferrer"
-           class="listen">
+           class="listen"
+           aria-disabled="true"
+           tabindex="-1">
             LISTEN
         </a>
     </div>
 
     <!-- TRACK 5 -->
 
-    <div class="track">
+    <div class="track" id="track-05">
         <div class="track-left">
             <div class="track-number">05</div>
             <div class="track-title">02-12:00-14</div>
@@ -405,14 +434,16 @@ footer {
         <a href="https://youtu.be/mq08y4sBDQ0"
            target="_blank"
            rel="noopener noreferrer"
-           class="listen">
+           class="listen"
+           aria-disabled="true"
+           tabindex="-1">
             LISTEN
         </a>
     </div>
 
     <!-- TRACK 6 -->
 
-    <div class="track">
+    <div class="track" id="track-06">
         <div class="track-left">
             <div class="track-number">06</div>
             <div class="track-title">Haranade</div>
@@ -421,14 +452,16 @@ footer {
         <a href="https://youtu.be/2joQiLJemuA"
            target="_blank"
            rel="noopener noreferrer"
-           class="listen">
+           class="listen"
+           aria-disabled="true"
+           tabindex="-1">
             LISTEN
         </a>
     </div>
 
     <!-- TRACK 7 -->
 
-    <div class="track">
+    <div class="track" id="track-07">
         <div class="track-left">
             <div class="track-number">07</div>
             <div class="track-title">Ngiti</div>
@@ -437,14 +470,16 @@ footer {
         <a href="https://youtu.be/aQRB9qkTcEk"
            target="_blank"
            rel="noopener noreferrer"
-           class="listen">
+           class="listen"
+           aria-disabled="true"
+           tabindex="-1">
             LISTEN
         </a>
     </div>
 
     <!-- TRACK 8 -->
 
-    <div class="track">
+    <div class="track" id="track-08">
         <div class="track-left">
             <div class="track-number">08</div>
             <div class="track-title">1004 (CodeVibe Version)</div>
@@ -453,14 +488,16 @@ footer {
         <a href="https://youtu.be/NyQeGoI1K8A"
            target="_blank"
            rel="noopener noreferrer"
-           class="listen">
+           class="listen"
+           aria-disabled="true"
+           tabindex="-1">
             LISTEN
         </a>
     </div>
 
     <!-- TRACK 9 -->
 
-    <div class="track">
+    <div class="track" id="track-09">
         <div class="track-left">
             <div class="track-number">09</div>
             <div class="track-title">One Love</div>
@@ -469,14 +506,16 @@ footer {
         <a href="https://youtu.be/FjeJYhUMQ_Q"
            target="_blank"
            rel="noopener noreferrer"
-           class="listen">
+           class="listen"
+           aria-disabled="true"
+           tabindex="-1">
             LISTEN
         </a>
     </div>
 
     <!-- TRACK 10 -->
 
-    <div class="track">
+    <div class="track" id="track-10">
         <div class="track-left">
             <div class="track-number">10</div>
             <div class="track-title">Malisya Lang 'Yan</div>
@@ -485,14 +524,16 @@ footer {
         <a href="https://youtu.be/l28J0Caw7nY"
            target="_blank"
            rel="noopener noreferrer"
-           class="listen">
+           class="listen"
+           aria-disabled="true"
+           tabindex="-1">
             LISTEN
         </a>
     </div>
 
     <!-- TRACK 11 -->
 
-    <div class="track">
+    <div class="track" id="track-11">
         <div class="track-left">
             <div class="track-number">11</div>
             <div class="track-title">First Love</div>
@@ -501,14 +542,16 @@ footer {
         <a href="https://youtu.be/CRCg9ylSNRI"
            target="_blank"
            rel="noopener noreferrer"
-           class="listen">
+           class="listen"
+           aria-disabled="true"
+           tabindex="-1">
             LISTEN
         </a>
     </div>
 
     <!-- TRACK 12 -->
 
-    <div class="track">
+    <div class="track" id="track-12">
         <div class="track-left">
             <div class="track-number">12</div>
             <div class="track-title">Bawal Mahulog (Vibe 1)</div>
@@ -517,14 +560,16 @@ footer {
         <a href="https://youtu.be/N5zL_s7Ag00"
            target="_blank"
            rel="noopener noreferrer"
-           class="listen">
+           class="listen"
+           aria-disabled="true"
+           tabindex="-1">
             LISTEN
         </a>
     </div>
 
     <!-- TRACK 13 -->
 
-    <div class="track">
+    <div class="track" id="track-13">
         <div class="track-left">
             <div class="track-number">13</div>
             <div class="track-title">Bawal Mahulog (Vibe 2)</div>
@@ -533,7 +578,9 @@ footer {
         <a href="https://youtu.be/FW4J47IOI2k"
            target="_blank"
            rel="noopener noreferrer"
-           class="listen">
+           class="listen"
+           aria-disabled="true"
+           tabindex="-1">
             LISTEN
         </a>
     </div>
