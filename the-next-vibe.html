@@ -98,7 +98,7 @@ body::before{
     text-align:center;
     color:var(--accent);
     font-size:13px;
-    margin-bottom:35px;
+    margin-bottom:12px;
     text-shadow:0 0 8px var(--accent-glow);
     transition:color .4s ease,text-shadow .4s ease;
 }
@@ -121,6 +121,18 @@ body::before{
     color:var(--accent);
     text-decoration:none;
     outline:none;
+    text-shadow:0 0 8px var(--accent-glow);
+}
+
+/* COMING SOON */
+
+.release-note{
+    text-align:center;
+    color:var(--accent);
+    font-size:10px;
+    letter-spacing:2px;
+    margin-bottom:35px;
+    opacity:.85;
     text-shadow:0 0 8px var(--accent-glow);
 }
 
@@ -165,25 +177,21 @@ body::before{
     color:#fff;
 }
 
-/* LISTEN BUTTON */
+/* DISABLED LISTEN BUTTON */
 
 .listen{
     flex-shrink:0;
     text-decoration:none;
-    color:#fff;
-    border:1px solid var(--accent-border);
+    color:#777;
+    border:1px solid #333;
     border-radius:8px;
     padding:8px 14px;
     font-size:11px;
     letter-spacing:1px;
-    transition:0.2s ease;
-}
-
-.listen:hover{
-    background:var(--accent);
-    border-color:var(--accent);
-    color:#000;
-    box-shadow:0 0 15px var(--accent-glow);
+    opacity:.45;
+    cursor:not-allowed;
+    pointer-events:none;
+    user-select:none;
 }
 
 /* HOME BUTTON */
@@ -298,6 +306,10 @@ footer strong{
         <a href="https://iltvibe.github.io/asa01.html">REMASTERED</a>
     </div>
 
+    <div class="release-note">
+        COMING SOON 2028
+    </div>
+
     <!-- TRACK 1 -->
 
     <div class="track">
@@ -305,7 +317,7 @@ footer strong{
             <div class="track-number">01</div>
             <div class="track-title">H-T-U (CodeVibe Version)</div>
         </div>
-        <a href="YOUTUBE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="listen">LISTEN</a>
+        <span class="listen" aria-disabled="true">LISTEN</span>
     </div>
 
     <!-- TRACK 2 -->
@@ -315,7 +327,7 @@ footer strong{
             <div class="track-number">02</div>
             <div class="track-title">2385 (CodeVibe Version)</div>
         </div>
-        <a href="YOUTUBE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="listen">LISTEN</a>
+        <span class="listen" aria-disabled="true">LISTEN</span>
     </div>
 
     <!-- TRACK 3 -->
@@ -325,7 +337,7 @@ footer strong{
             <div class="track-number">03</div>
             <div class="track-title">Ang Cute Mo Po</div>
         </div>
-        <a href="YOUTUBE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="listen">LISTEN</a>
+        <span class="listen" aria-disabled="true">LISTEN</span>
     </div>
 
     <!-- TRACK 4 -->
@@ -335,7 +347,7 @@ footer strong{
             <div class="track-number">04</div>
             <div class="track-title">Sintunado</div>
         </div>
-        <a href="YOUTUBE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="listen">LISTEN</a>
+        <span class="listen" aria-disabled="true">LISTEN</span>
     </div>
 
     <!-- TRACK 5 -->
@@ -345,7 +357,7 @@ footer strong{
             <div class="track-number">05</div>
             <div class="track-title">Lìtost</div>
         </div>
-        <a href="YOUTUBE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="listen">LISTEN</a>
+        <span class="listen" aria-disabled="true">LISTEN</span>
     </div>
 
     <!-- TRACK 6 -->
@@ -355,7 +367,7 @@ footer strong{
             <div class="track-number">06</div>
             <div class="track-title">LARO</div>
         </div>
-        <a href="YOUTUBE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="listen">LISTEN</a>
+        <span class="listen" aria-disabled="true">LISTEN</span>
     </div>
 
     <!-- TRACK 7 -->
@@ -365,7 +377,7 @@ footer strong{
             <div class="track-number">07</div>
             <div class="track-title">143</div>
         </div>
-        <a href="YOUTUBE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="listen">LISTEN</a>
+        <span class="listen" aria-disabled="true">LISTEN</span>
     </div>
 
     <!-- TRACK 8 -->
@@ -375,7 +387,7 @@ footer strong{
             <div class="track-number">08</div>
             <div class="track-title">K.O.</div>
         </div>
-        <a href="YOUTUBE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="listen">LISTEN</a>
+        <span class="listen" aria-disabled="true">LISTEN</span>
     </div>
 
     <!-- TRACK 9 -->
@@ -385,7 +397,7 @@ footer strong{
             <div class="track-number">09</div>
             <div class="track-title">Mahal Kita</div>
         </div>
-        <a href="YOUTUBE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="listen">LISTEN</a>
+        <span class="listen" aria-disabled="true">LISTEN</span>
     </div>
 
     <!-- TRACK 10 -->
@@ -395,7 +407,7 @@ footer strong{
             <div class="track-number">10</div>
             <div class="track-title">10:43*</div>
         </div>
-        <a href="YOUTUBE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="listen">LISTEN</a>
+        <span class="listen" aria-disabled="true">LISTEN</span>
     </div>
 
     <!-- TRACK 11 -->
@@ -405,7 +417,7 @@ footer strong{
             <div class="track-number">11</div>
             <div class="track-title">The CodeVibe (CodeVibe Version)</div>
         </div>
-        <a href="YOUTUBE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="listen">LISTEN</a>
+        <span class="listen" aria-disabled="true">LISTEN</span>
     </div>
 
     <!-- TRACK 12 -->
@@ -415,7 +427,7 @@ footer strong{
             <div class="track-number">12</div>
             <div class="track-title">Huling Menit</div>
         </div>
-        <a href="YOUTUBE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="listen">LISTEN</a>
+        <span class="listen" aria-disabled="true">LISTEN</span>
     </div>
 
     <a href="index.html" class="back">HOME</a>
