@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -117,6 +118,23 @@ body::before {
     font-size: 13px;
     margin-bottom: 35px;
     letter-spacing: 1px;
+}
+
+/* HIDDEN LINK STYLE - YOUTUBE */
+
+.hidden-youtube {
+    color: inherit;
+    text-decoration: none;
+    cursor: default;
+    outline: none;
+}
+
+.hidden-youtube:hover,
+.hidden-youtube:focus,
+.hidden-youtube:active {
+    color: inherit;
+    text-decoration: none;
+    outline: none;
 }
 
 /* TRACKS */
@@ -304,9 +322,13 @@ footer {
     </div>
 
     <div class="album-info">
-        ILTVIBE · 14 TRACKS · <a href="https://iltvibe.github.io/asa01.html">YOUTUBE</a>
-    </p>
-        
+        ILTVIBE · 14 TRACKS ·
+        <a
+            href="https://iltvibe.github.io/asa01.html"
+            class="hidden-youtube"
+            target="_blank"
+            rel="noopener noreferrer"
+        >YOUTUBE</a>
     </div>
 
     <!-- TRACK 1 -->
@@ -500,7 +522,7 @@ footer {
             LISTEN
         </a>
     </div>
-    
+
     <!-- TRACK 13 -->
 
     <div class="track">
@@ -535,8 +557,8 @@ footer {
 
     <!-- HOME -->
 
-    <a href="index.html" class="back">
-        HOME
+    <a href="/beyond-the-vibe-album.html" class="back">
+        ALBUM
     </a>
 
     <!-- FOOTER -->
