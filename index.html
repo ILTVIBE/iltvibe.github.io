@@ -696,7 +696,7 @@
 
     // RANDOM COLOR THEME
     // Black background stays permanent.
-    // Accent colors and LED backlight change on refresh.
+    // 44 accent colors and LED backlight themes.
 
     const themes = [
       {
@@ -738,7 +738,57 @@
         name: "Violet",
         accent: "#C084FC",
         rgb: "192, 132, 252"
-      }
+      },
+
+      // RED LED
+      { name: "Laser Red", accent: "#FF3131", rgb: "255, 49, 49" },
+      { name: "Neon Red", accent: "#FF073A", rgb: "255, 7, 58" },
+      { name: "Orange Red", accent: "#FF4500", rgb: "255, 69, 0" },
+      { name: "Pure Red", accent: "#FF2400", rgb: "255, 36, 0" },
+      { name: "Hot Red", accent: "#FF1E56", rgb: "255, 30, 86" },
+      { name: "Flame Orange", accent: "#FF5F1F", rgb: "255, 95, 31" },
+      { name: "Neon Orange", accent: "#FF6700", rgb: "255, 103, 0" },
+      { name: "Amber Orange", accent: "#FFAA00", rgb: "255, 170, 0" },
+      { name: "Bright Orange", accent: "#FF7700", rgb: "255, 119, 0" },
+      { name: "Coral", accent: "#FF7F50", rgb: "255, 127, 80" },
+
+      // YELLOW LED
+      { name: "Pure Yellow", accent: "#FFFF00", rgb: "255, 255, 0" },
+      { name: "Lemon Yellow", accent: "#FFF01F", rgb: "255, 240, 31" },
+      { name: "Gold Yellow", accent: "#FFD700", rgb: "255, 215, 0" },
+      { name: "Golden Yellow", accent: "#FFD300", rgb: "255, 211, 0" },
+
+      // GREEN LED
+      { name: "Laser Green", accent: "#39FF14", rgb: "57, 255, 20" },
+      { name: "Neon Green", accent: "#00FF66", rgb: "0, 255, 102" },
+      { name: "Electric Lime", accent: "#CCFF00", rgb: "204, 255, 0" },
+      { name: "Chartreuse", accent: "#7FFF00", rgb: "127, 255, 0" },
+      { name: "Spring Green", accent: "#00FF7F", rgb: "0, 255, 127" },
+      { name: "Mint Neon", accent: "#00FFAA", rgb: "0, 255, 170" },
+
+      // CYAN LED
+      { name: "Pure Cyan", accent: "#00FFFF", rgb: "0, 255, 255" },
+      { name: "Ice Cyan", accent: "#00F5FF", rgb: "0, 245, 255" },
+      { name: "Electric Aqua", accent: "#18FFFF", rgb: "24, 255, 255" },
+      { name: "Neon Turquoise", accent: "#00FFEF", rgb: "0, 255, 239" },
+
+      // BLUE LED
+      { name: "Deep Sky Blue", accent: "#00BFFF", rgb: "0, 191, 255" },
+      { name: "Dodger Blue", accent: "#1E90FF", rgb: "30, 144, 255" },
+      { name: "Azure Blue", accent: "#007FFF", rgb: "0, 127, 255" },
+      { name: "Royal Blue", accent: "#3867D6", rgb: "56, 103, 214" },
+
+      // PURPLE LED
+      { name: "Ultraviolet", accent: "#BC13FE", rgb: "188, 19, 254" },
+      { name: "Electric Orchid", accent: "#E056FD", rgb: "224, 86, 253" },
+      { name: "Pure Purple", accent: "#BF00FF", rgb: "191, 0, 255" },
+      { name: "Lavender Neon", accent: "#D980FA", rgb: "217, 128, 250" },
+
+      // PINK LED
+      { name: "Pure Magenta", accent: "#FF00FF", rgb: "255, 0, 255" },
+      { name: "Deep Pink", accent: "#FF1493", rgb: "255, 20, 147" },
+      { name: "Neon Rose", accent: "#FF007F", rgb: "255, 0, 127" },
+      { name: "Electric Pink", accent: "#FF33CC", rgb: "255, 51, 204" }
     ];
 
     let selectedTheme;
@@ -837,7 +887,7 @@
       `"Where words fail, music speaks." - Hans Christian Andersen`,
       `"Music can change the world because it can change people." - Bono`,
       `"To play a wrong note is insignificant; to play without passion is inexcusable." - Ludwig van Beethoven`,
-      `"I don't make music for eyes. I make music for ears." - Adele`,
+      `"I don't make music for eyes. I make it for ears." - Adele`,
       `"Information is not knowledge. Knowledge is not wisdom. Wisdom is not truth. Truth is not beauty. Beauty is not love. Love is not music. Music is the best." - Frank Zappa`,
       `"Music is the universal language of mankind." - Henry Wadsworth Longfellow`,
       `"If I were not a physicist, I would probably be a musician." - Albert Einstein`,
