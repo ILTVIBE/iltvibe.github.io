@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>ILTVIBE — NEW ALBUM OUT IN 2050</title>
+
+  <meta name="description" content="A new ILTVIBE album is coming July 20, 2050. A message from the past. See you in the future.">
+  <meta name="theme-color" content="#080401">
+
+  <link rel="canonical" href="https://iltvibe.github.io/divine-timing.html">
+
+  <meta property="og:title" content="ILTVIBE — NEW ALBUM OUT IN 2050">
+  <meta property="og:description" content="A message from the past. A new album arrives July 20, 2050.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://iltvibe.github.io/divine-timing.html">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ILTVIBE — NEW ALBUM OUT IN 2050">
+  <meta name="twitter:description" content="See you on July 20, 2050.">
+
+  <style>
+    :root {
+      --gold: #e9b84f;
+      --gold-light: #ffe6a0;
+      --gold-deep: #9a5c16;
+      --gold-line: rgba(238, 181, 68, 0.58);
+      --gold-glow: rgba(255, 177, 43, 0.34);
+      --text: #f8e7bd;
+      --muted: #c1a16b;
+      --panel: rgba(15, 8, 3, 0.78);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      min-height: 100%;
+      background: #080401;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background: #080401;
+      font-family: Georgia, "Times New Roman", serif;
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* FULL-PAGE MECHANICAL SKELETON CLOCK BACKGROUND */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background-image: url("mechanical-skeleton-background.webp");
+      background-size: cover;
+      background-position: center top;
+      background-repeat: no-repeat;
+      opacity: 0.43;
+      filter: saturate(1.12) contrast(1.08);
+      transform: scale(1.025);
+    }
+
+    /* DARK BRONZE VEIL KEEPS THE TEXT READABLE */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 50% 30%, rgba(112, 57, 8, 0.12), transparent 58%),
+        linear-gradient(180deg, rgba(5, 3, 1, 0.52), rgba(5, 3, 1, 0.76) 48%, rgba(5, 3, 1, 0.91));
+    }
+
+    header {
+      text-align: center;
+      padding: 42px 18px 24px;
+      position: relative;
+    }
+
+    .header-rule,
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      color: var(--gold);
+    }
+
+    .header-rule::before,
+    .header-rule::after,
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      width: min(22vw, 150px);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+      box-shadow: 0 0 9px var(--gold-glow);
+    }
+
+    .header-rule::after,
+    .ornament-rule::after {
+      transform: scaleX(-1);
+    }
+
+    .logo {
+      margin: 0;
+      color: var(--gold-light);
+      font-size: 27px;
+      font-weight: 400;
+      letter-spacing: 9px;
+      text-indent: 9px;
+      text-shadow: 0 0 12px var(--gold-glow), 0 0 28px rgba(255, 174, 44, 0.2);
+    }
+
+    .tagline {
+      margin-top: 8px;
+      color: #c99c4c;
+      font-size: 9px;
+      letter-spacing: 8px;
+      text-indent: 8px;
+    }
+
+    main {
+      width: min(760px, 94%);
+      margin: 0 auto;
+      text-align: center;
+      flex: 1;
+      padding-bottom: 24px;
+    }
+
+    .section-title {
+      margin: 0 0 14px;
+      color: var(--gold-light);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      text-shadow: 0 0 12px var(--gold-glow);
+    }
+
+    .album-card {
+      position: relative;
+      padding: 20px 18px 26px;
+      border: 1px solid rgba(218, 155, 50, 0.48);
+      border-radius: 3px;
+      background: linear-gradient(145deg, rgba(35, 17, 5, 0.58), rgba(7, 4, 2, 0.68));
+      box-shadow: inset 0 0 35px rgba(213, 137, 28, 0.08), 0 0 28px rgba(0, 0, 0, 0.36);
+      overflow: hidden;
+    }
+
+    .album-card::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(255, 202, 100, 0.18);
+      pointer-events: none;
+    }
+
+    .album-label {
+      position: relative;
+      color: #c99b4d;
+      font-size: 9px;
+      letter-spacing: 5px;
+      margin-bottom: 8px;
+    }
+
+    .album-title {
+      position: relative;
+      margin: 0;
+      color: var(--gold-light);
+      font-size: clamp(27px, 7vw, 48px);
+      font-weight: 400;
+      letter-spacing: 5px;
+      line-height: 1.18;
+      text-shadow: 0 0 9px rgba(255, 190, 75, 0.68), 0 0 25px rgba(255, 150, 20, 0.24);
+    }
+
+    .release-date {
+      display: block;
+      color: #f4d28b;
+      font-size: 12px;
+      letter-spacing: 5px;
+      line-height: 1.8;
+      margin-top: 12px;
+    }
+
+    .watch-stage {
+      position: relative;
+      width: min(390px, 84vw);
+      aspect-ratio: 1;
+      margin: 22px auto 23px;
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+    }
+
+    .watch-stage::before {
+      content: "";
+      position: absolute;
+      inset: 8%;
+      z-index: -1;
+      border-radius: 50%;
+      background: rgba(255, 153, 24, 0.24);
+      filter: blur(38px);
+      animation: watchGlow 4.5s ease-in-out infinite alternate;
+    }
+
+    .watch-stage::after {
+      content: "";
+      position: absolute;
+      inset: 3%;
+      z-index: -1;
+      border: 1px solid rgba(255, 196, 83, 0.34);
+      border-radius: 50%;
+      box-shadow: 0 0 18px rgba(255, 174, 40, 0.18), inset 0 0 18px rgba(255, 174, 40, 0.12);
+    }
+
+    .watch-image {
+      display: block;
+      width: 91%;
+      height: 91%;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 50%;
+      filter: saturate(1.12) contrast(1.08) brightness(1.04);
+      box-shadow: 0 0 18px rgba(255, 169, 34, 0.62), 0 0 48px rgba(255, 134, 18, 0.25);
+      animation: watchFloat 7s ease-in-out infinite;
+    }
+
+    .divider {
+      width: 95px;
+      height: 1px;
+      margin: 27px auto;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      box-shadow: 0 0 12px var(--gold-glow);
+      position: relative;
+    }
+
+    .divider::after {
+      content: "✧";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -53%);
+      padding: 0 8px;
+      color: var(--gold-light);
+      background: #160b03;
+      font-size: 16px;
+      text-shadow: 0 0 10px var(--gold-glow);
+    }
+
+    .countdown-heading {
+      color: #d3ad69;
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 5px;
+      margin: 0 0 18px;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .time-box {
+      min-width: 0;
+      padding: 16px 4px 13px;
+      position: relative;
+      background: linear-gradient(145deg, rgba(61, 34, 9, 0.74), rgba(12, 6, 2, 0.86));
+      border: 1px solid rgba(224, 164, 57, 0.78);
+      outline: 1px solid rgba(224, 164, 57, 0.2);
+      outline-offset: 3px;
+      box-shadow: inset 0 0 17px rgba(255, 175, 45, 0.1), 0 0 14px rgba(255, 161, 33, 0.13);
+    }
+
+    .time-number {
+      display: block;
+      color: var(--gold-light);
+      font-size: clamp(22px, 5vw, 35px);
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 0 11px rgba(255, 183, 66, 0.52);
+    }
+
+    .time-unit {
+      display: block;
+      color: #c49b58;
+      font-size: 8px;
+      letter-spacing: 2px;
+      margin-top: 7px;
+    }
+
+    .message {
+      max-width: 600px;
+      margin: 37px auto 0;
+      padding: 25px 18px;
+      border-top: 1px solid var(--gold-line);
+      border-bottom: 1px solid var(--gold-line);
+      background: linear-gradient(90deg, transparent, rgba(25, 12, 3, 0.68), transparent);
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.22);
+    }
+
+    .message p {
+      color: #d0b27c;
+      font-size: 12px;
+      line-height: 2;
+      letter-spacing: 0.7px;
+    }
+
+    .highlight {
+      display: block;
+      color: var(--gold-light) !important;
+      font-weight: 700;
+      letter-spacing: 3px !important;
+      text-shadow: 0 0 12px var(--gold-glow);
+    }
+
+    .youtube-link,
+    .home-button {
+      display: inline-block;
+      text-decoration: none;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      border: 1px solid rgba(239, 184, 75, 0.78);
+      background: linear-gradient(145deg, rgba(81, 47, 12, 0.72), rgba(15, 8, 2, 0.9));
+      box-shadow: inset 0 0 12px rgba(255, 181, 52, 0.12), 0 0 15px rgba(255, 166, 38, 0.15);
+      transition: 0.3s ease;
+    }
+
+    .youtube-link {
+      margin-top: 14px;
+      padding: 12px 20px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 9px;
+      font-weight: bold;
+      letter-spacing: 3px;
+    }
+
+    .home-button {
+      margin-top: 18px;
+      padding: 13px 34px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 9px;
+      font-weight: bold;
+      letter-spacing: 4px;
+    }
+
+    .youtube-link:hover,
+    .home-button:hover {
+      color: #170b02;
+      background: var(--gold-light);
+      box-shadow: 0 0 18px var(--gold-glow), 0 0 35px rgba(255, 166, 38, 0.24);
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 5px;
+    }
+
+    .finished {
+      margin-top: 30px;
+      color: var(--gold-light);
+      font-size: 17px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      line-height: 2;
+      text-shadow: 0 0 15px var(--gold-glow);
+    }
+
+    .finished[hidden],
+    .countdown-area[hidden] { display: none; }
+
+    footer {
+      text-align: center;
+      padding: 35px 18px 28px;
+      color: #a17a40;
+      font-size: 9px;
+      letter-spacing: 3px;
+      line-height: 2.2;
+      border-top: 1px solid rgba(213, 155, 55, 0.35);
+      background: rgba(5, 3, 1, 0.68);
+    }
+
+    footer strong {
+      color: var(--gold-light);
+      text-shadow: 0 0 12px var(--gold-glow);
+    }
+
+    @keyframes watchGlow {
+      from { opacity: 0.65; transform: scale(0.94); }
+      to { opacity: 1; transform: scale(1.06); }
+    }
+
+    @keyframes watchFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @media (max-width: 600px) {
+      header { padding-top: 34px; }
+      .logo { font-size: 23px; letter-spacing: 7px; }
+      .tagline { letter-spacing: 6px; }
+      main { width: 94%; }
+      .album-card { padding: 19px 12px 22px; }
+      .album-title { letter-spacing: 3px; }
+      .watch-stage { width: min(350px, 86vw); margin-top: 19px; }
+      .countdown { gap: 6px; }
+      .time-box { padding: 14px 2px 11px; }
+      .time-unit { font-size: 7px; letter-spacing: 1px; }
+      .message { padding: 22px 10px; }
+    }
+
+    @media (max-width: 360px) {
+      .logo { font-size: 20px; letter-spacing: 6px; }
+      .section-title { letter-spacing: 4px; }
+      .album-title { font-size: 25px; letter-spacing: 2px; }
+      .release-date { font-size: 10px; letter-spacing: 3px; }
+      .countdown { gap: 5px; }
+      .time-number { font-size: 19px; }
+      .time-unit { font-size: 6px; letter-spacing: 0.5px; }
+      .countdown-heading { font-size: 8px; letter-spacing: 3px; }
+      .message p { font-size: 11px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="header-rule">
+      <div>
+        <h1 class="logo">ILTVIBE</h1>
+        <div class="tagline">P R E S E N T S</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section aria-labelledby="future-title">
+      <h2 class="section-title" id="future-title">A MESSAGE FROM THE FUTURE</h2>
+
+      <div class="album-card">
+        <div class="album-label">UPCOMING ALBUM</div>
+        <h2 class="album-title">NEW ALBUM<br>OUT IN 2050</h2>
+        <time class="release-date" datetime="2050-07-20T12:00:00+08:00">JULY 20, 2050</time>
+      </div>
+
+      <div class="watch-stage" aria-label="Antique gold skeleton pocket watch">
+        <img
+          class="watch-image"
+          src="divine-skeleton-watch.webp"
+          alt="Golden transparent skeleton pocket watch with exposed gears and Roman numerals"
+          width="288"
+          height="295">
+      </div>
+    </section>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <section aria-labelledby="countdown-title">
+      <div class="countdown-area" id="countdownArea">
+        <h2 class="countdown-heading" id="countdown-title">COUNTDOWN TO JULY 20, 2050</h2>
+
+        <div
+          class="countdown"
+          id="countdown"
+          role="timer"
+          aria-label="Countdown to July 20, 2050, 12 PM Philippine Time"
+          aria-live="off"
+          aria-atomic="true">
+          <div class="time-box">
+            <span class="time-number" id="days">0000</span>
+            <span class="time-unit">DAYS</span>
+          </div>
+          <div class="time-box">
+            <span class="time-number" id="hours">00</span>
+            <span class="time-unit">HOURS</span>
+          </div>
+          <div class="time-box">
+            <span class="time-number" id="minutes">00</span>
+            <span class="time-unit">MINUTES</span>
+          </div>
+          <div class="time-box">
+            <span class="time-number" id="seconds">00</span>
+            <span class="time-unit">SECONDS</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="finished" id="finished" role="status" hidden>
+        THE WAIT IS OVER.<br>IT'S 2050.
+      </div>
+    </section>
+
+    <section class="message" aria-label="Message from ILTVIBE">
+      <p>This page was created on November 29, 2026.</p>
+      <p class="highlight">24 YEARS FROM NOW.</p>
+      <p>Check my YouTube channel after 24 years.</p>
+
+      <a
+        class="youtube-link"
+        href="https://www.youtube.com/channel/UCCwo3eHZ1eHtNf7CFKFny_A"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Visit the official ILTVIBE YouTube channel in a new tab">
+        ILTVIBE YOUTUBE
+      </a>
+
+      <p class="highlight" style="margin-top: 30px;">
+        IF YOU'RE READING THIS IN 2050,<br>
+        YOU'RE RIGHT ON TIME.
+      </p>
+
+      <a href="index.html" class="home-button" aria-label="Return to ILTVIBE homepage">HOME</a>
+    </section>
+  </main>
+
+  <footer>
+    <strong>ILTVIBE</strong><br>
+    I LIKE THE VIBE<br><br>
+    AN ALBUM FROM THE FUTURE.<br>
+    EST. 2026
+  </footer>
+
+  <script>
+    // 2050 COUNTDOWN — JULY 20, 2050 AT 12:00 PM PHILIPPINE TIME
+    const targetDate = new Date("2050-07-20T12:00:00+08:00").getTime();
+
+    const countdownArea = document.getElementById("countdownArea");
+    const finishedMessage = document.getElementById("finished");
+    const daysElement = document.getElementById("days");
+    const hoursElement = document.getElementById("hours");
+    const minutesElement = document.getElementById("minutes");
+    const secondsElement = document.getElementById("seconds");
+
+    let countdownFinished = false;
+
+    function updateText(element, value) {
+      if (element.textContent !== value) element.textContent = value;
+    }
+
+    function updateCountdown() {
+      const difference = targetDate - Date.now();
+
+      if (difference <= 0) {
+        if (!countdownFinished) {
+          countdownFinished = true;
+          countdownArea.hidden = true;
+          finishedMessage.hidden = false;
+        }
+        return false;
+      }
+
+      const days = Math.floor(difference / 86400000);
+      const hours = Math.floor((difference % 86400000) / 3600000);
+      const minutes = Math.floor((difference % 3600000) / 60000);
+      const seconds = Math.floor((difference % 60000) / 1000);
+
+      updateText(daysElement, String(days).padStart(4, "0"));
+      updateText(hoursElement, String(hours).padStart(2, "0"));
+      updateText(minutesElement, String(minutes).padStart(2, "0"));
+      updateText(secondsElement, String(seconds).padStart(2, "0"));
+      return true;
+    }
+
+    function scheduleNextUpdate() {
+      if (countdownFinished) return;
+      const delay = 1000 - (Date.now() % 1000);
+      window.setTimeout(() => {
+        if (updateCountdown()) scheduleNextUpdate();
+      }, delay);
+    }
+
+    updateCountdown();
+    if (!countdownFinished) scheduleNextUpdate();
+  </script>
+</body>
+</html>
