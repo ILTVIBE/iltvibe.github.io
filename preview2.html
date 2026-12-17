@@ -1,597 +1,462 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>ILTVIBE — NEW ALBUM OUT IN 2050</title>
-
-  <meta name="description" content="A new ILTVIBE album is coming July 20, 2050. A message from the past. See you in the future.">
-  <meta name="theme-color" content="#080401">
-
-  <link rel="canonical" href="https://iltvibe.github.io/divine-timing.html">
-
-  <meta property="og:title" content="ILTVIBE — NEW ALBUM OUT IN 2050">
-  <meta property="og:description" content="A message from the past. A new album arrives July 20, 2050.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://iltvibe.github.io/divine-timing.html">
-
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="ILTVIBE — NEW ALBUM OUT IN 2050">
-  <meta name="twitter:description" content="See you on July 20, 2050.">
-
-  <style>
-    :root {
-      --gold: #e9b84f;
-      --gold-light: #ffe6a0;
-      --gold-deep: #9a5c16;
-      --gold-line: rgba(238, 181, 68, 0.58);
-      --gold-glow: rgba(255, 177, 43, 0.34);
-      --text: #f8e7bd;
-      --muted: #c1a16b;
-      --panel: rgba(15, 8, 3, 0.78);
-    }
-
-    * { box-sizing: border-box; }
-
-    html {
-      min-height: 100%;
-      background: #080401;
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      color: var(--text);
-      background: #080401;
-      font-family: Georgia, "Times New Roman", serif;
-      position: relative;
-      isolation: isolate;
-      display: flex;
-      flex-direction: column;
-      overflow-x: hidden;
-    }
-
-    /* FULL-PAGE MECHANICAL SKELETON CLOCK BACKGROUND */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      pointer-events: none;
-      background-image: url("mechanical-skeleton-background.webp");
-      background-size: cover;
-      background-position: center top;
-      background-repeat: no-repeat;
-      opacity: 0.43;
-      filter: saturate(1.12) contrast(1.08);
-      transform: scale(1.025);
-    }
-
-    /* DARK BRONZE VEIL KEEPS THE TEXT READABLE */
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse at 50% 30%, rgba(112, 57, 8, 0.12), transparent 58%),
-        linear-gradient(180deg, rgba(5, 3, 1, 0.52), rgba(5, 3, 1, 0.76) 48%, rgba(5, 3, 1, 0.91));
-    }
-
-    header {
-      text-align: center;
-      padding: 42px 18px 24px;
-      position: relative;
-    }
-
-    .header-rule,
-    .ornament-rule {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      color: var(--gold);
-    }
-
-    .header-rule::before,
-    .header-rule::after,
-    .ornament-rule::before,
-    .ornament-rule::after {
-      content: "";
-      width: min(22vw, 150px);
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold));
-      box-shadow: 0 0 9px var(--gold-glow);
-    }
-
-    .header-rule::after,
-    .ornament-rule::after {
-      transform: scaleX(-1);
-    }
-
-    .logo {
-      margin: 0;
-      color: var(--gold-light);
-      font-size: 27px;
-      font-weight: 400;
-      letter-spacing: 9px;
-      text-indent: 9px;
-      text-shadow: 0 0 12px var(--gold-glow), 0 0 28px rgba(255, 174, 44, 0.2);
-    }
-
-    .tagline {
-      margin-top: 8px;
-      color: #c99c4c;
-      font-size: 9px;
-      letter-spacing: 8px;
-      text-indent: 8px;
-    }
-
-    main {
-      width: min(760px, 94%);
-      margin: 0 auto;
-      text-align: center;
-      flex: 1;
-      padding-bottom: 24px;
-    }
-
-    .section-title {
-      margin: 0 0 14px;
-      color: var(--gold-light);
-      font-size: 10px;
-      font-weight: 400;
-      letter-spacing: 6px;
-      text-transform: uppercase;
-      text-shadow: 0 0 12px var(--gold-glow);
-    }
-
-    .album-card {
-      position: relative;
-      padding: 20px 18px 26px;
-      border: 1px solid rgba(218, 155, 50, 0.48);
-      border-radius: 3px;
-      background: linear-gradient(145deg, rgba(35, 17, 5, 0.58), rgba(7, 4, 2, 0.68));
-      box-shadow: inset 0 0 35px rgba(213, 137, 28, 0.08), 0 0 28px rgba(0, 0, 0, 0.36);
-      overflow: hidden;
-    }
-
-    .album-card::before {
-      content: "";
-      position: absolute;
-      inset: 5px;
-      border: 1px solid rgba(255, 202, 100, 0.18);
-      pointer-events: none;
-    }
-
-    .album-label {
-      position: relative;
-      color: #c99b4d;
-      font-size: 9px;
-      letter-spacing: 5px;
-      margin-bottom: 8px;
-    }
-
-    .album-title {
-      position: relative;
-      margin: 0;
-      color: var(--gold-light);
-      font-size: clamp(27px, 7vw, 48px);
-      font-weight: 400;
-      letter-spacing: 5px;
-      line-height: 1.18;
-      text-shadow: 0 0 9px rgba(255, 190, 75, 0.68), 0 0 25px rgba(255, 150, 20, 0.24);
-    }
-
-    .release-date {
-      display: block;
-      color: #f4d28b;
-      font-size: 12px;
-      letter-spacing: 5px;
-      line-height: 1.8;
-      margin-top: 12px;
-    }
-
-    .watch-stage {
-      position: relative;
-      width: min(390px, 84vw);
-      aspect-ratio: 1;
-      margin: 22px auto 23px;
-      display: grid;
-      place-items: center;
-      isolation: isolate;
-    }
-
-    .watch-stage::before {
-      content: "";
-      position: absolute;
-      inset: 8%;
-      z-index: -1;
-      border-radius: 50%;
-      background: rgba(255, 153, 24, 0.24);
-      filter: blur(38px);
-      animation: watchGlow 4.5s ease-in-out infinite alternate;
-    }
-
-    .watch-stage::after {
-      content: "";
-      position: absolute;
-      inset: 3%;
-      z-index: -1;
-      border: 1px solid rgba(255, 196, 83, 0.34);
-      border-radius: 50%;
-      box-shadow: 0 0 18px rgba(255, 174, 40, 0.18), inset 0 0 18px rgba(255, 174, 40, 0.12);
-    }
-
-    .watch-image {
-      display: block;
-      width: 91%;
-      height: 91%;
-      object-fit: cover;
-      object-position: center;
-      border-radius: 50%;
-      filter: saturate(1.12) contrast(1.08) brightness(1.04);
-      box-shadow: 0 0 18px rgba(255, 169, 34, 0.62), 0 0 48px rgba(255, 134, 18, 0.25);
-      animation: watchFloat 7s ease-in-out infinite;
-    }
-
-    .divider {
-      width: 95px;
-      height: 1px;
-      margin: 27px auto;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-      box-shadow: 0 0 12px var(--gold-glow);
-      position: relative;
-    }
-
-    .divider::after {
-      content: "✧";
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -53%);
-      padding: 0 8px;
-      color: var(--gold-light);
-      background: #160b03;
-      font-size: 16px;
-      text-shadow: 0 0 10px var(--gold-glow);
-    }
-
-    .countdown-heading {
-      color: #d3ad69;
-      font-size: 10px;
-      font-weight: 400;
-      letter-spacing: 5px;
-      margin: 0 0 18px;
-    }
-
-    .countdown {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 9px;
-    }
-
-    .time-box {
-      min-width: 0;
-      padding: 16px 4px 13px;
-      position: relative;
-      background: linear-gradient(145deg, rgba(61, 34, 9, 0.74), rgba(12, 6, 2, 0.86));
-      border: 1px solid rgba(224, 164, 57, 0.78);
-      outline: 1px solid rgba(224, 164, 57, 0.2);
-      outline-offset: 3px;
-      box-shadow: inset 0 0 17px rgba(255, 175, 45, 0.1), 0 0 14px rgba(255, 161, 33, 0.13);
-    }
-
-    .time-number {
-      display: block;
-      color: var(--gold-light);
-      font-size: clamp(22px, 5vw, 35px);
-      font-weight: 400;
-      font-variant-numeric: tabular-nums;
-      text-shadow: 0 0 11px rgba(255, 183, 66, 0.52);
-    }
-
-    .time-unit {
-      display: block;
-      color: #c49b58;
-      font-size: 8px;
-      letter-spacing: 2px;
-      margin-top: 7px;
-    }
-
-    .message {
-      max-width: 600px;
-      margin: 37px auto 0;
-      padding: 25px 18px;
-      border-top: 1px solid var(--gold-line);
-      border-bottom: 1px solid var(--gold-line);
-      background: linear-gradient(90deg, transparent, rgba(25, 12, 3, 0.68), transparent);
-      box-shadow: 0 0 25px rgba(0, 0, 0, 0.22);
-    }
-
-    .message p {
-      color: #d0b27c;
-      font-size: 12px;
-      line-height: 2;
-      letter-spacing: 0.7px;
-    }
-
-    .highlight {
-      display: block;
-      color: var(--gold-light) !important;
-      font-weight: 700;
-      letter-spacing: 3px !important;
-      text-shadow: 0 0 12px var(--gold-glow);
-    }
-
-    .youtube-link,
-    .home-button {
-      display: inline-block;
-      text-decoration: none;
-      text-transform: uppercase;
-      color: var(--gold-light);
-      border: 1px solid rgba(239, 184, 75, 0.78);
-      background: linear-gradient(145deg, rgba(81, 47, 12, 0.72), rgba(15, 8, 2, 0.9));
-      box-shadow: inset 0 0 12px rgba(255, 181, 52, 0.12), 0 0 15px rgba(255, 166, 38, 0.15);
-      transition: 0.3s ease;
-    }
-
-    .youtube-link {
-      margin-top: 14px;
-      padding: 12px 20px;
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 9px;
-      font-weight: bold;
-      letter-spacing: 3px;
-    }
-
-    .home-button {
-      margin-top: 18px;
-      padding: 13px 34px;
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 9px;
-      font-weight: bold;
-      letter-spacing: 4px;
-    }
-
-    .youtube-link:hover,
-    .home-button:hover {
-      color: #170b02;
-      background: var(--gold-light);
-      box-shadow: 0 0 18px var(--gold-glow), 0 0 35px rgba(255, 166, 38, 0.24);
-    }
-
-    a:focus-visible {
-      outline: 2px solid var(--gold-light);
-      outline-offset: 5px;
-    }
-
-    .finished {
-      margin-top: 30px;
-      color: var(--gold-light);
-      font-size: 17px;
-      font-weight: bold;
-      letter-spacing: 3px;
-      line-height: 2;
-      text-shadow: 0 0 15px var(--gold-glow);
-    }
-
-    .finished[hidden],
-    .countdown-area[hidden] { display: none; }
-
-    footer {
-      text-align: center;
-      padding: 35px 18px 28px;
-      color: #a17a40;
-      font-size: 9px;
-      letter-spacing: 3px;
-      line-height: 2.2;
-      border-top: 1px solid rgba(213, 155, 55, 0.35);
-      background: rgba(5, 3, 1, 0.68);
-    }
-
-    footer strong {
-      color: var(--gold-light);
-      text-shadow: 0 0 12px var(--gold-glow);
-    }
-
-    @keyframes watchGlow {
-      from { opacity: 0.65; transform: scale(0.94); }
-      to { opacity: 1; transform: scale(1.06); }
-    }
-
-    @keyframes watchFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-5px); }
-    }
-
-    @media (max-width: 600px) {
-      header { padding-top: 34px; }
-      .logo { font-size: 23px; letter-spacing: 7px; }
-      .tagline { letter-spacing: 6px; }
-      main { width: 94%; }
-      .album-card { padding: 19px 12px 22px; }
-      .album-title { letter-spacing: 3px; }
-      .watch-stage { width: min(350px, 86vw); margin-top: 19px; }
-      .countdown { gap: 6px; }
-      .time-box { padding: 14px 2px 11px; }
-      .time-unit { font-size: 7px; letter-spacing: 1px; }
-      .message { padding: 22px 10px; }
-    }
-
-    @media (max-width: 360px) {
-      .logo { font-size: 20px; letter-spacing: 6px; }
-      .section-title { letter-spacing: 4px; }
-      .album-title { font-size: 25px; letter-spacing: 2px; }
-      .release-date { font-size: 10px; letter-spacing: 3px; }
-      .countdown { gap: 5px; }
-      .time-number { font-size: 19px; }
-      .time-unit { font-size: 6px; letter-spacing: 0.5px; }
-      .countdown-heading { font-size: 8px; letter-spacing: 3px; }
-      .message p { font-size: 11px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE NEXT VIBE - ILTVIBE</title>
+<meta name="theme-color" content="#000000">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--nothing-red:#ff2211;--nothing-red-hot:#ff4526;--pacman-yellow:#ffd000;--bg-pitch:#000}
+body{background:#000;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh;padding:35px 12px;overflow-x:hidden}
+#backgroundVideo{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;opacity:.12;z-index:-2;pointer-events:none}
+body:after{content:"";position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:-1;pointer-events:none}
+.page{width:100%;max-width:980px;margin:auto}
+.album-banner{width:100%;display:block;object-fit:cover;border-radius:12px;margin-bottom:25px}
+.album-heading{text-align:center;margin:20px 0 30px}
+.album-heading h1{font-size:clamp(25px,5vw,42px);letter-spacing:5px}
+.album-heading p{font-size:11px;letter-spacing:3px;color:#aaa;margin-top:9px}
+.coming{color:#ff493b!important;margin-top:12px!important}
+.track-list{display:grid;gap:30px}
+.stage{position:relative;width:100%;padding:35px 22px;display:flex;align-items:center;justify-content:center}
+#particleCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.player-shell{position:relative;width:100%;z-index:2;filter:drop-shadow(0 0 18px rgba(255,34,17,.45)) drop-shadow(0 0 6px rgba(255,255,255,.25));transition:filter .3s}
+.player-shell.playing{animation:shellPulse 1.6s infinite alternate ease-in-out}
+@keyframes shellPulse{to{filter:drop-shadow(0 0 26px rgba(255,34,17,.85)) drop-shadow(0 0 10px rgba(255,255,255,.55))}}
+.top-hashes{position:absolute;top:-10px;right:66px;display:flex;gap:5px;z-index:6}
+.top-hashes span{width:4.5px;height:9px;background:#fff;transform:skewX(-28deg);box-shadow:0 0 8px #fff}
+.bottom-hashes{position:absolute;bottom:6px;left:46px;display:flex;gap:4px;z-index:6;opacity:.7}
+.bottom-hashes span{width:3px;height:6px;background:#9ca3af;transform:skewX(-28deg)}
+.outer-svg-border{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.border-runner-red{stroke-dasharray:220 2260;animation:runBorder 4.5s linear infinite}
+.border-runner-white{stroke-dasharray:140 2340;stroke-dashoffset:-1240;animation:runBorder 4.5s linear infinite}
+.player-shell:not(.playing) .border-runner-red,.player-shell:not(.playing) .border-runner-white{animation-play-state:paused;opacity:.35}
+@keyframes runBorder{to{stroke-dashoffset:-2480}}
+.flare{position:absolute;width:24px;height:24px;border-radius:50%;pointer-events:none;z-index:5}
+.player-shell.playing .flare{animation:flareBreathe 1.4s infinite alternate ease-in-out}
+@keyframes flareBreathe{to{transform:scale(1.25);opacity:1}}
+.flare.tl{top:8px;left:8px;background:radial-gradient(circle,#fff 0%,#ff2211 45%,transparent 72%)}
+.flare.ml{top:54%;left:-6px;background:radial-gradient(circle,#fff,rgba(255,255,255,.5) 40%,transparent 72%)}
+.flare.mr{top:44%;right:-6px;background:radial-gradient(circle,#ff3b22,rgba(255,34,17,.65) 45%,transparent 75%)}
+.flare.br{bottom:6px;right:10px;background:radial-gradient(circle,#ff3b22,rgba(255,34,17,.6) 45%,transparent 75%)}
+.player-body{position:relative;background:radial-gradient(circle at 72% 45%,rgba(65,10,8,.55),rgba(10,10,12,.96) 62%),#050507;clip-path:polygon(26px 0,calc(100% - 26px) 0,100% 26px,100% calc(100% - 26px),calc(100% - 26px) 100%,26px 100%,0 calc(100% - 26px),0 26px);padding:16px 26px 18px}
+.player-header{display:flex;align-items:center;justify-content:space-between;padding:2px 6px 14px}
+.brand-group{display:flex;align-items:center;gap:16px}
+.dot-matrix-canvas{display:block;filter:drop-shadow(0 0 6px rgba(255,255,255,.75))}
+.divider-v{width:1px;height:22px;background:rgba(255,255,255,.55)}
+.status-text{font-size:13.5px;letter-spacing:3.5px;color:#f4f4f5}
+.window-dots{display:flex;gap:11px}
+.dot{width:11px;height:11px;border-radius:50%}
+.dot.active{background:var(--nothing-red);box-shadow:0 0 10px var(--nothing-red),0 0 20px var(--nothing-red)}
+.dot.outline{border:1.4px solid rgba(255,255,255,.8)}
+.display-box{position:relative;height:196px;border-radius:12px;border:1.2px solid rgba(255,70,50,.75);background:linear-gradient(180deg,rgba(12,12,14,.9),rgba(20,6,6,.94));box-shadow:inset 0 0 26px rgba(255,34,17,.22),0 0 14px rgba(255,34,17,.4);display:flex;align-items:center;padding:18px 20px;overflow:visible}
+.player-shell.playing .display-box{animation:innerBoxGlow 1.8s infinite alternate ease-in-out}
+@keyframes innerBoxGlow{to{border-color:rgba(255,110,90,.95);box-shadow:inset 0 0 32px rgba(255,34,17,.35),0 0 20px rgba(255,34,17,.65)}}
+.inner-particles{position:absolute;inset:-14px;width:calc(100% + 28px);height:calc(100% + 28px);pointer-events:none;z-index:4}
+.album-art{position:relative;width:150px;height:150px;flex-shrink:0;border-radius:12px;background:radial-gradient(circle at 88% 92%,#ff2a00,#7c0800 34%,#09090b 72%);border:1px solid rgba(255,255,255,.32);box-shadow:0 6px 22px rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;overflow:hidden;z-index:3}
+.album-art svg{width:100%;height:100%}
+.track-info{position:relative;z-index:3;margin-left:26px;display:flex;flex-direction:column;justify-content:center;min-width:195px}
+.title-wrap{margin-bottom:8px;max-width:100%;overflow:hidden}
+.track-artist{font-size:15px;letter-spacing:3.8px;color:#e4e4e7;margin-bottom:18px}
+.track-time{font-size:16.5px;letter-spacing:1px;color:#fff;font-variant-numeric:tabular-nums}
+.visualizer-wrap{position:absolute;inset:0;border-radius:12px;overflow:hidden;z-index:2;pointer-events:none}
+.waveCanvas{width:100%;height:100%;display:block}
+.seek-interactive{position:absolute;left:42%;right:26px;bottom:22px;height:32px;z-index:5;cursor:pointer;touch-action:pan-y}
+.controls-bar{display:flex;align-items:center;justify-content:space-between;padding:18px 8px 4px;gap:16px}
+.play-btn{position:relative;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle,rgba(22,22,25,.96) 58%,rgba(48,10,10,.92));border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.play-btn:before{content:"";position:absolute;inset:0;border-radius:50%;padding:2px;background:linear-gradient(135deg,#fff 15%,#ff2211 85%);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;box-shadow:0 0 16px rgba(255,34,17,.8)}
+.player-shell.playing .play-btn:before{animation:spinRing 3s linear infinite}
+@keyframes spinRing{to{transform:rotate(360deg)}}
+.pause-bars{display:flex;gap:6px}
+.pause-bars span{width:5px;height:20px;background:#fff;border-radius:1.5px;box-shadow:0 0 8px #fff}
+.play-triangle{width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:17px solid #fff;margin-left:4px;filter:drop-shadow(0 0 6px #fff);display:none}
+.play-btn.paused .pause-bars{display:none}
+.play-btn.paused .play-triangle{display:block}
+.volume-group{display:flex;align-items:center;gap:14px;flex:1;max-width:245px}
+.vol-icon{width:22px;height:22px;fill:#fff;flex-shrink:0}
+.vol-slider{appearance:none;width:100%;height:4px;border-radius:99px;background:linear-gradient(90deg,#fff 0%,#fff 55%,rgba(255,255,255,.22) 55%);outline:none;cursor:pointer}
+.vol-slider::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 10px #fff}
+.sep-line{width:1px;height:34px;background:rgba(255,255,255,.35)}
+.loop-pill{display:flex;align-items:center;gap:14px;padding:8px 14px 8px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:rgba(14,14,16,.85)}
+.loop-icon{width:20px;height:20px;stroke:#fff;fill:none}
+.loop-label{font-size:14px;color:#f4f4f5}
+.toggle-switch{position:relative;width:46px;height:24px;border-radius:999px;background:#27272a;cursor:pointer;transition:.25s}
+.toggle-switch.active{background:var(--nothing-red);box-shadow:0 0 14px rgba(255,34,17,.9)}
+.toggle-knob{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#f4f4f5;transition:transform .25s}
+.toggle-switch.active .toggle-knob{transform:translateX(22px)}
+.hq-badge{display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:8px;border:1px solid rgba(255,255,255,.5);background:rgba(12,12,14,.88)}
+.hq-dot{width:9px;height:9px;border-radius:50%;background:var(--nothing-red);box-shadow:0 0 8px var(--nothing-red),0 0 16px var(--nothing-red);animation:pulseDot 1.8s infinite}
+@keyframes pulseDot{50%{opacity:.45;transform:scale(.85)}}
+.hq-text{font-size:13px;letter-spacing:1.5px;color:#f4f4f5;font-weight:500}
+.back-link{display:block;width:max-content;margin:30px auto 20px;color:#fff;text-decoration:none;border:1px solid #555;padding:11px 22px;border-radius:30px;font-size:12px;letter-spacing:2px}
+footer{text-align:center;color:#888;font-size:11px;line-height:2;letter-spacing:1px;margin:30px 0}
+@media(max-width:780px){
+ body{padding:20px 5px}
+ .stage{padding:30px 10px}
+ .player-body{padding:14px 15px}
+ .album-art{width:105px;height:105px}
+ .track-info{margin-left:14px;min-width:0}
+ .track-artist{font-size:11px;letter-spacing:2px;margin-bottom:12px}
+ .track-time{font-size:13px}
+ .controls-bar{flex-wrap:wrap;justify-content:center;gap:13px}
+ .volume-group{max-width:180px}
+ .sep-line{display:none}
+ .hq-badge{padding:9px 12px}
+ .hq-text{font-size:10px}
+ .loop-pill{gap:8px;padding:7px 10px}
+ .seek-interactive{left:42%;right:12px;bottom:15px}
+ .status-text{font-size:10px;letter-spacing:2px}
+ .brand-group{gap:9px}
+}
+@media(max-width:390px){
+ .album-art{width:82px;height:82px}
+ .track-info{margin-left:10px}
+ .track-artist{font-size:9px}
+ .track-time{font-size:11px}
+ .play-btn{width:50px;height:50px}
+ .volume-group{max-width:135px}
+}
+</style>
 </head>
-
 <body>
-  <header>
-    <div class="header-rule">
-      <div>
-        <h1 class="logo">ILTVIBE</h1>
-        <div class="tagline">P R E S E N T S</div>
-      </div>
-    </div>
+<video id="backgroundVideo" autoplay muted loop playsinline>
+  <source src="silent-background.mp4" type="video/mp4">
+</video>
+
+<main class="page">
+  <img class="album-banner" src="tnvremastered1.png" alt="THE NEXT VIBE Remastered">
+
+  <header class="album-heading">
+    <h1>THE NEXT VIBE</h1>
+    <p>ILTVIBE · 12 TRACKS · REMASTERED</p>
+    <p class="coming">COMING SOON · 2028</p>
   </header>
 
-  <main>
-    <section aria-labelledby="future-title">
-      <h2 class="section-title" id="future-title">A MESSAGE FROM THE FUTURE</h2>
+  <section class="track-list" id="trackList"></section>
 
-      <div class="album-card">
-        <div class="album-label">UPCOMING ALBUM</div>
-        <h2 class="album-title">NEW ALBUM<br>OUT IN 2050</h2>
-        <time class="release-date" datetime="2050-07-20T12:00:00+08:00">JULY 20, 2050</time>
-      </div>
-
-      <div class="watch-stage" aria-label="Antique gold skeleton pocket watch">
-        <img
-          class="watch-image"
-          src="divine-skeleton-watch.webp"
-          alt="Golden transparent skeleton pocket watch with exposed gears and Roman numerals"
-          width="288"
-          height="295">
-      </div>
-    </section>
-
-    <div class="divider" aria-hidden="true"></div>
-
-    <section aria-labelledby="countdown-title">
-      <div class="countdown-area" id="countdownArea">
-        <h2 class="countdown-heading" id="countdown-title">COUNTDOWN TO JULY 20, 2050</h2>
-
-        <div
-          class="countdown"
-          id="countdown"
-          role="timer"
-          aria-label="Countdown to July 20, 2050, 12 PM Philippine Time"
-          aria-live="off"
-          aria-atomic="true">
-          <div class="time-box">
-            <span class="time-number" id="days">0000</span>
-            <span class="time-unit">DAYS</span>
-          </div>
-          <div class="time-box">
-            <span class="time-number" id="hours">00</span>
-            <span class="time-unit">HOURS</span>
-          </div>
-          <div class="time-box">
-            <span class="time-number" id="minutes">00</span>
-            <span class="time-unit">MINUTES</span>
-          </div>
-          <div class="time-box">
-            <span class="time-number" id="seconds">00</span>
-            <span class="time-unit">SECONDS</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="finished" id="finished" role="status" hidden>
-        THE WAIT IS OVER.<br>IT'S 2050.
-      </div>
-    </section>
-
-    <section class="message" aria-label="Message from ILTVIBE">
-      <p>This page was created on November 29, 2026.</p>
-      <p class="highlight">24 YEARS FROM NOW.</p>
-      <p>Check my YouTube channel after 24 years.</p>
-
-      <a
-        class="youtube-link"
-        href="https://www.youtube.com/channel/UCCwo3eHZ1eHtNf7CFKFny_A"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Visit the official ILTVIBE YouTube channel in a new tab">
-        ILTVIBE YOUTUBE
-      </a>
-
-      <p class="highlight" style="margin-top: 30px;">
-        IF YOU'RE READING THIS IN 2050,<br>
-        YOU'RE RIGHT ON TIME.
-      </p>
-
-      <a href="index.html" class="home-button" aria-label="Return to ILTVIBE homepage">HOME</a>
-    </section>
-  </main>
+  <a class="back-link" href="the-next-vibe-album.html">← BACK TO ALBUM</a>
 
   <footer>
-    <strong>ILTVIBE</strong><br>
-    I LIKE THE VIBE<br><br>
-    AN ALBUM FROM THE FUTURE.<br>
-    EST. 2026
+    <div>Original Lyrics &amp; Concept by 알윈 아놀린.</div>
+    <div>© 2026 ILTVIBE - All rights reserved.</div>
   </footer>
+</main>
 
-  <script>
-    // 2050 COUNTDOWN — JULY 20, 2050 AT 12:00 PM PHILIPPINE TIME
-    const targetDate = new Date("2050-07-20T12:00:00+08:00").getTime();
+<script>
+const tracks=[
+ ["H-T-U (CodeVibe Version)","https://wifi-888.github.io/htucodevibeversion.mp3"],
+ ["2385 (CodeVibe Version)","https://wifi-888.github.io/2385codevibeversion.mp3"],
+ ["Ang Cute Mo Po","https://wifi-888.github.io/angcutemopo.mp3"],
+ ["Sintunado","https://wifi-888.github.io/sintunado.mp3"],
+ ["Lìtost","https://wifi-888.github.io/litost.mp3"],
+ ["Laro","https://wifi-888.github.io/laro.mp3"],
+ ["143","https://wifi-888.github.io/143.mp3"],
+ ["K.O.","https://wifi-888.github.io/ko.mp3"],
+ ["Mahal Kita","https://wifi-888.github.io/mahalkita.mp3"],
+ ["10:43*","https://wifi-888.github.io/1043.mp3"],
+ ["The CodeVibe (CodeVibe Version)","https://wifi-888.github.io/thecodevibe.mp3"],
+ ["Huling Menit","https://wifi-888.github.io/hulingmenit.mp3"]
+];
 
-    const countdownArea = document.getElementById("countdownArea");
-    const finishedMessage = document.getElementById("finished");
-    const daysElement = document.getElementById("days");
-    const hoursElement = document.getElementById("hours");
-    const minutesElement = document.getElementById("minutes");
-    const secondsElement = document.getElementById("seconds");
+const DOT_GLYPHS={
+ 'A':["01110","10001","10001","11111","10001","10001","10001"],
+ 'B':["11110","10001","10001","11110","10001","10001","11110"],
+ 'C':["01111","10000","10000","10000","10000","10000","01111"],
+ 'D':["11110","10001","10001","10001","10001","10001","11110"],
+ 'E':["11111","10000","10000","11110","10000","10000","11111"],
+ 'F':["11111","10000","10000","11110","10000","10000","10000"],
+ 'G':["01111","10000","10000","10111","10001","10001","01111"],
+ 'H':["10001","10001","10001","11111","10001","10001","10001"],
+ 'I':["11111","00100","00100","00100","00100","00100","11111"],
+ 'J':["00111","00010","00010","00010","10010","10010","01100"],
+ 'K':["10001","10010","10100","11000","10100","10010","10001"],
+ 'L':["10000","10000","10000","10000","10000","10000","11111"],
+ 'M':["10001","11011","10101","10101","10001","10001","10001"],
+ 'N':["10001","11001","10101","10011","10001","10001","10001"],
+ 'O':["01110","10001","10001","10001","10001","10001","01110"],
+ 'P':["11110","10001","10001","11110","10000","10000","10000"],
+ 'Q':["01110","10001","10001","10001","10101","10010","01101"],
+ 'R':["11110","10001","10001","11110","10100","10010","10001"],
+ 'S':["01111","10000","10000","01110","00001","00001","11110"],
+ 'T':["11111","00100","00100","00100","00100","00100","00100"],
+ 'U':["10001","10001","10001","10001","10001","10001","01110"],
+ 'V':["10001","10001","10001","10001","10001","01010","00100"],
+ 'W':["10001","10001","10001","10101","10101","10101","01010"],
+ 'X':["10001","10001","01010","00100","01010","10001","10001"],
+ 'Y':["10001","10001","01010","00100","00100","00100","00100"],
+ 'Z':["11111","00001","00010","00100","01000","10000","11111"],
+ '0':["01110","10001","10011","10101","11001","10001","01110"],
+ '1':["00100","01100","00100","00100","00100","00100","01110"],
+ '2':["01110","10001","00001","00010","00100","01000","11111"],
+ '3':["11110","00001","00001","01110","00001","00001","11110"],
+ '4':["00010","00110","01010","10010","11111","00010","00010"],
+ '5':["11111","10000","10000","11110","00001","00001","11110"],
+ '6':["01110","10000","10000","11110","10001","10001","01110"],
+ '7':["11111","00001","00010","00100","01000","01000","01000"],
+ '8':["01110","10001","10001","01110","10001","10001","01110"],
+ '9':["01110","10001","10001","01111","00001","00001","01110"],
+ '-':["00000","00000","00000","11111","00000","00000","00000"],
+ ':':["00000","00100","00100","00000","00100","00100","00000"],
+ '*':["00000","10101","01110","11111","01110","10101","00000"],
+ '.':["00000","00000","00000","00000","00000","00110","00110"],
+ ' ':["00000","00000","00000","00000","00000","00000","00000"],
+ 'ì':["00100","00000","01100","00100","00100","00100","01110"]
+};
 
-    let countdownFinished = false;
+function renderDotMatrixText(canvas,text,dotRadius,step,gap){
+ const ctx=canvas.getContext("2d"),dpr=window.devicePixelRatio||1;
+ const chars=[...text.toUpperCase()];
+ const width=Math.max(1,chars.length*(5*step+gap)-gap+dotRadius*2);
+ const height=7*step+dotRadius*2;
+ canvas.width=width*dpr;canvas.height=height*dpr;
+ canvas.style.width=width+"px";canvas.style.height=height+"px";
+ ctx.scale(dpr,dpr);
+ chars.forEach((ch,i)=>{
+  const glyph=DOT_GLYPHS[ch]||DOT_GLYPHS[" "];
+  for(let r=0;r<7;r++)for(let c=0;c<5;c++){
+   if(glyph[r][c]==="1"){
+    ctx.beginPath();ctx.arc(i*(5*step+gap)+dotRadius+c*step,r*step+dotRadius,dotRadius,0,Math.PI*2);
+    ctx.fillStyle="#fff";ctx.fill();
+   }
+  }
+ });
+}
 
-    function updateText(element, value) {
-      if (element.textContent !== value) element.textContent = value;
-    }
+function playerMarkup(track,index){
+ return `<div class="stage">
+ <canvas class="outer-particles"></canvas>
+ <div class="player-shell">
+  <div class="top-hashes"><span></span><span></span><span></span></div>
+  <div class="bottom-hashes"><span></span><span></span><span></span></div>
+  <div class="flare tl"></div><div class="flare ml"></div><div class="flare mr"></div><div class="flare br"></div>
+  <svg class="outer-svg-border" viewBox="0 0 900 350" preserveAspectRatio="none">
+   <defs>
+    <linearGradient id="frameGrad${index}" x1="0%" y1="0%" x2="100%" y2="100%">
+     <stop offset="0%" stop-color="#ff2211"/><stop offset="25%" stop-color="#fff"/>
+     <stop offset="50%" stop-color="#ff2211"/><stop offset="75%" stop-color="#fff"/><stop offset="100%" stop-color="#ff2211"/>
+    </linearGradient>
+    <filter id="bloom${index}"><feGaussianBlur stdDeviation="2.8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+   </defs>
+   <polygon points="26,1.5 874,1.5 898.5,26 898.5,324 874,348.5 26,348.5 1.5,324 1.5,26" fill="none" stroke="url(#frameGrad${index})" stroke-width="2" stroke-opacity=".7" filter="url(#bloom${index})"/>
+   <polygon class="border-runner-red" points="26,1.5 874,1.5 898.5,26 898.5,324 874,348.5 26,348.5 1.5,324 1.5,26" fill="none" stroke="#ff2a1a" stroke-width="3.6" stroke-linecap="round"/>
+   <polygon class="border-runner-white" points="26,1.5 874,1.5 898.5,26 898.5,324 874,348.5 26,348.5 1.5,324 1.5,26" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+  </svg>
+  <div class="player-body">
+   <div class="player-header">
+    <div class="brand-group"><canvas class="brandMatrix"></canvas><div class="divider-v"></div><div class="status-text">TRACK ${String(index+1).padStart(2,"0")}</div></div>
+    <div class="window-dots"><span class="dot active"></span><span class="dot outline"></span><span class="dot outline"></span></div>
+   </div>
+   <div class="display-box">
+    <canvas class="inner-particles"></canvas>
+    <div class="album-art"><svg viewBox="0 0 160 160">
+     <ellipse cx="80" cy="80" rx="58" ry="20" transform="rotate(-38 80 80)" fill="none" stroke="rgba(255,255,255,.48)" stroke-width="1"/>
+     <circle cx="114" cy="36" r="2.2" fill="#fff"/><path d="M114 29 L114 43 M107 36 L121 36" stroke="#fff" stroke-width="1"/>
+     <text x="80" y="84" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="800" font-size="14.5" letter-spacing="1.5">ILTVIBE</text>
+    </svg></div>
+    <div class="track-info"><div class="title-wrap"><canvas class="titleMatrix"></canvas></div><div class="track-artist">ILTVIBE</div><div class="track-time">0:00 / 0:00</div></div>
+    <div class="visualizer-wrap"><canvas class="waveCanvas"></canvas></div>
+    <div class="seek-interactive" title="Click or drag to seek"></div>
+   </div>
+   <div class="controls-bar">
+    <button class="play-btn paused" aria-label="Play or Pause"><div class="pause-bars"><span></span><span></span></div><div class="play-triangle"></div></button>
+    <div class="volume-group">
+     <svg class="vol-icon" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+     <input type="range" class="vol-slider" min="0" max="100" value="55">
+    </div>
+    <div class="sep-line"></div>
+    <div class="loop-pill"><svg class="loop-icon" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg><span class="loop-label">Loop</span><div class="toggle-switch"><div class="toggle-knob"></div></div></div>
+    <div class="sep-line"></div>
+    <div class="hq-badge"><span class="hq-dot"></span><span class="hq-text">REMASTERED HQ</span></div>
+   </div>
+  </div>
+  <audio preload="none" src="${track[1]}"></audio>
+ </div></div>`;
+}
 
-    function updateCountdown() {
-      const difference = targetDate - Date.now();
+const trackList=document.getElementById("trackList");
+trackList.innerHTML=tracks.map(playerMarkup).join("");
 
-      if (difference <= 0) {
-        if (!countdownFinished) {
-          countdownFinished = true;
-          countdownArea.hidden = true;
-          finishedMessage.hidden = false;
-        }
-        return false;
-      }
+function formatTime(s){
+ if(!Number.isFinite(s))return "0:00";
+ const m=Math.floor(s/60),sec=Math.floor(s%60);
+ return `${m}:${String(sec).padStart(2,"0")}`;
+}
 
-      const days = Math.floor(difference / 86400000);
-      const hours = Math.floor((difference % 86400000) / 3600000);
-      const minutes = Math.floor((difference % 3600000) / 60000);
-      const seconds = Math.floor((difference % 60000) / 1000);
+function getRoundedRectPoint(t,x,y,w,h,r){
+ const sw=w-2*r,sh=h-2*r,arc=.5*Math.PI*r;
+ const perimeter=2*sw+2*sh+4*arc;
+ let d=((t%1)+1)%1*perimeter;
+ if(d<sw)return{x:x+r+d,y};
+ d-=sw;
+ if(d<arc){let a=-Math.PI/2+d/arc*Math.PI/2;return{x:x+w-r+Math.cos(a)*r,y:y+r+Math.sin(a)*r}}
+ d-=arc;
+ if(d<sh)return{x:x+w,y:y+r+d};
+ d-=sh;
+ if(d<arc){let a=d/arc*Math.PI/2;return{x:x+w-r+Math.cos(a)*r,y:y+h-r+Math.sin(a)*r}}
+ d-=arc;
+ if(d<sw)return{x:x+w-r-d,y:y+h};
+ d-=sw;
+ if(d<arc){let a=Math.PI/2+d/arc*Math.PI/2;return{x:x+r+Math.cos(a)*r,y:y+h-r+Math.sin(a)*r}}
+ d-=arc;
+ if(d<sh)return{x,y:y+h-r-d};
+ d-=sh;
+ let a=Math.PI+d/arc*Math.PI/2;
+ return{x:x+r+Math.cos(a)*r,y:y+r+Math.sin(a)*r};
+}
 
-      updateText(daysElement, String(days).padStart(4, "0"));
-      updateText(hoursElement, String(hours).padStart(2, "0"));
-      updateText(minutesElement, String(minutes).padStart(2, "0"));
-      updateText(secondsElement, String(seconds).padStart(2, "0"));
-      return true;
-    }
+const players=[...document.querySelectorAll(".player-shell")];
+let activePlayer=null;
 
-    function scheduleNextUpdate() {
-      if (countdownFinished) return;
-      const delay = 1000 - (Date.now() % 1000);
-      window.setTimeout(() => {
-        if (updateCountdown()) scheduleNextUpdate();
-      }, delay);
-    }
+function setupPlayer(shell,index){
+ const audio=shell.querySelector("audio");
+ const playBtn=shell.querySelector(".play-btn");
+ const loop=shell.querySelector(".toggle-switch");
+ const volume=shell.querySelector(".vol-slider");
+ const time=shell.querySelector(".track-time");
+ const seek=shell.querySelector(".seek-interactive");
+ const display=shell.querySelector(".display-box");
+ const wave=shell.querySelector(".waveCanvas");
+ const wctx=wave.getContext("2d");
+ const inner=shell.querySelector(".inner-particles");
+ const ictx=inner.getContext("2d");
+ const stage=shell.closest(".stage");
+ const outer=stage.querySelector(".outer-particles");
+ const octx=outer.getContext("2d");
+ let phase=0,dragging=false;
+ let sparkles=Array.from({length:130},(_,i)=>({t:i/130,speed:.00055+Math.random()*.00045,angle:Math.random()*6.28,amp:1.5+Math.random()*4.5,size:.8+Math.random()*1.9,red:Math.random()>.35,phase:Math.random()*6.28}));
 
-    updateCountdown();
-    if (!countdownFinished) scheduleNextUpdate();
-  </script>
+ renderDotMatrixText(shell.querySelector(".brandMatrix"),"ILTVIBE",1.35,3.1,4.5);
+ renderDotMatrixText(shell.querySelector(".titleMatrix"),tracks[index][0],2.4,5.4,7.5);
+
+ function resize(){
+  const dpr=window.devicePixelRatio||1;
+  [inner,outer].forEach(c=>{c.width=c.clientWidth*dpr;c.height=c.clientHeight*dpr});
+  wave.width=display.clientWidth*dpr;wave.height=display.clientHeight*dpr;
+ }
+ resize();
+ new ResizeObserver(resize).observe(display);
+
+ function draw(){
+  const dpr=window.devicePixelRatio||1,W=wave.width,H=wave.height;
+  wctx.clearRect(0,0,W,H);
+  const start=Math.min(390*dpr,W*.43),end=W-26*dpr,width=Math.max(0,end-start);
+  if(!audio.paused)phase+=.045;
+  for(let i=0;i<82;i++){
+   const x=start+i*width/82,n=i/82;
+   const amp=(Math.sin(n*6.5-phase*1.05)*.5+.5)*(Math.cos(n*12+phase*.65)*.4+.6);
+   const count=Math.floor((28+amp*102)*dpr/(4.8*dpr));
+   for(let d=0;d<count;d++){
+    const y=H*.54-(d-count/2)*4.4*dpr;
+    const alpha=(1-Math.abs(d-count/2)/(count/2||1))*.28;
+    wctx.fillStyle=i%3===0?`rgba(255,50,35,${alpha})`:`rgba(255,255,255,${alpha*.85})`;
+    wctx.fillRect(x,y,2*dpr,2*dpr);
+   }
+  }
+  for(let i=0;i<=88;i++){
+   const t=i/88,x=start+t*width;
+   const y=H*.46-Math.sin(t*Math.PI*3.1-phase*.8)*33*dpr;
+   const progress=audio.duration?audio.currentTime/audio.duration:0;
+   wctx.beginPath();wctx.arc(x,y,1.7*dpr,0,Math.PI*2);
+   wctx.fillStyle=t<progress?"#ff3020":"rgba(255,255,255,.75)";
+   wctx.fill();
+  }
+  if(audio.duration){
+   const p=audio.currentTime/audio.duration;
+   const px=start+p*width;
+   wctx.beginPath();wctx.arc(px,H*.46,8*dpr,0,Math.PI*2);
+   wctx.fillStyle="#ffd000";wctx.shadowColor="#ffd000";wctx.shadowBlur=12*dpr;wctx.fill();wctx.shadowBlur=0;
+  }
+  const iw=inner.width,ih=inner.height,pad=14*dpr;
+  ictx.clearRect(0,0,iw,ih);
+  sparkles.forEach(s=>{
+   s.t+=s.speed*(audio.paused?.18:1);s.phase+=audio.paused?.004:.06;
+   const p=getRoundedRectPoint(s.t,pad,pad,iw-pad*2,ih-pad*2,12*dpr);
+   const x=p.x+Math.cos(s.phase+s.angle)*s.amp*dpr;
+   const y=p.y+Math.sin(s.phase+s.angle)*s.amp*dpr;
+   ictx.beginPath();ictx.arc(x,y,s.size*dpr,0,Math.PI*2);
+   ictx.fillStyle=s.red?"rgba(255,45,25,.85)":"rgba(255,255,255,.85)";
+   ictx.shadowColor=s.red?"#ff2211":"#fff";ictx.shadowBlur=7*dpr;ictx.fill();
+  });
+  ictx.shadowBlur=0;
+  octx.clearRect(0,0,outer.width,outer.height);
+  requestAnimationFrame(draw);
+ }
+ draw();
+
+ function updateTime(){
+  time.textContent=`${formatTime(audio.currentTime)} / ${formatTime(audio.duration)}`;
+ }
+ audio.addEventListener("loadedmetadata",updateTime);
+ audio.addEventListener("timeupdate",updateTime);
+ audio.addEventListener("durationchange",updateTime);
+
+ playBtn.addEventListener("click",async()=>{
+  if(!audio.paused){audio.pause();return}
+  if(activePlayer&&activePlayer!==audio){
+   activePlayer.pause();activePlayer.currentTime=activePlayer.currentTime;
+  }
+  document.querySelectorAll(".player-shell").forEach(other=>{
+   if(other!==shell){other.classList.remove("playing");other.querySelector(".play-btn").classList.add("paused")}
+  });
+  activePlayer=audio;
+  try{await audio.play()}catch(e){console.error("Audio playback error:",e)}
+ });
+ audio.addEventListener("play",()=>{
+  shell.classList.add("playing");playBtn.classList.remove("paused");activePlayer=audio;
+ });
+ audio.addEventListener("pause",()=>{
+  shell.classList.remove("playing");playBtn.classList.add("paused");
+  if(activePlayer===audio)activePlayer=null;
+ });
+ audio.addEventListener("ended",()=>{
+  if(loop.classList.contains("active")){audio.currentTime=0;audio.play().catch(()=>{})}
+  else{
+   const next=players[index+1];
+   if(next)next.querySelector("audio").play().catch(()=>{});
+  }
+ });
+ loop.addEventListener("click",()=>loop.classList.toggle("active"));
+ volume.addEventListener("input",()=>{
+  audio.volume=Number(volume.value)/100;
+  const v=volume.value;
+  volume.style.background=`linear-gradient(90deg,#fff 0%,#fff ${v}%,rgba(255,255,255,.22) ${v}%)`;
+ });
+ audio.volume=.55;
+ seek.addEventListener("pointerdown",e=>{
+  dragging=true;seek.setPointerCapture(e.pointerId);
+  setSeek(e);
+ });
+ seek.addEventListener("pointermove",e=>{if(dragging)setSeek(e)});
+ seek.addEventListener("pointerup",()=>dragging=false);
+ seek.addEventListener("pointercancel",()=>dragging=false);
+ function setSeek(e){
+  if(!audio.duration)return;
+  const r=seek.getBoundingClientRect();
+  audio.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*audio.duration;
+  updateTime();
+ }
+}
+players.forEach(setupPlayer);
+
+// Random accent theme: original 8 + 36 LED colors
+const themeColors=[
+"#A78BFA","#00E5FF","#FF00FF","#FFD700","#39FF14","#FF3131","#00FF7F","#1E90FF",
+"#FF3131","#FF073A","#FF4500","#FF2400","#FF1E56","#FF5F1F","#FF6700","#FFAA00",
+"#FF7700","#FF7F50","#FFFF00","#FFF01F","#FFD700","#FFD300","#39FF14","#00FF66",
+"#CCFF00","#7FFF00","#00FF7F","#00FFAA","#00FFFF","#00F5FF","#18FFFF","#00FFEF",
+"#00BFFF","#1E90FF","#007FFF","#3867D6","#BC13FE","#E056FD","#BF00FF","#D980FA",
+"#FF00FF","#FF1493","#FF007F","#FF33CC"
+];
+const accent=themeColors[Math.floor(Math.random()*themeColors.length)];
+document.documentElement.style.setProperty("--random-accent",accent);
+
+// Prevent screen sleep while music plays where supported
+let wakeLock=null;
+async function requestWakeLock(){
+ try{if("wakeLock"in navigator)wakeLock=await navigator.wakeLock.request("screen")}catch(e){}
+}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&activePlayer&&!activePlayer.paused)requestWakeLock()});
+document.querySelectorAll("audio").forEach(a=>a.addEventListener("play",requestWakeLock));
+</script>
 </body>
 </html>
