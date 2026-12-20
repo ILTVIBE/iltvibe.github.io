@@ -440,6 +440,36 @@ header {
   box-shadow: 0 0 12px rgba(0,240,255,.2);
 }
 
+/* LYRICS button - same simple box style as LOOP */
+.lyrics-link {
+  display: inline-block;
+  flex: 0 0 auto;
+  background: rgba(255,48,48,.06);
+  border: 1px solid rgba(255,48,48,.4);
+  border-radius: 999px;
+  color: #ff5555;
+  font-size: .78rem;
+  font-weight: 600;
+  padding: 6px 13px;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.lyrics-link:hover {
+  background: rgba(255,48,48,.15);
+  border-color: #ff3030;
+  color: #ff3030;
+  box-shadow: 0 0 12px rgba(255,48,48,.2);
+}
+
+.lyrics-link:focus-visible {
+  outline: 1px solid rgba(255,255,255,.7);
+  outline-offset: 4px;
+  border-radius: 999px;
+}
+
 .hud-status {
   font-size: .58rem;
   letter-spacing: 1px;
@@ -577,16 +607,56 @@ footer {
 
 <script>
 const tracks = [
-  { title: "Wave", file: "wave.mp3" },
-  { title: "Mundo", file: "mundo.mp3" },
-  { title: "Smiling Eyes (CodeVibe Version)", file: "smilingeyes.mp3" },
-  { title: "Track 04", file: "track04.mp3" },
-  { title: "Track 05", file: "track05.mp3" },
-  { title: "Track 06", file: "track06.mp3" },
-  { title: "Track 07", file: "track07.mp3" },
-  { title: "Track 08", file: "track08.mp3" },
-  { title: "Track 09", file: "track09.mp3" },
-  { title: "Track 10", file: "track10.mp3" }
+  {
+    title: "Wave",
+    file: "wave.mp3",
+    lyrics: "wave.html"
+  },
+  {
+    title: "Mundo",
+    file: "mundo.mp3",
+    lyrics: "mundo.html"
+  },
+  {
+    title: "Smiling Eyes (CodeVibe Version)",
+    file: "smilingeyes.mp3",
+    lyrics: "soon.html"
+  },
+  {
+    title: "Track 04",
+    file: "track04.mp3",
+    lyrics: "ILAGAY-LYRICS-LINK-04"
+  },
+  {
+    title: "Track 05",
+    file: "track05.mp3",
+    lyrics: "ILAGAY-LYRICS-LINK-05"
+  },
+  {
+    title: "Track 06",
+    file: "track06.mp3",
+    lyrics: "ILAGAY-LYRICS-LINK-06"
+  },
+  {
+    title: "Track 07",
+    file: "track07.mp3",
+    lyrics: "ILAGAY-LYRICS-LINK-07"
+  },
+  {
+    title: "Track 08",
+    file: "track08.mp3",
+    lyrics: "ILAGAY-LYRICS-LINK-08"
+  },
+  {
+    title: "Track 09",
+    file: "track09.mp3",
+    lyrics: "ILAGAY-LYRICS-LINK-09"
+  },
+  {
+    title: "Track 10",
+    file: "track10.mp3",
+    lyrics: "ILAGAY-LYRICS-LINK-10"
+  }
 ];
 
 const trackList = document.getElementById("track-list");
@@ -635,6 +705,7 @@ tracks.forEach((track, index) => {
 
     <div class="track-footer">
       <button class="loop-btn" aria-pressed="false">↻ Loop</button>
+      <a class="lyrics-link" href="${track.lyrics}" aria-label="Open lyrics for ${track.title}">LYRICS</a>
       <span class="hud-status">REMASTERED HQ • STANDBY</span>
     </div>
   `;
