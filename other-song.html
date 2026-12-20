@@ -140,6 +140,8 @@ body {
     transparent);
 }
 
+/* MAIN CONTAINER */
+
 .container {
   width: 100%;
   max-width: 430px;
@@ -203,11 +205,19 @@ header {
   box-shadow: 0 0 8px var(--arc-cyan);
 }
 
+/* TRACK GRID */
+
+#track-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 17px;
+}
+
 .track-card {
   position: relative;
+  min-width: 0;
   border-radius: 26px;
   padding: 16px;
-  margin-bottom: 17px;
   background: var(--glass-fill);
   backdrop-filter: blur(28px) saturate(190%);
   -webkit-backdrop-filter: blur(28px) saturate(190%);
@@ -237,6 +247,7 @@ header {
   align-items: center;
   gap: 10px;
   margin-bottom: 14px;
+  min-width: 0;
 }
 
 .track-badge {
@@ -247,6 +258,7 @@ header {
   font-size: .75rem;
   font-weight: 700;
   padding: 4px 9px;
+  flex-shrink: 0;
 }
 
 .track-card.active .track-badge {
@@ -258,6 +270,8 @@ header {
   font-size: .95rem;
   font-weight: 700;
   flex-grow: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .track-quality {
@@ -273,6 +287,7 @@ header {
   height: 14px;
   opacity: 0;
   transition: opacity .35s ease;
+  flex-shrink: 0;
 }
 
 .track-card.active .eq-bars {
@@ -295,6 +310,8 @@ header {
 .eq-bar:nth-child(3) { animation-delay: .4s; }
 .eq-bar:nth-child(4) { animation-delay: .1s; }
 
+/* PLAYER */
+
 .player-box {
   background: var(--glass-inner);
   border: 1px solid rgba(255,255,255,.1);
@@ -304,6 +321,7 @@ header {
   align-items: center;
   gap: 11px;
   margin-bottom: 13px;
+  min-width: 0;
 }
 
 .play-btn {
@@ -368,10 +386,12 @@ header {
   white-space: nowrap;
   color: rgba(255,255,255,.85);
   font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
 }
 
 .progress-bar {
   flex-grow: 1;
+  min-width: 20px;
   height: 7px;
   background: rgba(255,255,255,.15);
   border-radius: 999px;
@@ -419,6 +439,7 @@ header {
   justify-content: space-between;
   align-items: center;
   gap: 8px;
+  flex-wrap: wrap;
 }
 
 .loop-btn {
@@ -440,7 +461,6 @@ header {
   box-shadow: 0 0 12px rgba(0,240,255,.2);
 }
 
-/* LYRICS button - same simple box style as LOOP */
 .lyrics-link {
   display: inline-block;
   flex: 0 0 auto;
@@ -476,7 +496,10 @@ header {
   color: var(--stark-gold);
   font-weight: 700;
   text-align: right;
+  margin-left: auto;
 }
+
+/* FOOTER */
 
 footer {
   text-align: center;
@@ -526,6 +549,8 @@ footer {
   line-height: 1.6;
 }
 
+/* ANIMATIONS */
+
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
@@ -544,12 +569,144 @@ footer {
   to { height: 100%; }
 }
 
+/* SMALL MOBILE */
+
 @media(max-width:380px) {
   .time-display { font-size: .65rem; }
   .player-box { gap: 8px; padding: 9px; }
   .play-btn { width: 42px; height: 42px; }
   .track-title { font-size: .85rem; }
   .hud-status { font-size: .5rem; }
+}
+
+/* DESKTOP LAYOUT */
+
+@media(min-width:900px) {
+  body {
+    padding: 42px 40px 55px;
+  }
+
+  .container {
+    max-width: 1120px;
+    min-height: calc(100vh - 97px);
+  }
+
+  header {
+    margin-bottom: 42px;
+  }
+
+  .brand-title {
+    font-size: 2.6rem;
+    letter-spacing: 9px;
+  }
+
+  .brand-sub {
+    font-size: .78rem;
+    letter-spacing: 6px;
+  }
+
+  .center-stage {
+    justify-content: flex-start;
+    padding: 18px 0 45px;
+  }
+
+  .section-heading {
+    margin-bottom: 32px;
+  }
+
+  .section-heading h2 {
+    font-size: 1.7rem;
+    letter-spacing: 4px;
+  }
+
+  .heading-line {
+    width: 65px;
+    margin-top: 12px;
+  }
+
+  #track-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .track-card {
+    padding: 22px;
+    border-radius: 24px;
+    margin-bottom: 0;
+  }
+
+  .track-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(0,240,255,.35);
+  }
+
+  .track-header {
+    gap: 13px;
+    margin-bottom: 16px;
+  }
+
+  .track-title {
+    font-size: 1.05rem;
+  }
+
+  .track-quality {
+    font-size: .7rem;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+  }
+
+  .player-box {
+    padding: 13px 15px;
+    gap: 13px;
+    margin-bottom: 16px;
+  }
+
+  .play-btn {
+    width: 48px;
+    height: 48px;
+  }
+
+  .time-display {
+    font-size: .78rem;
+  }
+
+  .progress-bar {
+    height: 8px;
+  }
+
+  .track-footer {
+    gap: 10px;
+  }
+
+  .loop-btn,
+  .lyrics-link {
+    font-size: .8rem;
+    padding: 7px 15px;
+  }
+
+  .hud-status {
+    font-size: .62rem;
+  }
+
+  footer {
+    padding-top: 20px;
+  }
+}
+
+/* WIDE DESKTOP */
+
+@media(min-width:1300px) {
+  .container {
+    max-width: 1180px;
+  }
+
+  #track-list {
+    gap: 24px;
+  }
+
+  .track-card {
+    padding: 24px;
+  }
 }
 
 @media(prefers-reduced-motion:reduce) {
