@@ -920,6 +920,200 @@ footer{
     transition:color .45s ease,border-color .45s ease,
     box-shadow .45s ease,text-shadow .45s ease;
 }
+
+
+/* =========================================================
+   80% CYBERPUNK RGB FRAGMENT GLITCH UPGRADE
+   Stronger visual corruption while keeping controls usable.
+========================================================= */
+
+/* Full-screen interference layer while audio is playing */
+body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:20;
+    pointer-events:none;
+    opacity:0;
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 3px,
+            rgba(255,255,255,.055) 4px,
+            transparent 5px 8px
+        ),
+        linear-gradient(
+            90deg,
+            transparent 0 8%,
+            rgba(255,0,85,.10) 8.5% 9%,
+            transparent 9.5% 48%,
+            rgba(0,240,255,.10) 49% 49.5%,
+            transparent 50% 100%
+        );
+    mix-blend-mode:screen;
+}
+body:has(.track.playing)::after{
+    animation:screenSignalBreak 1.15s steps(1,end) infinite;
+}
+@keyframes screenSignalBreak{
+    0%,58%,100%{opacity:0;transform:translateX(0);clip-path:inset(0)}
+    60%{opacity:.72;transform:translateX(-8px);clip-path:inset(8% 0 83% 0)}
+    62%{opacity:.38;transform:translateX(11px);clip-path:inset(29% 0 58% 0)}
+    64%{opacity:.85;transform:translateX(-4px);clip-path:inset(61% 0 28% 0)}
+    66%{opacity:.25;transform:translateX(7px);clip-path:inset(86% 0 7% 0)}
+    68%{opacity:0;transform:translateX(0)}
+    88%{opacity:.6;transform:translateX(5px);clip-path:inset(43% 0 48% 0)}
+    90%{opacity:0;transform:translateX(0)}
+}
+
+/* Split and fragment the track title */
+.track-title{
+    isolation:isolate;
+}
+.track.playing .track-title::before,
+.track.playing .track-title::after{
+    content:attr(data-text);
+    position:absolute;
+    inset:0;
+    width:100%;
+    overflow:hidden;
+    pointer-events:none;
+    opacity:.85;
+    white-space:normal;
+}
+.track.playing .track-title::before{
+    color:#ff174f;
+    transform:translateX(-3px);
+    text-shadow:2px 0 #ff174f;
+    clip-path:polygon(0 0,100% 0,100% 35%,0 35%);
+    animation:fragmentRed .72s steps(1,end) infinite;
+}
+.track.playing .track-title::after{
+    color:#00eaff;
+    transform:translateX(3px);
+    text-shadow:-2px 0 #00eaff;
+    clip-path:polygon(0 62%,100% 62%,100% 100%,0 100%);
+    animation:fragmentCyan .88s steps(1,end) infinite;
+}
+@keyframes fragmentRed{
+    0%,52%,100%{transform:translate(-3px,0);clip-path:inset(0 0 68% 0)}
+    54%{transform:translate(8px,-2px);clip-path:inset(12% 0 58% 0)}
+    56%{transform:translate(-11px,1px);clip-path:inset(38% 0 42% 0)}
+    58%{transform:translate(4px,0);clip-path:inset(70% 0 12% 0)}
+    60%{transform:translate(-3px,0);clip-path:inset(0 0 68% 0)}
+    83%{transform:translate(6px,1px);clip-path:inset(25% 0 50% 0)}
+    85%{transform:translate(-3px,0);clip-path:inset(0 0 68% 0)}
+}
+@keyframes fragmentCyan{
+    0%,64%,100%{transform:translate(3px,0);clip-path:inset(65% 0 0 0)}
+    66%{transform:translate(-9px,2px);clip-path:inset(5% 0 75% 0)}
+    68%{transform:translate(10px,-1px);clip-path:inset(42% 0 38% 0)}
+    70%{transform:translate(-4px,0);clip-path:inset(76% 0 4% 0)}
+    72%{transform:translate(3px,0);clip-path:inset(65% 0 0 0)}
+    91%{transform:translate(-7px,1px);clip-path:inset(30% 0 48% 0)}
+    93%{transform:translate(3px,0);clip-path:inset(65% 0 0 0)}
+}
+
+/* More aggressive card slice displacement */
+.track.playing{
+    animation:
+        pixelCardShake .42s steps(1,end) infinite,
+        extremeCardGlitch 1.05s steps(1,end) infinite,
+        cardRGBPulse .28s steps(1,end) infinite;
+}
+@keyframes cardRGBPulse{
+    0%,100%{
+        box-shadow:-6px 0 #ff0055,6px 0 #00f0ff,0 0 20px rgba(var(--accent-rgb),.4);
+    }
+    50%{
+        box-shadow:6px 0 #ff0055,-6px 0 #00f0ff,0 0 30px rgba(var(--accent-rgb),.7);
+    }
+}
+
+/* Larger, more frequent pixel fragments */
+.track.playing .p-block{
+    filter:saturate(2.2) brightness(1.4);
+}
+.track.playing .p-block:nth-child(1){
+    width:clamp(48px,18%,115px);
+    height:10px;
+    animation:blockOne .58s steps(1,end) infinite;
+}
+.track.playing .p-block:nth-child(2){
+    width:clamp(55px,22%,135px);
+    height:9px;
+    animation:blockTwo .7s steps(1,end) infinite;
+}
+.track.playing .p-block:nth-child(3){
+    width:clamp(40px,15%,95px);
+    height:11px;
+    animation:blockThree .62s steps(1,end) infinite;
+}
+
+/* Album art gets brief RGB displacement, not a constant blur */
+body:has(.track.playing) .album-cover img{
+    animation:coverSignalGlitch 2.2s steps(1,end) infinite;
+}
+@keyframes coverSignalGlitch{
+    0%,73%,100%{
+        transform:translate(0,0);
+        filter:none;
+        box-shadow:0 20px 50px rgba(0,0,0,.65),0 0 20px var(--accent-glow),0 0 45px rgba(var(--accent-rgb),.08);
+    }
+    75%{
+        transform:translate(-3px,1px);
+        filter:hue-rotate(35deg) contrast(1.18);
+        box-shadow:-5px 0 #ff0055,5px 0 #00f0ff,0 0 30px var(--accent-glow);
+    }
+    77%{
+        transform:translate(4px,-1px);
+        filter:hue-rotate(-55deg) saturate(1.8);
+        box-shadow:5px 0 #ff0055,-5px 0 #00f0ff,0 0 34px var(--accent-glow);
+    }
+    79%{
+        transform:translate(0,0);
+        filter:none;
+    }
+    91%{
+        transform:translate(2px,0);
+        filter:contrast(1.35) brightness(1.15);
+    }
+    93%{transform:translate(0,0);filter:none}
+}
+
+/* Wordmark and album heading receive quick RGB cuts */
+body:has(.track.playing) .logo,
+body:has(.track.playing) .album-title{
+    animation:headingSignalGlitch 1.7s steps(1,end) infinite;
+}
+@keyframes headingSignalGlitch{
+    0%,70%,100%{transform:translateX(0);filter:none}
+    72%{transform:translateX(-3px);filter:drop-shadow(-4px 0 #ff0055) drop-shadow(4px 0 #00f0ff)}
+    74%{transform:translateX(4px);filter:drop-shadow(4px 0 #ff0055) drop-shadow(-4px 0 #00f0ff)}
+    76%{transform:translateX(0);filter:none}
+    89%{transform:translateX(-2px);filter:hue-rotate(75deg) contrast(1.4)}
+    91%{transform:translateX(0);filter:none}
+}
+
+/* Keep interactive controls above decorative screen interference */
+.track .custom-player,
+.track .track-controls,
+.track .play-button,
+.track .seek-wrap,
+.track .loop-toggle{
+    isolation:isolate;
+}
+@media(prefers-reduced-motion:reduce){
+    body:has(.track.playing)::after,
+    body:has(.track.playing) .album-cover img,
+    body:has(.track.playing) .logo,
+    body:has(.track.playing) .album-title,
+    .track.playing .track-title::before,
+    .track.playing .track-title::after{
+        animation:none!important;
+    }
+}
+
 </style>
 </head>
 
@@ -1078,7 +1272,7 @@ tracks.forEach(track=>{
         </div>
 
         <div class="track-number">${track.number}</div>
-        <div class="track-title">${track.title}</div>
+        <div class="track-title" data-text="${track.title}">${track.title}</div>
 
         <div class="audio-area">
             <div class="custom-player">
