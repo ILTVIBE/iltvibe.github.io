@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>THE NEXT VIBE - ILTVIBE</title>
 <meta name="theme-color" content="#000000">
 
@@ -63,8 +62,6 @@ body::before{
     padding:45px 20px 60px;
 }
 
-/* LOGO */
-
 .logo{
     text-align:center;
     font-size:40px;
@@ -81,8 +78,6 @@ body::before{
     letter-spacing:3px;
     margin-bottom:40px;
 }
-
-/* ALBUM COVER */
 
 .album-cover{
     width:100%;
@@ -102,8 +97,6 @@ body::before{
         0 0 20px var(--accent-glow),
         0 0 45px rgba(var(--accent-rgb),.08);
 }
-
-/* ALBUM INFO */
 
 .album-title{
     text-align:center;
@@ -128,7 +121,7 @@ body::before{
     text-shadow:0 0 10px var(--accent-glow);
 }
 
-/* PIXEL GLITCH TRACK CARD */
+/* TRACK CARD */
 
 .track{
     --rgb-1:#ff0055;
@@ -152,8 +145,6 @@ body::before{
         -4px -4px 0 rgba(255,0,85,.10);
 }
 
-/* PIXEL GRID */
-
 .track::before{
     content:"";
     position:absolute;
@@ -166,7 +157,7 @@ body::before{
     z-index:0;
 }
 
-/* GLITCH SCANLINE CORRUPTION */
+/* SCANLINE GLITCH */
 
 .track::after{
     content:"";
@@ -185,10 +176,10 @@ body::before{
         ),
         linear-gradient(
             90deg,
-            transparent 0%,
-            rgba(255,0,85,.16) 35%,
-            rgba(0,240,255,.18) 65%,
-            transparent 100%
+            transparent,
+            rgba(255,0,85,.16),
+            rgba(0,240,255,.18),
+            transparent
         );
     mix-blend-mode:screen;
 }
@@ -256,15 +247,15 @@ body::before{
 .p-block:nth-child(1){
     top:14%;
     left:6%;
-    width:28px;
-    height:6px;
+    width:42px;
+    height:8px;
 }
 
 .p-block:nth-child(2){
     top:48%;
     right:8%;
-    width:36px;
-    height:8px;
+    width:48px;
+    height:7px;
     background:var(--rgb-2);
     box-shadow:-6px 0 0 var(--rgb-1);
 }
@@ -272,8 +263,8 @@ body::before{
 .p-block:nth-child(3){
     bottom:18%;
     left:22%;
-    width:22px;
-    height:6px;
+    width:34px;
+    height:9px;
 }
 
 .track.playing .p-block:nth-child(1){
@@ -325,11 +316,52 @@ body::before{
     85%{opacity:0}
 }
 
-/* PLAYING PIXEL RGB BORDER */
+/* EXTRA DIGITAL NOISE */
+
+.track.playing .pixel-glitch-blocks::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        transparent 3px,
+        rgba(255,255,255,.13) 4px,
+        transparent 5px
+    );
+    opacity:0;
+    animation:digitalNoise 1.1s steps(1) infinite;
+}
+
+@keyframes digitalNoise{
+    0%,70%,100%{
+        opacity:0;
+        transform:translateY(0);
+    }
+    72%{
+        opacity:.8;
+        transform:translateY(-5px);
+    }
+    74%{
+        opacity:.25;
+        transform:translateY(4px);
+    }
+    76%{opacity:0}
+    90%{
+        opacity:.7;
+        transform:translateY(-2px);
+    }
+    92%{opacity:0}
+}
+
+/* PLAYING CARD DISTORTION */
 
 .track.playing{
     border-color:#fff;
-    animation:pixelCardShake 1.2s steps(1) infinite;
+    animation:
+        pixelCardShake .85s steps(1) infinite,
+        extremeCardGlitch 2.1s steps(1) infinite;
+
     box-shadow:
         -5px 0 0 var(--rgb-1),
         5px 0 0 var(--rgb-2),
@@ -344,7 +376,34 @@ body::before{
     78%{transform:translate(0,0)}
 }
 
-/* TRACK CONTENT */
+@keyframes extremeCardGlitch{
+    0%,73%,100%{
+        filter:none;
+        clip-path:inset(0);
+    }
+    74%{
+        filter:hue-rotate(45deg) contrast(1.3);
+        clip-path:inset(12% 0 76% 0);
+    }
+    75%{
+        filter:hue-rotate(-65deg) contrast(1.5);
+        clip-path:inset(55% 0 22% 0);
+    }
+    76%{
+        filter:none;
+        clip-path:inset(0);
+    }
+    88%{
+        filter:brightness(1.8);
+        clip-path:inset(35% 0 48% 0);
+    }
+    89%{
+        filter:none;
+        clip-path:inset(0);
+    }
+}
+
+/* TRACK TEXT */
 
 .track-number{
     position:relative;
@@ -372,8 +431,13 @@ body::before{
 
 .track.playing .track-title{
     color:#fff;
-    text-shadow:-2px 0 var(--rgb-1),2px 0 var(--rgb-2);
-    animation:titleGlitch 1.4s steps(1) infinite;
+    text-shadow:
+        -3px 0 #ff003c,
+        3px 0 #00f7ff,
+        0 0 8px rgba(255,255,255,.5);
+    animation:
+        titleGlitch 1.4s steps(1) infinite,
+        titleRGBFlash 2.3s steps(1) infinite;
 }
 
 @keyframes titleGlitch{
@@ -389,19 +453,42 @@ body::before{
         transform:translateX(2px);
         text-shadow:3px 0 var(--rgb-1),-3px 0 var(--rgb-2);
     }
-    78%{
-        transform:translateX(0);
-    }
+    78%{transform:translateX(0)}
     89%{
         transform:translateX(1px);
         text-shadow:-3px 0 var(--rgb-1),3px 0 var(--rgb-2);
     }
-    91%{
-        transform:translateX(0);
+    91%{transform:translateX(0)}
+}
+
+@keyframes titleRGBFlash{
+    0%,68%,100%{
+        opacity:1;
+        filter:none;
+    }
+    70%{
+        opacity:.65;
+        filter:hue-rotate(90deg);
+    }
+    72%{
+        opacity:1;
+        filter:contrast(2);
+    }
+    74%{
+        opacity:.8;
+        filter:none;
+    }
+    90%{
+        opacity:.5;
+        filter:hue-rotate(-90deg);
+    }
+    92%{
+        opacity:1;
+        filter:none;
     }
 }
 
-/* AUDIO PLAYER AREA */
+/* AUDIO PLAYER */
 
 .audio-area{
     position:relative;
@@ -412,8 +499,6 @@ body::before{
     flex-direction:column;
     gap:12px;
 }
-
-/* PIXEL PLAYER BOX */
 
 .custom-player{
     width:100%;
@@ -464,6 +549,76 @@ body::before{
     }
 }
 
+/* PLAYER HORIZONTAL GLITCH LINES */
+
+.track.playing .custom-player::before,
+.track.playing .custom-player::after{
+    content:"";
+    position:absolute;
+    left:0;
+    right:0;
+    height:3px;
+    pointer-events:none;
+    z-index:8;
+    opacity:0;
+}
+
+.track.playing .custom-player::before{
+    top:20%;
+    background:#ff174f;
+    box-shadow:0 0 8px #ff174f;
+    animation:digitalLineOne 1.7s steps(1) infinite;
+}
+
+.track.playing .custom-player::after{
+    bottom:20%;
+    background:#00eaff;
+    box-shadow:0 0 8px #00eaff;
+    animation:digitalLineTwo 2s steps(1) infinite;
+}
+
+@keyframes digitalLineOne{
+    0%,65%,100%{
+        opacity:0;
+        transform:translateX(0);
+    }
+    68%{
+        opacity:.9;
+        transform:translateX(12px);
+    }
+    70%{
+        opacity:.4;
+        transform:translateX(-8px);
+    }
+    72%{opacity:0}
+    88%{
+        opacity:.8;
+        transform:translateX(5px);
+    }
+    90%{opacity:0}
+}
+
+@keyframes digitalLineTwo{
+    0%,72%,100%{
+        opacity:0;
+        transform:translateX(0);
+    }
+    75%{
+        opacity:.9;
+        transform:translateX(-10px);
+    }
+    77%{
+        opacity:.5;
+        transform:translateX(8px);
+    }
+    79%{opacity:0}
+    91%{
+        opacity:.8;
+        transform:translateX(-5px);
+    }
+    93%{opacity:0}
+}
+
 /* PLAY BUTTON */
 
 .play-button{
@@ -493,6 +648,20 @@ body::before{
     box-shadow:
         -2px 0 0 var(--rgb-1),
         2px 0 0 var(--rgb-2);
+    animation:buttonRGBGlitch .45s steps(1) infinite;
+}
+
+@keyframes buttonRGBGlitch{
+    0%{
+        box-shadow:-3px 0 #ff003c,3px 0 #00f7ff;
+    }
+    50%{
+        box-shadow:
+            3px 0 #ff003c,
+            -3px 0 #00f7ff,
+            0 0 12px var(--accent);
+        transform:translateX(1px);
+    }
 }
 
 /* TIME */
@@ -527,6 +696,17 @@ body::before{
     border:1px solid rgba(255,255,255,.2);
 }
 
+.track.playing .seek-track{
+    animation:seekTrackGlitch .7s steps(1) infinite;
+}
+
+@keyframes seekTrackGlitch{
+    0%,75%,100%{border-color:rgba(255,255,255,.2)}
+    77%{border-color:#ff174f}
+    79%{border-color:#00eaff}
+    81%{border-color:rgba(255,255,255,.2)}
+}
+
 .seek-fill{
     position:absolute;
     left:0;
@@ -552,8 +732,6 @@ body::before{
     cursor:pointer;
     z-index:5;
 }
-
-/* PIXEL SQUARE KNOB */
 
 .seek-knob{
     position:absolute;
@@ -642,10 +820,30 @@ body::before{
     font-size:9px;
     font-weight:700;
     letter-spacing:1.8px;
-    text-shadow:
-        -1px 0 var(--rgb-1),
-        1px 0 var(--rgb-2);
+    text-shadow:-1px 0 var(--rgb-1),1px 0 var(--rgb-2);
     white-space:nowrap;
+}
+
+/* ALBUM TITLE GLITCH */
+
+body:has(.track.playing) .album-title{
+    animation:albumTitleGlitch 3s steps(1) infinite;
+}
+
+@keyframes albumTitleGlitch{
+    0%,82%,100%{
+        transform:translateX(0);
+        text-shadow:0 0 14px var(--accent-glow);
+    }
+    84%{
+        transform:translateX(-2px);
+        text-shadow:-3px 0 #ff003c,3px 0 #00f7ff;
+    }
+    86%{
+        transform:translateX(2px);
+        text-shadow:3px 0 #ff003c,-3px 0 #00f7ff;
+    }
+    88%{transform:translateX(0)}
 }
 
 /* HOME BUTTON */
@@ -703,16 +901,20 @@ footer{
     .track.playing,
     .track.playing::after,
     .track.playing .pixel-glitch-blocks,
+    .track.playing .pixel-glitch-blocks::before,
     .track.playing .p-block,
     .track.playing .track-title,
     .track.playing .custom-player,
+    .track.playing .custom-player::before,
+    .track.playing .custom-player::after,
+    .track.playing .play-button,
     .track.playing .seek-fill,
-    .track.playing .seek-knob{
+    .track.playing .seek-knob,
+    .track.playing .seek-track,
+    body:has(.track.playing) .album-title{
         animation:none!important;
     }
 }
-
-/* SMOOTH ACCENT TRANSITIONS */
 
 .logo,.album-cover img,.album-title,.album-info,.back,footer{
     transition:color .45s ease,border-color .45s ease,
@@ -723,7 +925,6 @@ footer{
 
 <body>
 
-<!-- SILENT BACKGROUND VIDEO -->
 <video
     class="background-video"
     autoplay
@@ -742,7 +943,6 @@ footer{
     <div class="logo">ILTVIBE</div>
     <div class="tagline">I LIKE THE VIBE</div>
 
-    <!-- THE NEXT VIBE BANNER -->
     <div class="album-cover">
         <img src="tnvremastered1.png" alt="THE NEXT VIBE — ILTVIBE">
     </div>
@@ -754,281 +954,7 @@ footer{
         <a href="https://iltvibe.github.io/asa01.html">REMASTERED</a>
     </div>
 
-    <!-- TRACK 01 -->
-    <div class="track" style="--accent:#FF3B6B;--accent-rgb:255,59,107;--rgb-1:#ff0055;--rgb-2:#00f0ff">
-        <div class="pixel-glitch-blocks"><div class="p-block"></div><div class="p-block"></div><div class="p-block"></div></div>
-        <div class="track-number">01</div>
-        <div class="track-title">H-T-U (CodeVibe Version)</div>
-        <div class="audio-area">
-            <div class="custom-player">
-                <button class="play-button" aria-label="Play">▶</button>
-                <span class="time-display">0:00 / 0:00</span>
-                <div class="seek-wrap">
-                    <div class="seek-track"><div class="seek-fill"></div></div>
-                    <div class="seek-knob"></div>
-                    <input type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek audio">
-                </div>
-            </div>
-            <div class="track-controls">
-                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
-                <span class="remastered-label">REMASTERED HQ</span>
-            </div>
-            <audio preload="none" data-src="https://wifi-888.github.io/htucodevibeversion.mp3"></audio>
-        </div>
-    </div>
-
-    <!-- TRACK 02 -->
-    <div class="track" style="--accent:#38BDF8;--accent-rgb:56,189,248;--rgb-1:#ff0055;--rgb-2:#00f0ff">
-        <div class="pixel-glitch-blocks"><div class="p-block"></div><div class="p-block"></div><div class="p-block"></div></div>
-        <div class="track-number">02</div>
-        <div class="track-title">2385 (CodeVibe Version)</div>
-        <div class="audio-area">
-            <div class="custom-player">
-                <button class="play-button" aria-label="Play">▶</button>
-                <span class="time-display">0:00 / 0:00</span>
-                <div class="seek-wrap">
-                    <div class="seek-track"><div class="seek-fill"></div></div>
-                    <div class="seek-knob"></div>
-                    <input type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek audio">
-                </div>
-            </div>
-            <div class="track-controls">
-                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
-                <span class="remastered-label">REMASTERED HQ</span>
-            </div>
-            <audio preload="none" data-src="https://wifi-888.github.io/2385codevibeversion.mp3"></audio>
-        </div>
-    </div>
-
-    <!-- TRACK 03 -->
-    <div class="track" style="--accent:#A3E635;--accent-rgb:163,230,53;--rgb-1:#ff0055;--rgb-2:#00f0ff">
-        <div class="pixel-glitch-blocks"><div class="p-block"></div><div class="p-block"></div><div class="p-block"></div></div>
-        <div class="track-number">03</div>
-        <div class="track-title">Ang Cute Mo Po</div>
-        <div class="audio-area">
-            <div class="custom-player">
-                <button class="play-button" aria-label="Play">▶</button>
-                <span class="time-display">0:00 / 0:00</span>
-                <div class="seek-wrap">
-                    <div class="seek-track"><div class="seek-fill"></div></div>
-                    <div class="seek-knob"></div>
-                    <input type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek audio">
-                </div>
-            </div>
-            <div class="track-controls">
-                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
-                <span class="remastered-label">REMASTERED HQ</span>
-            </div>
-            <audio preload="none" data-src="https://wifi-888.github.io/angcutemopo.mp3"></audio>
-        </div>
-    </div>
-
-    <!-- TRACK 04 -->
-    <div class="track" style="--accent:#C084FC;--accent-rgb:192,132,252;--rgb-1:#ff0055;--rgb-2:#00f0ff">
-        <div class="pixel-glitch-blocks"><div class="p-block"></div><div class="p-block"></div><div class="p-block"></div></div>
-        <div class="track-number">04</div>
-        <div class="track-title">Sintunado</div>
-        <div class="audio-area">
-            <div class="custom-player">
-                <button class="play-button" aria-label="Play">▶</button>
-                <span class="time-display">0:00 / 0:00</span>
-                <div class="seek-wrap">
-                    <div class="seek-track"><div class="seek-fill"></div></div>
-                    <div class="seek-knob"></div>
-                    <input type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek audio">
-                </div>
-            </div>
-            <div class="track-controls">
-                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
-                <span class="remastered-label">REMASTERED HQ</span>
-            </div>
-            <audio preload="none" data-src="https://wifi-888.github.io/sintunado.mp3"></audio>
-        </div>
-    </div>
-
-    <!-- TRACK 05 -->
-    <div class="track" style="--accent:#F97316;--accent-rgb:249,115,22;--rgb-1:#ff0055;--rgb-2:#00f0ff">
-        <div class="pixel-glitch-blocks"><div class="p-block"></div><div class="p-block"></div><div class="p-block"></div></div>
-        <div class="track-number">05</div>
-        <div class="track-title">Lìtost</div>
-        <div class="audio-area">
-            <div class="custom-player">
-                <button class="play-button" aria-label="Play">▶</button>
-                <span class="time-display">0:00 / 0:00</span>
-                <div class="seek-wrap">
-                    <div class="seek-track"><div class="seek-fill"></div></div>
-                    <div class="seek-knob"></div>
-                    <input type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek audio">
-                </div>
-            </div>
-            <div class="track-controls">
-                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
-                <span class="remastered-label">REMASTERED HQ</span>
-            </div>
-            <audio preload="none" data-src="https://wifi-888.github.io/litost.mp3"></audio>
-        </div>
-    </div>
-
-    <!-- TRACK 06 -->
-    <div class="track" style="--accent:#2DD4BF;--accent-rgb:45,212,191;--rgb-1:#ff0055;--rgb-2:#00f0ff">
-        <div class="pixel-glitch-blocks"><div class="p-block"></div><div class="p-block"></div><div class="p-block"></div></div>
-        <div class="track-number">06</div>
-        <div class="track-title">Laro</div>
-        <div class="audio-area">
-            <div class="custom-player">
-                <button class="play-button" aria-label="Play">▶</button>
-                <span class="time-display">0:00 / 0:00</span>
-                <div class="seek-wrap">
-                    <div class="seek-track"><div class="seek-fill"></div></div>
-                    <div class="seek-knob"></div>
-                    <input type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek audio">
-                </div>
-            </div>
-            <div class="track-controls">
-                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
-                <span class="remastered-label">REMASTERED HQ</span>
-            </div>
-            <audio preload="none" data-src="https://wifi-888.github.io/laro.mp3"></audio>
-        </div>
-    </div>
-
-    <!-- TRACK 07 -->
-    <div class="track" style="--accent:#F43F5E;--accent-rgb:244,63,94;--rgb-1:#ff0055;--rgb-2:#00f0ff">
-        <div class="pixel-glitch-blocks"><div class="p-block"></div><div class="p-block"></div><div class="p-block"></div></div>
-        <div class="track-number">07</div>
-        <div class="track-title">143</div>
-        <div class="audio-area">
-            <div class="custom-player">
-                <button class="play-button" aria-label="Play">▶</button>
-                <span class="time-display">0:00 / 0:00</span>
-                <div class="seek-wrap">
-                    <div class="seek-track"><div class="seek-fill"></div></div>
-                    <div class="seek-knob"></div>
-                    <input type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek audio">
-                </div>
-            </div>
-            <div class="track-controls">
-                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
-                <span class="remastered-label">REMASTERED HQ</span>
-            </div>
-            <audio preload="none" data-src="https://wifi-888.github.io/143.mp3"></audio>
-        </div>
-    </div>
-
-    <!-- TRACK 08 -->
-    <div class="track" style="--accent:#E879F9;--accent-rgb:232,121,249;--rgb-1:#ff0055;--rgb-2:#00f0ff">
-        <div class="pixel-glitch-blocks"><div class="p-block"></div><div class="p-block"></div><div class="p-block"></div></div>
-        <div class="track-number">08</div>
-        <div class="track-title">K.O.</div>
-        <div class="audio-area">
-            <div class="custom-player">
-                <button class="play-button" aria-label="Play">▶</button>
-                <span class="time-display">0:00 / 0:00</span>
-                <div class="seek-wrap">
-                    <div class="seek-track"><div class="seek-fill"></div></div>
-                    <div class="seek-knob"></div>
-                    <input type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek audio">
-                </div>
-            </div>
-            <div class="track-controls">
-                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
-                <span class="remastered-label">REMASTERED HQ</span>
-            </div>
-            <audio preload="none" data-src="https://wifi-888.github.io/ko.mp3"></audio>
-        </div>
-    </div>
-
-    <!-- TRACK 09 -->
-    <div class="track" style="--accent:#FACC15;--accent-rgb:250,204,21;--rgb-1:#ff0055;--rgb-2:#00f0ff">
-        <div class="pixel-glitch-blocks"><div class="p-block"></div><div class="p-block"></div><div class="p-block"></div></div>
-        <div class="track-number">09</div>
-        <div class="track-title">Mahal Kita</div>
-        <div class="audio-area">
-            <div class="custom-player">
-                <button class="play-button" aria-label="Play">▶</button>
-                <span class="time-display">0:00 / 0:00</span>
-                <div class="seek-wrap">
-                    <div class="seek-track"><div class="seek-fill"></div></div>
-                    <div class="seek-knob"></div>
-                    <input type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek audio">
-                </div>
-            </div>
-            <div class="track-controls">
-                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
-                <span class="remastered-label">REMASTERED HQ</span>
-            </div>
-            <audio preload="none" data-src="https://wifi-888.github.io/mahalkita.mp3"></audio>
-        </div>
-    </div>
-
-    <!-- TRACK 10 -->
-    <div class="track" style="--accent:#60A5FA;--accent-rgb:96,165,250;--rgb-1:#ff0055;--rgb-2:#00f0ff">
-        <div class="pixel-glitch-blocks"><div class="p-block"></div><div class="p-block"></div><div class="p-block"></div></div>
-        <div class="track-number">10</div>
-        <div class="track-title">10:43*</div>
-        <div class="audio-area">
-            <div class="custom-player">
-                <button class="play-button" aria-label="Play">▶</button>
-                <span class="time-display">0:00 / 0:00</span>
-                <div class="seek-wrap">
-                    <div class="seek-track"><div class="seek-fill"></div></div>
-                    <div class="seek-knob"></div>
-                    <input type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek audio">
-                </div>
-            </div>
-            <div class="track-controls">
-                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
-                <span class="remastered-label">REMASTERED HQ</span>
-            </div>
-            <audio preload="none" data-src="https://wifi-888.github.io/1043.mp3"></audio>
-        </div>
-    </div>
-
-    <!-- TRACK 11 -->
-    <div class="track" style="--accent:#4ADE80;--accent-rgb:74,222,128;--rgb-1:#ff0055;--rgb-2:#00f0ff">
-        <div class="pixel-glitch-blocks"><div class="p-block"></div><div class="p-block"></div><div class="p-block"></div></div>
-        <div class="track-number">11</div>
-        <div class="track-title">The CodeVibe (CodeVibe Version)</div>
-        <div class="audio-area">
-            <div class="custom-player">
-                <button class="play-button" aria-label="Play">▶</button>
-                <span class="time-display">0:00 / 0:00</span>
-                <div class="seek-wrap">
-                    <div class="seek-track"><div class="seek-fill"></div></div>
-                    <div class="seek-knob"></div>
-                    <input type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek audio">
-                </div>
-            </div>
-            <div class="track-controls">
-                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
-                <span class="remastered-label">REMASTERED HQ</span>
-            </div>
-            <audio preload="none" data-src="https://wifi-888.github.io/thecodevibe.mp3"></audio>
-        </div>
-    </div>
-
-    <!-- TRACK 12 -->
-    <div class="track" style="--accent:#FB7185;--accent-rgb:251,113,133;--rgb-1:#ff0055;--rgb-2:#00f0ff">
-        <div class="pixel-glitch-blocks"><div class="p-block"></div><div class="p-block"></div><div class="p-block"></div></div>
-        <div class="track-number">12</div>
-        <div class="track-title">Huling Menit</div>
-        <div class="audio-area">
-            <div class="custom-player">
-                <button class="play-button" aria-label="Play">▶</button>
-                <span class="time-display">0:00 / 0:00</span>
-                <div class="seek-wrap">
-                    <div class="seek-track"><div class="seek-fill"></div></div>
-                    <div class="seek-knob"></div>
-                    <input type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek audio">
-                </div>
-            </div>
-            <div class="track-controls">
-                <button class="loop-toggle" type="button" aria-pressed="false">↻ Loop</button>
-                <span class="remastered-label">REMASTERED HQ</span>
-            </div>
-            <audio preload="none" data-src="https://wifi-888.github.io/hulingmenit.mp3"></audio>
-        </div>
-    </div>
+    <div id="track-list"></div>
 
     <a class="back" href="the-next-vibe-album.html">ALBUM</a>
 
@@ -1041,16 +967,171 @@ footer{
 
 </div>
 
-<!-- CUSTOM AUDIO PLAYER SCRIPT -->
-
 <script>
+/* TRACK DATA */
+
+const tracks=[
+    {
+        number:"01",
+        title:"H-T-U (CodeVibe Version)",
+        file:"https://wifi-888.github.io/htucodevibeversion.mp3",
+        color:"#FF3B6B",
+        rgb:"255,59,107"
+    },
+    {
+        number:"02",
+        title:"2385 (CodeVibe Version)",
+        file:"https://wifi-888.github.io/2385codevibeversion.mp3",
+        color:"#38BDF8",
+        rgb:"56,189,248"
+    },
+    {
+        number:"03",
+        title:"Ang Cute Mo Po",
+        file:"https://wifi-888.github.io/angcutemopo.mp3",
+        color:"#A3E635",
+        rgb:"163,230,53"
+    },
+    {
+        number:"04",
+        title:"Sintunado",
+        file:"https://wifi-888.github.io/sintunado.mp3",
+        color:"#C084FC",
+        rgb:"192,132,252"
+    },
+    {
+        number:"05",
+        title:"Lìtost",
+        file:"https://wifi-888.github.io/litost.mp3",
+        color:"#F97316",
+        rgb:"249,115,22"
+    },
+    {
+        number:"06",
+        title:"Laro",
+        file:"https://wifi-888.github.io/laro.mp3",
+        color:"#2DD4BF",
+        rgb:"45,212,191"
+    },
+    {
+        number:"07",
+        title:"143",
+        file:"https://wifi-888.github.io/143.mp3",
+        color:"#F43F5E",
+        rgb:"244,63,94"
+    },
+    {
+        number:"08",
+        title:"K.O.",
+        file:"https://wifi-888.github.io/ko.mp3",
+        color:"#E879F9",
+        rgb:"232,121,249"
+    },
+    {
+        number:"09",
+        title:"Mahal Kita",
+        file:"https://wifi-888.github.io/mahalkita.mp3",
+        color:"#FACC15",
+        rgb:"250,204,21"
+    },
+    {
+        number:"10",
+        title:"10:43*",
+        file:"https://wifi-888.github.io/1043.mp3",
+        color:"#60A5FA",
+        rgb:"96,165,250"
+    },
+    {
+        number:"11",
+        title:"The CodeVibe (CodeVibe Version)",
+        file:"https://wifi-888.github.io/thecodevibe.mp3",
+        color:"#4ADE80",
+        rgb:"74,222,128"
+    },
+    {
+        number:"12",
+        title:"Huling Menit",
+        file:"https://wifi-888.github.io/hulingmenit.mp3",
+        color:"#FB7185",
+        rgb:"251,113,133"
+    }
+];
+
+/* BUILD TRACK CARDS */
+
+const trackList=document.getElementById("track-list");
+
+tracks.forEach(track=>{
+    const card=document.createElement("div");
+    card.className="track";
+
+    card.style.setProperty("--accent",track.color);
+    card.style.setProperty("--accent-rgb",track.rgb);
+    card.style.setProperty("--rgb-1","#ff0055");
+    card.style.setProperty("--rgb-2","#00f0ff");
+
+    card.innerHTML=`
+        <div class="pixel-glitch-blocks">
+            <div class="p-block"></div>
+            <div class="p-block"></div>
+            <div class="p-block"></div>
+        </div>
+
+        <div class="track-number">${track.number}</div>
+        <div class="track-title">${track.title}</div>
+
+        <div class="audio-area">
+            <div class="custom-player">
+                <button class="play-button" aria-label="Play">▶</button>
+
+                <span class="time-display">0:00 / 0:00</span>
+
+                <div class="seek-wrap">
+                    <div class="seek-track">
+                        <div class="seek-fill"></div>
+                    </div>
+
+                    <div class="seek-knob"></div>
+
+                    <input
+                        type="range"
+                        min="0"
+                        max="100"
+                        value="0"
+                        step="0.1"
+                        aria-label="Seek audio"
+                    >
+                </div>
+            </div>
+
+            <div class="track-controls">
+                <button
+                    class="loop-toggle"
+                    type="button"
+                    aria-pressed="false"
+                >↻ Loop</button>
+
+                <span class="remastered-label">REMASTERED HQ</span>
+            </div>
+
+            <audio preload="none" src="${track.file}"></audio>
+        </div>
+    `;
+
+    trackList.appendChild(card);
+});
+
+/* PLAYER LOGIC */
+
 const allTracks=Array.from(document.querySelectorAll(".track"));
 const root=document.documentElement;
 
 function formatTime(seconds){
     if(!Number.isFinite(seconds))return "0:00";
+
     const minutes=Math.floor(seconds/60);
     const remaining=Math.floor(seconds%60);
+
     return minutes+":"+String(remaining).padStart(2,"0");
 }
 
@@ -1075,33 +1156,27 @@ allTracks.forEach((track,index)=>{
     const seekFill=track.querySelector(".seek-fill");
     const seekKnob=track.querySelector(".seek-knob");
     const loopButton=track.querySelector(".loop-toggle");
-    const source=audio.dataset.src;
-
-    if(source && source!=="PASTE-MP3-LINK-HERE"){
-        audio.src=source;
-    }
 
     loopButton.addEventListener("click",()=>{
         audio.loop=!audio.loop;
+
         loopButton.classList.toggle("active",audio.loop);
         loopButton.textContent=audio.loop?"↻ Loop: ON":"↻ Loop";
         loopButton.setAttribute("aria-pressed",String(audio.loop));
     });
 
     playButton.addEventListener("click",()=>{
-        if(!audio.src){
-            alert("Add your MP3 link first.");
-            return;
-        }
-
         if(audio.paused){
             allTracks.forEach(otherTrack=>{
                 const otherAudio=otherTrack.querySelector("audio");
-                if(otherAudio!==audio)otherAudio.pause();
+
+                if(otherAudio!==audio){
+                    otherAudio.pause();
+                }
             });
 
             audio.play().catch(()=>{
-                alert("Unable to play this MP3. Check the link.");
+                timeDisplay.textContent="Unable to play";
             });
         }else{
             audio.pause();
@@ -1111,23 +1186,28 @@ allTracks.forEach((track,index)=>{
     audio.addEventListener("play",()=>{
         activateTrackTheme(track);
         track.classList.add("playing");
+
         playButton.textContent="Ⅱ";
         playButton.setAttribute("aria-label","Pause");
     });
 
     audio.addEventListener("pause",()=>{
         track.classList.remove("playing");
+
         playButton.textContent="▶";
         playButton.setAttribute("aria-label","Play");
     });
 
     audio.addEventListener("ended",()=>{
         track.classList.remove("playing");
+
         playButton.textContent="▶";
         playButton.setAttribute("aria-label","Play");
+
         seekFill.style.width="0%";
         seekKnob.style.left="0%";
         seekInput.value=0;
+
         timeDisplay.textContent="0:00 / "+formatTime(audio.duration);
 
         if(!audio.loop){
@@ -1139,7 +1219,10 @@ allTracks.forEach((track,index)=>{
                 if(nextAudio && nextAudio.src){
                     allTracks.forEach(otherTrack=>{
                         const otherAudio=otherTrack.querySelector("audio");
-                        if(otherAudio!==nextAudio)otherAudio.pause();
+
+                        if(otherAudio!==nextAudio){
+                            otherAudio.pause();
+                        }
                     });
 
                     nextAudio.play().catch(()=>{});
@@ -1156,6 +1239,7 @@ allTracks.forEach((track,index)=>{
         if(!Number.isFinite(audio.duration)||audio.duration<=0)return;
 
         const percentage=(audio.currentTime/audio.duration)*100;
+
         seekInput.value=percentage;
         seekFill.style.width=percentage+"%";
         seekKnob.style.left=percentage+"%";
@@ -1179,13 +1263,10 @@ allTracks.forEach((track,index)=>{
         timeDisplay.textContent="Audio unavailable";
     });
 });
-</script>
 
-<!-- RANDOM RGB THEME -->
+/* RANDOM THEME */
 
-<script>
 const themes=[
-    // ORIGINAL 8 COLORS
     {name:"Electric Purple",color:"#A78BFA",rgb:"167,139,250"},
     {name:"Neon Blue",color:"#60A5FA",rgb:"96,165,250"},
     {name:"Cyber Cyan",color:"#22D3EE",rgb:"34,211,238"},
@@ -1194,8 +1275,6 @@ const themes=[
     {name:"Emerald Green",color:"#34D399",rgb:"52,211,153"},
     {name:"Deep Crimson",color:"#FB7185",rgb:"251,113,133"},
     {name:"Violet",color:"#C084FC",rgb:"192,132,252"},
-
-    // 36 NEW COLORS
     {name:"Electric Red",color:"#FF3131",rgb:"255,49,49"},
     {name:"Neon Red",color:"#FF073A",rgb:"255,7,58"},
     {name:"Flame Orange",color:"#FF4500",rgb:"255,69,0"},
@@ -1263,11 +1342,12 @@ root.style.setProperty("--accent-backlight",`rgba(${selectedTheme.rgb},0.13)`);
 try{
     localStorage.setItem("iltvibeTheme",selectedTheme.name);
 }catch(error){
-    // Page works even if browser storage is unavailable.
+    // Random theme still works without browser storage.
 }
 </script>
 
 <!-- NOSLEEP.JS -->
+
 <script src="https://cdn.jsdelivr.net/npm/nosleep.js@0.12.0/dist/NoSleep.min.js"></script>
 
 <script>
