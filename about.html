@@ -496,7 +496,7 @@
       </p>
 
       <p>
-        © 2026 ILTVIBE - All rights reserved.
+        © <span id="year"></span> ILTVIBE - All rights reserved.
       </p>
 
     </div>
@@ -786,5 +786,6 @@
 
   </script>
 
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
