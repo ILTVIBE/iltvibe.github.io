@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>BEYOND THE VIBE — ILTVIBE</title>
+<title>BEYOND THE VIBE - ILTVIBE</title>
 <meta name="theme-color" content="#000000">
 
 <style>
@@ -583,7 +583,7 @@ footer {
       I LIKE THE VIBE<br><br>
 
       Original Lyrics & Concept by 알윈 아놀린.<br>
-      © 2026 ILTVIBE - All rights reserved.
+      © <span id="year"></span> ILTVIBE - All rights reserved.
     </footer>
 
 </div>
@@ -694,5 +694,6 @@ try {
 }
 </script>
 
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
