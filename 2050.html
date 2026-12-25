@@ -4,17 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>ILTVIBE — NEW ALBUM OUT IN 2050</title>
+    <title>ILTVIBE - NEW ALBUM OUT IN 2050</title>
 
     <meta name="description" content="A message from ILTVIBE. A new album is coming in 2050. Check back after 24 years.">
 
-    <meta property="og:title" content="ILTVIBE — NEW ALBUM OUT IN 2050">
+    <meta property="og:title" content="ILTVIBE - NEW ALBUM OUT IN 2050">
     <meta property="og:description" content="24 years from now. See you in 2050.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://iltvibe.github.io/2050/">
 
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="ILTVIBE — NEW ALBUM OUT IN 2050">
+    <meta name="twitter:title" content="ILTVIBE - NEW ALBUM OUT IN 2050">
     <meta name="twitter:description" content="A new album is coming in 2050.">
 
     <style>
@@ -398,9 +398,9 @@
         </section>
 
         <footer class="footer">
-            <p>ILTVIBE — I LIKE THE VIBE</p>
+            <p>ILTVIBE - I LIKE THE VIBE</p>
             <p>AN ALBUM FROM THE FUTURE.</p>
-            <p>EST. <span>2026</span></p>
+            <p>EST. <span id="year"></span></p>
         </footer>
 
     </main>
@@ -570,6 +570,7 @@
         setInterval(updateCountdown, 1000);
 
     </script>
-
+    
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
