@@ -696,7 +696,7 @@
     Original lyrics & concepts by 알윈 아놀린.<br>
     <span class="ai-credit">AI-Assisted Music Production.</span><br>
 
-    © 2026 ILTVIBE - All rights reserved.
+    © <span id="year"></span> ILTVIBE - All rights reserved.
   </footer>
 
   <script>
@@ -995,6 +995,7 @@
     );
 
   </script>
-
+  
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
