@@ -310,7 +310,7 @@ footer {
         I LIKE THE VIBE<br><br>
 
         Original Lyrics & Concept by 알윈 아놀린.<br>
-        © 2026 ILTVIBE - All rights reserved.
+        © <span id="year"></span> ILTVIBE - All rights reserved.
     </footer>
 
 </div>
@@ -423,5 +423,6 @@ try {
 }
 </script>
 
+    <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
