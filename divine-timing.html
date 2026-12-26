@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>ILTVIBE — NEW ALBUM OUT IN 2050</title>
+  <title>ILTVIBE - NEW ALBUM OUT IN 2050</title>
 
   <meta name="description" content="A new ILTVIBE album is coming July 20, 2050. A message from the past. See you in the future.">
   <meta name="theme-color" content="#000000">
@@ -551,7 +551,7 @@
     <strong>ILTVIBE</strong><br>
     I LIKE THE VIBE<br><br>
     AN ALBUM FROM THE FUTURE.<br>
-    EST. 2026
+    EST. <span id="year"></span>
   </footer>
 
   <script>
@@ -985,6 +985,7 @@
     }
 
   </script>
-
+  
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
