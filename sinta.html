@@ -370,7 +370,7 @@ Ikaw pala ang gusto kong makasama hanggang dulo
 
     </main>
 
-    <a href="../lyrics.html" class="back">← Back to Lyrics Archive</a>
+    <a href="../lyrics.html" class="back">LYRICS</a>
 
     <footer>
       <strong>ILTVIBE</strong><br>
@@ -381,7 +381,7 @@ Ikaw pala ang gusto kong makasama hanggang dulo
       </div>
 
       <div class="footer-copyright">
-        © 2026 ILTVIBE - All rights reserved.
+        © <span id="year"></span> ILTVIBE - All rights reserved.
       </div>
     </footer>
 
@@ -484,6 +484,6 @@ Ikaw pala ang gusto kong makasama hanggang dulo
       // The page still works if local storage is unavailable.
     }
   </script>
-
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
