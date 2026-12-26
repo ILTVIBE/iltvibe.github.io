@@ -313,13 +313,13 @@ Like I did be</p>
 
     </main>
 
-    <a href="../lyrics.html" class="back">← Back to Lyrics Archive</a>
+    <a href="../lyrics.html" class="back">LYRICS</a>
 
     <footer>
       <strong>ILTVIBE</strong><br>
       I LIKE THE VIBE<br><br>
       Original lyrics and concept by 알윈 아놀린<br>
-      © 2026 ILTVIBE - All rights reserved.
+      © <span id="year"></span> ILTVIBE - All rights reserved.
     </footer>
 
   </div>
@@ -603,5 +603,6 @@ Like I did be</p>
       // Theme still works if localStorage is unavailable.
     }
   </script>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
