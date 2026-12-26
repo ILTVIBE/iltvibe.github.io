@@ -756,7 +756,7 @@ footer {
   <div class="footer-sub">I LIKE THE VIBE</div>
   <div class="footer-copy">
     Original Lyrics &amp; Concept by 알윈 아놀린.<br>
-    © 2026 ILTVIBE - All rights reserved.
+    © <span id="year"></span> ILTVIBE - All rights reserved.
   </div>
 </footer>
 
@@ -1049,6 +1049,6 @@ cards.forEach(card => {
   updateCard(card);
 });
 </script>
-
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
