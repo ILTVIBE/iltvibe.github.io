@@ -361,7 +361,7 @@ Huwag mo akong limutin... sa ngayon...</p>
       I LIKE THE VIBE<br><br>
       Tagalog adaptation and production by ILTVIBE.<br>
       Original composition credited to its respective songwriters.<br>
-      © 2026 ILTVIBE
+      © <span id="year"></span> ILTVIBE
     </footer>
 
   </div>
@@ -457,5 +457,6 @@ Huwag mo akong limutin... sa ngayon...</p>
     }
   </script>
 
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
