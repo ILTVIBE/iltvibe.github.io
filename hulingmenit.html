@@ -286,7 +286,7 @@ Ikaw muna.</p>
       <strong>ILTVIBE</strong><br>
       I LIKE THE VIBE<br><br>
       Original lyrics and concept by 알윈 아놀린.<br>
-      © 2026 ILTVIBE - All rights reserved.
+      © <span id="year"></span> ILTVIBE - All rights reserved.
     </footer>
   </div>
 
@@ -357,5 +357,7 @@ Ikaw muna.</p>
     try { localStorage.setItem("iltvibeTheme", selectedTheme.name); }
     catch (error) { /* Page design still works if local storage is unavailable. */ }
   </script>
+
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
