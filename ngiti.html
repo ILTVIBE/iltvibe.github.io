@@ -373,13 +373,13 @@ May isang kanta na mananatili para sa'yo</p>
     </section>
 
     <!-- BACK TO ARCHIVE -->
-    <a href="../lyrics.html" class="back">← Back to Lyrics Archive</a>
+    <a href="../lyrics.html" class="back">LYRICS</a>
 
     <footer>
       <strong>ILTVIBE</strong><br>
       I LIKE THE VIBE<br><br>
       Original lyrics and concept by 알윈 아놀린.<br>
-      © 2026 ILTVIBE - All rights reserved.
+      © <span id="year"></span> ILTVIBE - All rights reserved.
     </footer>
 
   </div>
@@ -659,6 +659,6 @@ May isang kanta na mananatili para sa'yo</p>
       // Page design still works if local storage is unavailable.
     }
   </script>
-
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
