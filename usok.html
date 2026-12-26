@@ -380,14 +380,14 @@ Natututo...</p>
       </p>
     </section>
 
-    <a href="../lyrics.html" class="back">← Back to Lyrics Archive</a>
+    <a href="../lyrics.html" class="back">LYRICS</a>
 
     <footer>
       <strong>ILTVIBE</strong><br>
       I LIKE THE VIBE<br><br>
       Tagalog adaptation and production by ILTVIBE.<br>
       Original composition credited to its respective songwriters.<br>
-      © 2026 ILTVIBE
+      © <span id="year"></span> ILTVIBE
     </footer>
 
   </div>
@@ -671,5 +671,6 @@ Natututo...</p>
       // Theme still works if local storage is unavailable.
     }
   </script>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
