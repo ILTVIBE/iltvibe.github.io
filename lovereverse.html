@@ -390,7 +390,7 @@ Yeah, love reverse, it's the only way.
     </div>
 
     <a class="back-link" href="../lyrics.html">
-      ← BACK TO LYRICS
+      LYRICS
     </a>
 
   </main>
@@ -418,7 +418,7 @@ Yeah, love reverse, it's the only way.
       </div>
 
       <div class="footer-copyright">
-        © 2026 ILTVIBE - All rights reserved.
+        © <span id="year"></span> ILTVIBE - All rights reserved.
       </div>
 
     </div>
@@ -522,6 +522,7 @@ Yeah, love reverse, it's the only way.
       // The page still works if local storage is unavailable.
     }
   </script>
-
+  
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
