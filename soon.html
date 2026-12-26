@@ -234,17 +234,12 @@
       <p>
         <strong>ILTVIBE - I LIKE THE VIBE</strong>
       </p>
-
-      <p>
-        Official Lyrics Archive
-      </p>
-
       <p>
         Original lyrics and concept by 알윈 아놀린
       </p>
 
       <p>
-        © 2026 ILTVIBE - All rights reserved.
+        © <span id="year"></span> ILTVIBE - All rights reserved.
       </p>
 
     </div>
@@ -349,6 +344,6 @@
     );
 
   </script>
-
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
