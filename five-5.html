@@ -144,11 +144,11 @@ Puso ko'y muling maghihilom!</p>
       <section class="section">
         <div class="section-title">Chorus</div>
         <p>Limampu't lima - I'm finding me
-Isang apat sero apat - wala nang "when"
+Isang apat zero apat - wala nang "when"
 Isang walo dalawa - I hate you
 Limang isang limang apat - Wǒ xiǎng líkāi
 Pito dalawa isa anim - Natsu-iro
-Isang siyam isa sero - I'll be okay
+Isang siyam isa zero - I'll be okay
 Ya fue - tapos na sa ating dalawa
 Limampu't lima - this time, I choose my life</p>
       </section>
@@ -176,11 +176,11 @@ Puso ko'y muling maghihilom!</p>
       <section class="section">
         <div class="section-title">Chorus</div>
         <p>Limampu't lima - I'm finding me
-Isang apat sero apat - wala nang "when"
+Isang apat zero apat - wala nang "when"
 Isang walo dalawa - I hate you
 Limang isang limang apat - Wǒ xiǎng líkāi
 Pito dalawa isa anim - Natsu-iro
-Isang siyam isa sero - I'll be okay
+Isang siyam isa zero - I'll be okay
 Ya fue - tapos na sa ating dalawa
 Limampu't lima - this time, I choose my life</p>
       </section>
@@ -202,11 +202,11 @@ Limampu't lima</p>
       <section class="section">
         <div class="section-title">Final Chorus / Outro</div>
         <p>Limampu't lima - I'm finding me
-Isang apat sero apat - wala nang "when"
+Isang apat zero apat - wala nang "when"
 Isang walo dalawa - I hate you
 Limang isang limang apat - Wǒ xiǎng líkāi
 Pito dalawa isa anim - Natsu-iro
-Isang siyam isa sero - I'll be okay
+Isang siyam isa zero - I'll be okay
 Ya fue - tapos na sa ating dalawa
 Limampu't lima - this time, I choose my life...</p>
       </section>
@@ -219,7 +219,7 @@ Limampu't lima - this time, I choose my life...</p>
       <strong>ILTVIBE</strong><br>
       I LIKE THE VIBE<br><br>
       Original lyrics and concept by 알윈 아놀린.<br>
-      © 2026 ILTVIBE - All rights reserved.
+      © <span id="year"></span> ILTVIBE - All rights reserved.
     </footer>
 
   </div>
@@ -298,5 +298,7 @@ Limampu't lima - this time, I choose my life...</p>
       localStorage.setItem("iltvibeTheme",selectedTheme.name);
     } catch(error) {}
   </script>
+
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
