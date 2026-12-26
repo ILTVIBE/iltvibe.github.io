@@ -263,13 +263,13 @@ Love…</p>
 
     </main>
 
-    <a href="../lyrics.html" class="back">← Back to Lyrics Archive</a>
+    <a href="../lyrics.html" class="back">LYRICS</a>
 
     <footer>
       <strong>ILTVIBE</strong><br>
       I LIKE THE VIBE<br><br>
       Original lyrics and concept by 알윈 아놀린.<br>
-      © 2026 ILTVIBE - All rights reserved.
+      © <span id="year"></span> ILTVIBE - All rights reserved.
     </footer>
 
   </div>
@@ -351,5 +351,6 @@ Love…</p>
       localStorage.setItem("iltvibeTheme",selectedTheme.name);
     } catch(error) {}
   </script>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
