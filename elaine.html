@@ -469,7 +469,7 @@
 
     Official Lyrics Archive<br>
     Original lyrics and concept by 알윈 아놀린<br>
-    © 2026 ILTVIBE - All rights reserved.
+    © <span id="year"></span> ILTVIBE - All rights reserved.
   </footer>
 
   <script>
@@ -562,6 +562,7 @@
       // Page still works if localStorage is unavailable.
     }
   </script>
-
+  
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
